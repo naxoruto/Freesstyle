@@ -33,7 +33,7 @@ Contenido definido por el usuario:
 
 **Corte entre ida y vuelta, confirmado:** en 16x16 hay una pausa entre A → B y B → A para cambiar el beat y el concepto antes de empezar la vuelta. Secuencia: A → B → corte → B → A. Los cuatro minutos de rap no incluyen ese corte. Falta definir cómo se controla la pausa y la reanudación; registrar el cambio de beat sin asumir un reproductor automático ya diseñado.
 
-**Nuevo sorteo de concepto, solicitado:** añadir un botón para seleccionar otro concepto cuando ninguno de los dos MC conozca el mostrado. Falta acordar quién puede usarlo, en qué momentos y qué ocurre si se solicita tras empezar a rapear. El usuario propone además que el host pueda elegir el concepto; esa alternativa está en definición, incluyendo cómo elige y si requiere una opción de configuración. No dar por implementados ni completamente definidos estos controles.
+**Nuevo sorteo de concepto, solicitado:** añadir un botón para seleccionar otro concepto cuando ninguno de los dos MC conozca el mostrado. Se confirma que solo el host y el organizador pueden accionar ese botón; el rol de MC por sí solo no lo permite. Falta acordar en qué momentos puede usarse y qué ocurre si se solicita tras empezar a rapear. El usuario propone además que el host pueda elegir el concepto; esa alternativa está en definición, incluyendo cómo elige y si requiere una opción de configuración. No dar por implementados ni completamente definidos estos controles.
 
 **Orden aprobado:** elegir la cantidad de rondas y, dentro de cada ronda, Contenido → Intercambio → Cantidad de patrones. El contenido permite explicar las restricciones (por ejemplo, Deluxe requiere 4x4) y el intercambio determina las cantidades válidas (16x16 requiere 1 e incluye ida y vuelta). Mantener opciones incompatibles visibles, deshabilitadas y explicadas. El diseño completo y su implementación siguen pendientes.
 
@@ -48,7 +48,7 @@ Contenido definido por el usuario:
 
 N corresponde a las intervenciones configuradas por MC en 4x4, 8x8 y 12x12. El 16x16 mantiene su excepción ya acordada. A las casillas se suman Escena y Flow una vez por MC para toda la ronda.
 
-**Pendiente de precisar, una cuestión a la vez:** control del corte y reanudación del 16x16; permisos y momentos del nuevo sorteo de concepto; alternativa de elección del host; frecuencia de cambio de concepto en los demás intercambios; combinaciones restantes de contenido/intercambio y mecanismo de avance de palabras; tratamiento de un formato ya seleccionado que se vuelve incompatible al cambiar la cantidad de patrones. No deducir respuestas por el nombre del formato. Las nuevas definiciones deberán incorporarse a contratos por ronda, reloj, conceptos y puntuación antes de implementar el rediseño.
+**Pendiente de precisar, una cuestión a la vez:** control del corte y reanudación del 16x16; momentos permitidos del nuevo sorteo de concepto; alternativa de elección del host; frecuencia de cambio de concepto en los demás intercambios; combinaciones restantes de contenido/intercambio y mecanismo de avance de palabras; tratamiento de un formato ya seleccionado que se vuelve incompatible al cambiar la cantidad de patrones. No deducir respuestas por el nombre del formato. Las nuevas definiciones deberán incorporarse a contratos por ronda, reloj, conceptos y puntuación antes de implementar el rediseño.
 
 ## Decisiones del 23 de noviembre de 2026
 
