@@ -25,7 +25,7 @@ El recorrido de creación del torneo conserva la inscripción guiada y la confir
 Contenido definido por el usuario:
 
 - **Libre:** solo rapean.
-- **Con concepto/temática:** la petición inicial indica un concepto en cada patrón. Se aclara para 16x16 que hay un solo concepto durante todo el minuto de intervención, aunque FMS lo evalúe en seis casillas. El concepto permanece durante ese minuto y ambos MC comparten el mismo, según la confirmación del usuario. Se confirma que cambia al comenzar la vuelta B → A; el nuevo concepto también es compartido. La frecuencia en los demás intercambios sigue por precisar.
+- **Con concepto/temática:** se confirma un único concepto compartido por ambos MC durante toda la ronda de 4x4, 8x8 y 12x12, sin cambiarlo para cada nuevo par A → B ni para cada casilla FMS. Para 16x16 se había acordado mantenerlo durante cada minuto y cambiarlo en el corte para la vuelta B → A. La nueva aclaración «para todos […] toda la ronda» requiere confirmar si incluye los cuatro minutos del 16x16 o conserva aquella excepción; no resolver esa discrepancia mediante una suposición.
 - **Random Mode:** una palabra cada 10 segundos. Disponible en 4x4, 8x8, 12x12 y 16x16; el usuario corrige la restricción inicial a los dos intercambios largos.
 - **Hard Mode:** palabras cada 5 segundos. Disponible en 4x4, 8x8, 12x12 y 16x16, conforme a la misma corrección.
 - **Deluxe:** 4x4; las primeras dos intervenciones de cada MC son a capella y todas las restantes continúan en 4x4 libre con base, según la confirmación del usuario. Son dos intervenciones a capella por MC, no dos entre ambos. Se mantiene la restricción de al menos tres intervenciones por MC para 4x4 y el límite configurado de hasta cinco.
@@ -48,7 +48,7 @@ Contenido definido por el usuario:
 
 N corresponde a las intervenciones configuradas por MC en 4x4, 8x8 y 12x12. El 16x16 mantiene su excepción ya acordada. A las casillas se suman Escena y Flow una vez por MC para toda la ronda.
 
-**Pendiente de precisar, una cuestión a la vez:** frecuencia de cambio de concepto en los demás intercambios; combinaciones restantes de contenido/intercambio y mecanismo de avance de palabras; tratamiento de un formato ya seleccionado que se vuelve incompatible al cambiar la cantidad de patrones. No deducir respuestas por el nombre del formato. Las nuevas definiciones deberán incorporarse a contratos por ronda, reloj, conceptos y puntuación antes de implementar el rediseño.
+**Pendiente de precisar, una cuestión a la vez:** alcance de «un concepto para toda la ronda» en 16x16 frente al cambio previamente acordado para la vuelta; combinaciones restantes de contenido/intercambio y mecanismo de avance de palabras; tratamiento de un formato ya seleccionado que se vuelve incompatible al cambiar la cantidad de patrones. No deducir respuestas por el nombre del formato. Las nuevas definiciones deberán incorporarse a contratos por ronda, reloj, conceptos y puntuación antes de implementar el rediseño.
 
 ## Decisiones del 23 de noviembre de 2026
 
