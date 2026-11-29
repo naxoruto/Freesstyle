@@ -21,6 +21,12 @@ La [presentación oficial de octubre de 2021](https://urbanroosters.news/asi-va-
 
 El usuario confirma el 29/11 que **minutos a sangre** es el mismo bloque de **minutos libres de ida y vuelta**. Registrar los nombres como equivalentes y evitar añadir ambos como bloques distintos. La [retrospectiva oficial](https://urbanroosters.news/asi-ha-evolucionado-el-formato-fms-desde-sus-inicios/amp/) también muestra que los primeros años tenían personajes contrapuestos antes de su sustitución parcial por Random Mode y que el Deluxe inicial usaba tres patrones a capella. No extender automáticamente el Deluxe de dos entradas acordado para nuestra configuración a todas las temporadas antiguas.
 
+### FMS antiguo: adaptación aprobada para la app
+
+El 29/11 se aprueba conservar los seis bloques en **5 rondas**: **Easy + Hard (dos fases de la primera ronda) → Concepto/temática → Random Mode → Minutos a sangre (ida y vuelta) → Deluxe**. La referencia histórica se conserva; esta agrupación pertenece a la app y está pendiente de implementación.
+
+Falta definir duración, turnos, transición y puntuación de las dos fases, así como las cantidades y preselecciones restantes del formato antiguo. El editor, el reloj y las planillas deberán admitir fases dentro de una ronda. La base de entradas del Deluxe moderno no se traslada automáticamente al antiguo.
+
 ### FMS moderno: estructura documentada por Urban Roosters
 
 La [presentación oficial del formato](https://urbanroosters.news/asi-es-el-formato-fms-2024-25/) enumera cuatro rondas:
@@ -48,7 +54,7 @@ La petición original para el Random moderno incluye imágenes, concepto/temáti
 
 - Las seis casillas FMS de cada minuto y las doce por MC en ida más vuelta proceden de las decisiones ya confirmadas del usuario. No convertir «seis entradas» en seis intervenciones de un minuto cada una.
 - Las plantillas definen rondas, estímulos y turnos. Se conserva la elección independiente del método de cada juez, la mayoría de votos, el voto secreto inicial y el anuncio automático ya aprobados. Adoptar además la votación oficial moderna sería otra decisión.
-- El máximo confirmado el 29/11 es de **5 rondas por batalla**. La adaptación del formato antiguo debe resolver cómo representar sus bloques dentro de ese límite antes de implementar la plantilla; la referencia histórica no autoriza ampliarlo ni eliminar bloques automáticamente.
+- El máximo confirmado el 29/11 es de **5 rondas por batalla**. Para el antiguo se aprueba agrupar Easy y Hard como dos fases de la primera ronda, conservando sus seis bloques en cinco rondas; queda pendiente concretar y representar esas fases antes de implementar. La referencia histórica no autoriza ampliar el máximo ni eliminar bloques automáticamente.
 - Concretar las cantidades de las plantillas y revisar el límite de uno a cinco patrones del configurador. Si una edición necesita más, acordar su representación antes de modificar ese límite o recortar el formato.
 - Mantener identificada la adaptación de la app cuando difiera de la edición de referencia. Las reglas del editor, los extras de FMS y las fuentes históricas no se sustituyen entre sí automáticamente.
 
