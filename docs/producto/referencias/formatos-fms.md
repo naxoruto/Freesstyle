@@ -1,0 +1,58 @@
+# Formatos FMS: referencias para las plantillas
+
+Investigación realizada el **29 de noviembre de 2026**. Las referencias externas explican la competición; las decisiones de Freestyle Arena se registran por separado. Las nuevas plantillas y los formatos guardados todavía no están implementados.
+
+## Qué significa antiguo y moderno
+
+El usuario solicita dos plantillas llamadas **FMS antiguo** y **FMS moderno**. Son nombres de producto; FMS ha tenido varias versiones históricas, por lo que cada plantilla deberá identificar la edición de referencia antes de presentar sus cantidades como oficiales.
+
+### FMS antiguo: referencia de 2021
+
+La [presentación oficial de octubre de 2021](https://urbanroosters.news/asi-va-a-ser-el-nuevo-formato-fms/) permite reconstruir este recorrido:
+
+| Bloque | Referencia de la competición |
+|---|---|
+| Easy Mode | Un minuto por MC; estímulos verbales renovados cada diez segundos. |
+| Hard Mode | Un minuto por MC; renovación cada cinco segundos. |
+| Temáticas | Dos temas; cuatro patrones de cada MC para cada tema. |
+| Random Mode | Prueba variable: imágenes, objetos, personajes enfrentados, preguntas/respuestas o elección de estilo instrumental. La duración anunciada para esa edición es de 120 segundos. |
+| Minutos a sangre | Ataque y respuesta sin tema impuesto, con inversión del orden de los MC. |
+| Deluxe | Parte a capella y continuación mediante intercambio 4x4. El anuncio de esa edición reduce su duración a 120 segundos; el reparto exacto de las partes debe fijarse al concretar la plantilla. |
+
+Al esquema recordado por el usuario le faltaban los **minutos a sangre**. La [retrospectiva oficial](https://urbanroosters.news/asi-ha-evolucionado-el-formato-fms-desde-sus-inicios/amp/) también muestra que los primeros años tenían personajes contrapuestos antes de su sustitución parcial por Random Mode y que el Deluxe inicial usaba tres patrones a capella. No extender automáticamente el Deluxe de dos entradas acordado para nuestra configuración a todas las temporadas antiguas.
+
+### FMS moderno: estructura documentada por Urban Roosters
+
+La [presentación oficial del formato](https://urbanroosters.news/asi-es-el-formato-fms-2024-25/) enumera cuatro rondas:
+
+1. Una prueba de estímulos bajo el nombre Random Mode.
+2. Minutos libres de ida: A y después B, un minuto cada uno.
+3. Minutos libres de vuelta: B y después A, un minuto cada uno.
+4. Deluxe: inicio a capella y continuación 4x4 con instrumental.
+
+El usuario agrupa las dos rondas de minutos en un bloque de ida y vuelta. Esa representación es compatible como resumen, pero hay que distinguir **bloque**, **ronda** e **intervención** al construir la plantilla y las tablas de votación.
+
+El [reglamento oficial](https://urbanroosters.news/reglamento-disciplinario-freestyle-master-series-2025-26/) especifica dos entradas a capella por MC y seis intervenciones instrumentales en Deluxe. Ese inciso no aclara expresamente si las seis se cuentan por MC o entre ambos: no convertirlo sin más en un valor del selector. La referencia moderna usa notas de ronda de 0 a 10 y una valoración separada de la parte a capella; no equivale a la votación clásica patrón a patrón acordada para la app.
+
+**Precisión temporal:** las páginas oficiales consultadas tienen cabeceras de 2026/27, URL o fecha editorial de 2024 y, en el reglamento, texto de 2025/26. Registrar versión y fecha de consulta; no atribuir todas sus cifras a una temporada homogénea. Las pruebas concretas de Random también varían por evento.
+
+## Aclaración de nombres pendiente de aprobación
+
+En las fuentes FMS, **Easy Mode** significa palabras cada diez segundos. **Random Mode** es el bloque de prueba variable; no es sinónimo de ese intervalo. La [retrospectiva](https://urbanroosters.news/asi-ha-evolucionado-el-formato-fms-desde-sus-inicios/amp/) y la [presentación de 2021](https://urbanroosters.news/asi-va-a-ser-el-nuevo-formato-fms/) documentan esa diferencia.
+
+En la conversación de la app se había denominado Random Mode al cambio de palabra cada diez segundos. **Propuesta:** renombrar ese contenido a Easy Mode y reservar Random Mode para la selección de un tipo de estímulo. Mantener Hard Mode con cinco segundos. No cambiar contratos ni nombres existentes hasta aprobar esta reconciliación.
+
+El usuario propone para el Random moderno imágenes, concepto/temática, Easy, Hard y personajes contrapuestos. La investigación valida el carácter variable de la prueba; la lista exacta disponible en la app todavía debe acordarse e implementarse. Con imagen seguía señalado como futuro y personajes requiere definir la asignación de dos roles distintos. Una plantilla completa no puede ofrecer silenciosamente estímulos que la app aún no sabe ejecutar.
+
+## Encaje con las decisiones de la app
+
+- Las seis casillas FMS de cada minuto y las doce por MC en ida más vuelta proceden de las decisiones ya confirmadas del usuario. No convertir «seis entradas» en seis intervenciones de un minuto cada una.
+- Las plantillas definen rondas, estímulos y turnos. Se conserva la elección independiente del método de cada juez, la mayoría de votos, el voto secreto inicial y el anuncio automático ya aprobados. Adoptar además la votación oficial moderna sería otra decisión.
+- Concretar las cantidades de las plantillas y revisar el límite de uno a cinco patrones del configurador. Si una edición necesita más, acordar su representación antes de modificar ese límite o recortar el formato.
+- Mantener identificada la adaptación de la app cuando difiera de la edición de referencia. Las reglas del editor, los extras de FMS y las fuentes históricas no se sustituyen entre sí automáticamente.
+
+## Formatos personales
+
+Solicitud confirmada del 29/11: una persona con cuenta puede crear un formato con sus rondas, entradas y demás configuración, guardarlo y volver a utilizarlo después. Depende de la identidad persistente del [diseño de cuentas](../brainstorming/00-estructura-y-perfil.md); una sesión o nickname de sala no sustituye esa cuenta.
+
+Propuesta de experiencia, todavía por revisar: selector inicial con plantillas FMS, «Mis formatos» y «Personalizar»; guardar la composición con un nombre desde el mismo editor por ronda, y aplicar una copia al preparar otra batalla o torneo. La privacidad inicial, compartir formatos, actualizar uno guardado y el alcance de sus ajustes siguen abiertos. El requisito de cuenta para guardar no modifica por sí solo el acceso como invitado ya acordado.

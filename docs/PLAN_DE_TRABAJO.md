@@ -221,6 +221,7 @@ El usuario aprobó la [vista de juez](producto/propuestas/vista-juez.html) el 27
 | A5 | Historial de batallas/eventos (resultado, fecha, papel) | ✅ |
 | A6 | Invitado con nombre (regla común a los 3 modos) | ✅ DEC-004 |
 | A7 | Identificador público único (AKAs repetidos) | ✅ |
+| A8 | Formatos propios guardados en la cuenta | Solicitado el 29/11: crear con rondas/entradas, guardar y reutilizar; diseño pendiente. Depende de A1 y del editor por ronda; privacidad, compartir y actualización por definir |
 
 ### 8.3 Habilitadores técnicos
 - Autenticación (Google/correo) y esquema de cuentas (Prisma).
@@ -296,6 +297,8 @@ El usuario aprobó la [vista de juez](producto/propuestas/vista-juez.html) el 27
 **Palabras por intervención (29/11):** Random Mode y Hard Mode comienzan cada intervención con una palabra nueva y reinician el intervalo completo de cambio de palabras: 10 y 5 segundos. No se hereda el tiempo restante de la palabra del MC anterior. Mantener diferenciados el reloj de palabras, la duración de la intervención y las casillas FMS. Integración pendiente.
 
 **Conceptos y pausa (28/11):** incorporar al rediseño el corte confirmado A → B → corte → B → A del 16x16 y el nuevo sorteo solicitado cuando ambos MC desconocen el concepto. Se confirma que solo el host y el organizador pueden accionar el nuevo sorteo; aplicar el permiso tanto en interfaz como en servidor. Se confirma el sorteo únicamente antes de que el primer MC empiece a rapear con ese concepto; bloquearlo desde ese momento, incluso durante pausas o entre MC, sin reiniciar turnos ni notas. Durante el corte puede sortearse el concepto nuevo de la vuelta antes de que B empiece. Se confirma la espera durante el corte hasta que host u organizador pulse «Iniciar vuelta», con beat y concepto listos; la siguiente intervención empieza con B y el corte no consume tiempo de rap ni avanza automáticamente. Se aprueba que el host elija el concepto con ambas opciones: buscar y seleccionar del catálogo o escribir uno propio. Mantener la restricción previa al primer uso; integración pendiente.
+
+**Plantillas y formatos personales (29/11):** incorporar las plantillas solicitadas «FMS antiguo» y «FMS moderno» al diseño del selector inicial y la biblioteca personal vinculada a cuentas (A8). La [investigación oficial](producto/referencias/formatos-fms.md) diferencia las versiones históricas y los nombres Easy/Random. Resolver ese nombre, la edición de referencia y las cantidades antes de implementar; no limitar o adaptar silenciosamente una plantilla al máximo de cinco del editor. Imagen y personajes necesitan sus capacidades correspondientes. Conservar la elección individual del método de juez y los demás acuerdos de votación. Propuesta pendiente: plantillas / mis formatos / personalizar, guardado con nombre y aplicación de una copia desde el mismo editor de 1vs1/torneo. La persistencia personal depende de autenticación, propiedad y configuración por ronda versionada; no reutilizar tokens de sala como cuentas ni vincular activamente las batallas a una plantilla mutable.
 
 **Objetivo:** que los controles comunes se comporten y se vean de forma coherente en toda la web, y que las nuevas funcionalidades consulten primero el catálogo de componentes antes de añadir una implementación paralela.
 

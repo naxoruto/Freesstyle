@@ -50,6 +50,16 @@ N corresponde a las intervenciones configuradas por MC en 4x4, 8x8 y 12x12. El 1
 
 **Pendiente de precisar, una cuestión a la vez:** combinaciones restantes de contenido/intercambio; preselecciones restantes y presentación del recorrido guiado; tratamiento de un formato ya seleccionado que se vuelve incompatible al cambiar la cantidad de patrones. No deducir respuestas por el nombre del formato. Las nuevas definiciones deberán incorporarse a contratos por ronda, reloj, conceptos y puntuación antes de implementar el rediseño.
 
+### Plantillas FMS y formatos personales — solicitud del 29/11
+
+**Solicitado, pendiente de completar el diseño e implementar:** añadir plantillas denominadas «FMS antiguo» y «FMS moderno» y permitir que quien tenga cuenta cree, guarde y reutilice sus formatos con rondas, entradas y configuración. La propuesta previa de tres rondas libres como preselección no recibió aprobación y no se registra como valor inicial confirmado.
+
+La [investigación con fuentes de Urban Roosters](../referencias/formatos-fms.md) corrige el esquema antiguo añadiendo minutos a sangre; distingue la estructura moderna Random → ida → vuelta → Deluxe y el agrupamiento de los dos minutos que propone el usuario. Las cantidades y la edición de referencia de cada plantilla siguen por concretar.
+
+**Conflicto de nombres pendiente:** lo que llamamos Random Mode con palabras cada diez segundos corresponde a Easy Mode en FMS. Se propone renombrarlo y reservar Random Mode para la ronda de estímulo variable. La petición del usuario incluye como posibles pruebas imagen, concepto, Easy, Hard y personajes contrapuestos; imagen seguía como futuro y personajes aún necesita diseño. No habilitar esos tipos solo por figurar en una plantilla ni cambiar las reglas aprobadas de los jueces a partir de las fuentes externas.
+
+**Propuesta de recorrido, aún no aprobada:** elegir primero una plantilla FMS, un formato propio guardado o personalizar; continuar con el editor compartido por ronda y llegar al lobby editable. Guardar la composición con un nombre vinculado a la cuenta y aplicar una copia al reutilizarla. Privacidad, compartir, actualización y alcance de ajustes guardados siguen abiertos. El guardado depende de cuentas persistentes; no basta el nickname o la sesión de una sala.
+
 ## Decisiones del 23 de noviembre de 2026
 
 Estado: cambios de producto confirmados, pendientes de especificación final e implementación. Esta sección prevalece sobre las recomendaciones anteriores de este documento.

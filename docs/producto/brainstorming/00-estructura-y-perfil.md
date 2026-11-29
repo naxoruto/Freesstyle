@@ -11,6 +11,10 @@ Estado: brainstorming activo. Este documento registra la conversación; no autor
 - Permitir participar como invitado indicando un nombre, o con una cuenta que conserve perfil e historial.
 - Afinar las ideas y documentarlas antes de implementar.
 
+## Formatos propios guardados — solicitud del 29 de noviembre de 2026
+
+Se confirma la solicitud de que una persona con cuenta pueda crear un formato de batalla, configurar rondas y entradas, guardarlo y reutilizarlo después. El guardado pertenece a la cuenta persistente; no identificarla mediante un nickname o token de sala. El sistema de cuentas y esta biblioteca están pendientes de implementación. Privacidad, compartir y actualización de formatos siguen por definir. Coordinar el editor común de 1vs1/torneo con las [plantillas y referencias FMS](../referencias/formatos-fms.md); esta petición no altera por sí sola el acceso como invitado ya acordado.
+
 ## Antecedentes
 
 Las [notas anteriores](README.md) exploran flujos, perfiles, crew, nivel general y estadísticas por rol. Se conservan y se revisarán junto con estas decisiones nuevas. El detalle de cuentas todavía no está implementado por el hecho de haber sido propuesto.
