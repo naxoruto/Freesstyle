@@ -59,7 +59,9 @@ La [investigación con fuentes de Urban Roosters](../referencias/formatos-fms.md
 
 **Nombres confirmados el 29/11:** Easy Mode corresponde a palabras cada diez segundos; Random Mode queda reservado para la ronda de estímulo variable. El usuario aprueba corregir la denominación anterior del diseño. La petición del usuario incluye como posibles pruebas imagen, concepto, Easy, Hard y personajes contrapuestos; imagen seguía como futuro y personajes aún necesita diseño. No habilitar esos tipos solo por figurar en una plantilla ni cambiar las reglas aprobadas de los jueces a partir de las fuentes externas.
 
-**Propuesta de recorrido, aún no aprobada:** elegir primero una plantilla FMS, un formato propio guardado o personalizar; continuar con el editor compartido por ronda y llegar al lobby editable. Guardar la composición con un nombre vinculado a la cuenta y aplicar una copia al reutilizarla. Privacidad, compartir, actualización y alcance de ajustes guardados siguen abiertos. El guardado depende de cuentas persistentes; no basta el nickname o la sesión de una sala.
+**Propuesta de recorrido, aún no aprobada:** elegir primero una plantilla FMS, un formato propio guardado o personalizar; continuar con el editor compartido por ronda y llegar al lobby editable. Guardar la composición con un nombre vinculado a la cuenta y aplicar una copia al reutilizarla. Compartir, actualización y alcance de ajustes guardados siguen abiertos. El guardado depende de cuentas persistentes; no basta el nickname o la sesión de una sala.
+
+**Privacidad confirmada el 29/11:** los formatos propios guardados son privados por defecto y accesibles solo en la cuenta de su creador. Esa privacidad corresponde a la biblioteca personal; las reglas aplicadas en una batalla o torneo mantienen la visibilidad ya acordada para sus participantes.
 
 ## Decisiones del 23 de noviembre de 2026
 

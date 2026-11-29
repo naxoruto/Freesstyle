@@ -55,4 +55,6 @@ El usuario propone para el Random moderno imágenes, concepto/temática, Easy, H
 
 Solicitud confirmada del 29/11: una persona con cuenta puede crear un formato con sus rondas, entradas y demás configuración, guardarlo y volver a utilizarlo después. Depende de la identidad persistente del [diseño de cuentas](../brainstorming/00-estructura-y-perfil.md); una sesión o nickname de sala no sustituye esa cuenta.
 
-Propuesta de experiencia, todavía por revisar: selector inicial con plantillas FMS, «Mis formatos» y «Personalizar»; guardar la composición con un nombre desde el mismo editor por ronda, y aplicar una copia al preparar otra batalla o torneo. La privacidad inicial, compartir formatos, actualizar uno guardado y el alcance de sus ajustes siguen abiertos. El requisito de cuenta para guardar no modifica por sí solo el acceso como invitado ya acordado.
+Propuesta de experiencia, todavía por revisar: selector inicial con plantillas FMS, «Mis formatos» y «Personalizar»; guardar la composición con un nombre desde el mismo editor por ronda, y aplicar una copia al preparar otra batalla o torneo. Compartir formatos, actualizar uno guardado y el alcance de sus ajustes siguen abiertos.
+
+**Privacidad aprobada el 29/11:** la biblioteca de formatos propios es privada por defecto y accesible solo en la cuenta de su creador. Las reglas de una batalla o torneo que use un formato siguen siendo visibles conforme a los acuerdos de esa experiencia. El requisito de cuenta para guardar no modifica por sí solo el acceso como invitado ya acordado.

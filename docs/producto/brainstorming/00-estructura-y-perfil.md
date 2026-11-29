@@ -13,7 +13,7 @@ Estado: brainstorming activo. Este documento registra la conversación; no autor
 
 ## Formatos propios guardados — solicitud del 29 de noviembre de 2026
 
-Se confirma la solicitud de que una persona con cuenta pueda crear un formato de batalla, configurar rondas y entradas, guardarlo y reutilizarlo después. El guardado pertenece a la cuenta persistente; no identificarla mediante un nickname o token de sala. El sistema de cuentas y esta biblioteca están pendientes de implementación. Privacidad, compartir y actualización de formatos siguen por definir. Coordinar el editor común de 1vs1/torneo con las [plantillas y referencias FMS](../referencias/formatos-fms.md); esta petición no altera por sí sola el acceso como invitado ya acordado.
+Se confirma la solicitud de que una persona con cuenta pueda crear un formato de batalla, configurar rondas y entradas, guardarlo y reutilizarlo después. El guardado pertenece a la cuenta persistente; no identificarla mediante un nickname o token de sala. El sistema de cuentas y esta biblioteca están pendientes de implementación. Se confirma que los formatos guardados son privados por defecto, accesibles solo desde la cuenta de su creador. Compartir y actualizar formatos siguen por definir. La privacidad de la biblioteca no modifica la visibilidad acordada de las reglas de una sala que utilice ese formato. Coordinar el editor común de 1vs1/torneo con las [plantillas y referencias FMS](../referencias/formatos-fms.md); esta petición no altera por sí sola el acceso como invitado ya acordado.
 
 ## Antecedentes
 
