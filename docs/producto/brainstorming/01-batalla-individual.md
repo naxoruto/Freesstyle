@@ -60,7 +60,7 @@ La [investigación con fuentes de Urban Roosters](../referencias/formatos-fms.md
 **Estructura de FMS antiguo confirmada el 29/11; pendiente de implementar:** conservar los seis bloques dentro del máximo de **5 rondas** agrupando Easy y Hard como dos fases de la primera ronda:
 
 1. Easy Mode → Hard Mode, dos fases de una sola ronda.
-2. Concepto/temática: un único tema compartido por ambos MC durante toda la ronda, confirmado el 29/11; no dividirla en dos fases temáticas. Intercambio y cantidad de entradas pendientes.
+2. Concepto/temática: un único tema compartido por ambos MC durante toda la ronda, confirmado el 29/11; no dividirla en dos fases temáticas. Base confirmada el 29/11: 4x4 con 4 entradas por MC, alternando hasta completar las cuatro de cada uno; abre quien corresponda según la alternancia entre rondas.
 3. Random Mode.
 4. Minutos a sangre (ida y vuelta).
 5. Deluxe.
@@ -80,6 +80,14 @@ La agrupación es una adaptación de la app; no elimina bloques ni aumenta el m�
 **Privacidad confirmada el 29/11:** los formatos propios guardados son privados por defecto y accesibles solo en la cuenta de su creador. Esa privacidad corresponde a la biblioteca personal; las reglas aplicadas en una batalla o torneo mantienen la visibilidad ya acordada para sus participantes.
 
 **Propuesta visual para revisar el recorrido (29/11):** [configuración de rondas](../propuestas/configurar-rondas.html). Permite avanzar por rondas, ver restricciones con explicación, revisar reglas separadas, actualizar solo la composición de rondas y volver a editar desde un resumen de lobby. El paso «Rondas» no incluye «Editar» por ronda y permite hasta 5 rondas, según lo confirmado el 29/11. Sus cantidades iniciales son ilustrativas y no fijan preselecciones de producción. El selector FMS, la cuenta real y la edición modal en la aplicación no están integrados. La implementación deberá reutilizar las primitivas UI y `Dialog` para la edición desde el lobby. Verificada sintaxis y recorrido lógico con DOM simulado; la comprobación en navegador real no pudo ejecutarse en este entorno. Pendiente de revisión visual y aprobación del usuario.
+
+### Moneda y apertura de rondas — confirmado el 29/11
+
+Al inicio de la batalla se lanza una única moneda entre los dos MC. Quien gana el lanzamiento obtiene el derecho a elegir si empieza o contesta; ganar la moneda no obliga a empezar. Una vez elegido quién abre la primera ronda, la apertura se alterna entre rondas: si A abre la primera, B abre la segunda, A la tercera y así sucesivamente. No repetir la moneda en cada ronda.
+
+Distinguir la identidad y el puesto de cada MC de su orden de intervención: no intercambiar sus identificadores ni sus puntuaciones para cambiar quién abre. Las secuencias A/B anteriores son ejemplos relativos al abridor y al respondedor de la ronda, no una obligación de que el puesto MC1 abra siempre. Si B abre una ronda de ida y vuelta, se juega B → A → corte → A → B. Easy y Hard siguen siendo dos fases de una misma ronda y mantienen el orden entre fases ya aprobado; no contarlas como dos rondas para alternar la apertura.
+
+Decisión confirmada, pendiente de implementación. Registrar y recuperar la elección inicial y la apertura de cada ronda sin volver a lanzar la moneda tras una recarga o recuperación. Falta concretar cómo se realiza y presenta el lanzamiento, quién registra la elección cuando un MC está presencial sin dispositivo y el orden de apertura de las réplicas.
 
 ## Decisiones del 23 de noviembre de 2026
 
