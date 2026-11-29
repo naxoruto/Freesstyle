@@ -25,7 +25,7 @@ El usuario confirma el 29/11 que **minutos a sangre** es el mismo bloque de **mi
 
 El 29/11 se aprueba conservar los seis bloques en **5 rondas**: **Easy + Hard (dos fases de la primera ronda) → Concepto/temática → Random Mode → Minutos a sangre (ida y vuelta) → Deluxe**. La referencia histórica se conserva; esta agrupación pertenece a la app y está pendiente de implementación.
 
-Falta definir duración, turnos, transición y puntuación de las dos fases, así como las cantidades y preselecciones restantes del formato antiguo. El editor, el reloj y las planillas deberán admitir fases dentro de una ronda. La base de entradas del Deluxe moderno no se traslada automáticamente al antiguo.
+Se confirma el 29/11 que, en votación clásica FMS, cada fase Easy y Hard tiene sus propias notas de Escena y Flow por MC, además de sus patrones, con escala 0–4 en pasos de 0,5 y suma directa. Es la excepción aprobada a los agregados únicos de una ronda sin fases. Falta definir duración, turnos y transición de las dos fases, así como las cantidades y preselecciones restantes del formato antiguo. El editor, el reloj y las planillas deberán admitir fases dentro de una ronda. La base de entradas del Deluxe moderno no se traslada automáticamente al antiguo.
 
 ### FMS moderno: estructura documentada por Urban Roosters
 
