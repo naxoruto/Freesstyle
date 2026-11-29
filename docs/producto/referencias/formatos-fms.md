@@ -48,6 +48,7 @@ El usuario propone para el Random moderno imágenes, concepto/temática, Easy, H
 
 - Las seis casillas FMS de cada minuto y las doce por MC en ida más vuelta proceden de las decisiones ya confirmadas del usuario. No convertir «seis entradas» en seis intervenciones de un minuto cada una.
 - Las plantillas definen rondas, estímulos y turnos. Se conserva la elección independiente del método de cada juez, la mayoría de votos, el voto secreto inicial y el anuncio automático ya aprobados. Adoptar además la votación oficial moderna sería otra decisión.
+- El máximo confirmado el 29/11 es de **5 rondas por batalla**. La adaptación del formato antiguo debe resolver cómo representar sus bloques dentro de ese límite antes de implementar la plantilla; la referencia histórica no autoriza ampliarlo ni eliminar bloques automáticamente.
 - Concretar las cantidades de las plantillas y revisar el límite de uno a cinco patrones del configurador. Si una edición necesita más, acordar su representación antes de modificar ese límite o recortar el formato.
 - Mantener identificada la adaptación de la app cuando difiera de la edición de referencia. Las reglas del editor, los extras de FMS y las fuentes históricas no se sustituyen entre sí automáticamente.
 

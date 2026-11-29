@@ -55,7 +55,7 @@
     <section data-panel="count">
       <h3>Empieza con una base y hazla tuya</h3>
       <p class="setup-help help-extra">Las opciones ya están elegidas. Puedes revisarlas o cambiar cada ronda antes de llegar al lobby.</p>
-      <div class="setup-count"><label for="setup-round-count">¿Cuántas rondas tendrá la batalla?</label><input id="setup-round-count" type="number" min="1" max="8" value="2"></div>
+      <div class="setup-count"><label for="setup-round-count">¿Cuántas rondas tendrá la batalla? (1 a 5)</label><input id="setup-round-count" type="number" min="1" max="5" value="2"></div>
       <div id="setup-round-list" class="setup-list"></div>
       <div class="setup-footer"><span class="setup-help">Puedes volver a este paso.</span><button type="button" class="setup-button setup-primary cursor-interaction" data-action="begin">Siguiente →</button></div>
     </section>
@@ -128,7 +128,7 @@
     root.querySelectorAll('[data-stage]').forEach(el => { if(el.dataset.stage===state.view)el.setAttribute('aria-current','step'); else el.removeAttribute('aria-current'); });
     find('setup-title').textContent = state.view==='lobby'?'Tu batalla está en el lobby':state.view==='review'?'Revisa tu batalla':state.fromLobby && state.view==='edit'?'Editar rondas':'Prepara tus rondas';
     find('setup-round-count').value=state.rounds.length;
-    find('setup-round-list').innerHTML=state.rounds.map((item,i)=>row(item,i,true)).join('');
+    find('setup-round-list').innerHTML=state.rounds.map((item,i)=>row(item,i,false)).join('');
     find('setup-review-rounds').innerHTML=state.rounds.map((item,i)=>row(item,i,true)).join('');
     find('setup-lobby-rounds').innerHTML=state.rounds.map((item,i)=>row(item,i,false)).join('');
     find('setup-round-tabs').innerHTML=state.rounds.map((item,i)=>'<button type="button" class="setup-button cursor-interaction" data-round="'+i+'" aria-pressed="'+(state.active===i)+'">Ronda '+(i+1)+'</button>').join('');
@@ -162,7 +162,7 @@
   }
   function restore(snapshot) {
     const saved=snapshot && snapshot.privateContent && snapshot.privateContent.state;
-    if(!saved || !Array.isArray(saved.rounds) || saved.rounds.length<1 || saved.rounds.length>8 || !saved.rounds.every(item=>item && contentKeys.includes(item.content) && [null,4,8,12,16].includes(item.exchange) && (item.entries===null || Number.isInteger(item.entries) && item.entries>=1 && item.entries<=5)))return;
+    if(!saved || !Array.isArray(saved.rounds) || saved.rounds.length<1 || saved.rounds.length>5 || !saved.rounds.every(item=>item && contentKeys.includes(item.content) && [null,4,8,12,16].includes(item.exchange) && (item.entries===null || Number.isInteger(item.entries) && item.entries>=1 && item.entries<=5)))return;
     state.rounds=clone(saved.rounds); state.active=Math.max(0,Math.min(Math.trunc(Number(saved.active)||0),state.rounds.length-1)); state.view=['count','edit','review','lobby'].includes(saved.view)?saved.view:'count';
     state.vote=saved.vote==='live'?'live':'secret'; state.delivery=saved.delivery==='manual'?'manual':'all'; state.rules=!!saved.rules; state.fromLobby=!!saved.fromLobby;
     state.saved=Array.isArray(saved.saved)?clone(saved.saved):clone(state.rounds);
@@ -192,7 +192,7 @@
     render();if(focusSelector){const replacement=Array.from(root.querySelectorAll(focusSelector)).find(el=>el.offsetParent!==null);if(replacement && !replacement.disabled)replacement.focus({preventScroll:true});}persist();
   });
   find('setup-round-count').addEventListener('change',event=>{
-    const n=Math.max(1,Math.min(8,Math.trunc(Number(event.target.value)||1)));
+    const n=Math.max(1,Math.min(5,Math.trunc(Number(event.target.value)||1)));
     state.rounds=Array.from({length:n},(_,i)=>state.rounds[i]||blank());state.active=Math.min(state.active,n-1);render();persist();
   });
   restore(window.openai && window.openai.widgetState);render();
