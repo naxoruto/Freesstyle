@@ -30,7 +30,7 @@ La [presentación oficial del formato](https://urbanroosters.news/asi-es-el-form
 3. Minutos libres de vuelta: B y después A, un minuto cada uno.
 4. Deluxe: inicio a capella y continuación 4x4 con instrumental.
 
-El usuario agrupa las dos rondas de minutos en un bloque de ida y vuelta. Esa representación es compatible como resumen, pero hay que distinguir **bloque**, **ronda** e **intervención** al construir la plantilla y las tablas de votación.
+**Adaptación de la app aprobada el 29/11; pendiente de implementar:** FMS moderno tendrá **3 rondas: Random Mode → Minutos a sangre (ida y vuelta) → Deluxe**. Las dos partes de minutos forman una sola ronda de 16x16, con la secuencia y el corte ya acordados A → B → corte → B → A. La fuente conserva sus cuatro rondas históricas; la plantilla de la app agrupa ida y vuelta. Distinguir esa adaptación al construir la plantilla y las tablas de votación. La elección del estímulo, intercambio y cantidad de Random Mode y el total de entradas del Deluxe siguen por concretar.
 
 El [reglamento oficial](https://urbanroosters.news/reglamento-disciplinario-freestyle-master-series-2025-26/) especifica dos entradas a capella por MC y seis intervenciones instrumentales en Deluxe. Ese inciso no aclara expresamente si las seis se cuentan por MC o entre ambos: no convertirlo sin más en un valor del selector. La referencia moderna usa notas de ronda de 0 a 10 y una valoración separada de la parte a capella; no equivale a la votación clásica patrón a patrón acordada para la app.
 
