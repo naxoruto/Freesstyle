@@ -53,17 +53,21 @@ N corresponde a las intervenciones configuradas por MC en 4x4, 8x8 y 12x12. El 1
 
 ### Plantillas FMS y formatos personales — solicitud del 29/11
 
-**Solicitado, pendiente de completar el diseño e implementar:** añadir plantillas denominadas «FMS antiguo» y «FMS moderno» y permitir que quien tenga cuenta cree, guarde y reutilice sus formatos con rondas, entradas y configuración. La propuesta previa de tres rondas libres como preselección no recibió aprobación y no se registra como valor inicial confirmado.
+**Solicitado, pendiente de completar el diseño e implementar:** añadir plantillas denominadas «FMS antiguo» y «FMS moderno» y permitir que quien tenga cuenta cree, guarde y reutilice sus formatos con rondas, contenido y entradas. La propuesta previa de tres rondas libres como preselección no recibió aprobación y no se registra como valor inicial confirmado.
 
 La [investigación con fuentes de Urban Roosters](../referencias/formatos-fms.md) documenta el bloque antiguo de minutos a sangre y la estructura moderna Random → ida → vuelta → Deluxe. El usuario confirma que «minutos a sangre» es el mismo bloque de minutos libres de ida y vuelta; no añadirlo como otro bloque independiente. Las cantidades y la edición de referencia de cada plantilla siguen por concretar.
 
 **Nombres confirmados el 29/11:** Easy Mode corresponde a palabras cada diez segundos; Random Mode queda reservado para la ronda de estímulo variable. El usuario aprueba corregir la denominación anterior del diseño. La petición del usuario incluye como posibles pruebas imagen, concepto, Easy, Hard y personajes contrapuestos; imagen seguía como futuro y personajes aún necesita diseño. No habilitar esos tipos solo por figurar en una plantilla ni cambiar las reglas aprobadas de los jueces a partir de las fuentes externas.
 
-**Propuesta de recorrido, aún no aprobada:** elegir primero una plantilla FMS, un formato propio guardado o personalizar; continuar con el editor compartido por ronda y llegar al lobby editable. Guardar la composición con un nombre vinculado a la cuenta. Compartir y alcance de ajustes guardados siguen abiertos. El guardado depende de cuentas persistentes; no basta el nickname o la sesión de una sala.
+**Propuesta de recorrido, aún no aprobada:** elegir primero una plantilla FMS, un formato propio guardado o personalizar; continuar con el editor compartido por ronda y llegar al lobby editable. Guardar la composición con un nombre vinculado a la cuenta. Compartir formatos sigue abierto. El guardado depende de cuentas persistentes; no basta el nickname o la sesión de una sala.
+
+**Alcance del guardado confirmado el 29/11:** guardar solo la composición de rondas: su contenido, intercambio y cantidad de entradas. Voto secreto/en vivo, forma de anuncio del ganador y límites/reglas de réplicas se configuran por batalla y quedan fuera de la plantilla. Cargar o actualizar un formato no cambia esos ajustes de la sala. La elección individual del método de cada juez se mantiene aparte.
 
 **Uso y actualización confirmados el 29/11:** al aplicar un formato guardado, trabajar sobre una copia para la batalla que se prepara. Los ajustes de esa preparación afectan solo a esa batalla. El formato de la biblioteca se modifica únicamente al pulsar «Actualizar formato»; no guardar esos cambios automáticamente ni alterar otras salas que ya lo usaron. La actualización pertenece a la cuenta propietaria.
 
 **Privacidad confirmada el 29/11:** los formatos propios guardados son privados por defecto y accesibles solo en la cuenta de su creador. Esa privacidad corresponde a la biblioteca personal; las reglas aplicadas en una batalla o torneo mantienen la visibilidad ya acordada para sus participantes.
+
+**Propuesta visual para revisar el recorrido (29/11):** [configuración de rondas](../propuestas/configurar-rondas.html). Permite avanzar por rondas, ver restricciones con explicación, revisar reglas separadas, actualizar solo la composición de rondas y volver a editar desde un resumen de lobby. Es una maqueta de un formato personal con datos ilustrativos; sus cantidades iniciales y límite de rondas no fijan valores de producción. El selector FMS, la cuenta real y la edición modal en la aplicación no están integrados. La implementación deberá reutilizar las primitivas UI y `Dialog` para la edición desde el lobby. Verificada sintaxis y recorrido lógico con DOM simulado; la comprobación en navegador real no pudo ejecutarse en este entorno. Pendiente de revisión visual y aprobación del usuario.
 
 ## Decisiones del 23 de noviembre de 2026
 
