@@ -16,7 +16,7 @@ El recorrido de creación del torneo conserva la inscripción guiada y la confir
 
 | Elección | Opciones y reglas confirmadas |
 |---|---|
-| Contenido | Libre, Con concepto/temática, Random Mode, Hard Mode y Deluxe. Con imagen queda para el futuro. |
+| Contenido | Libre, Con concepto/temática, Easy Mode, Hard Mode y Deluxe; Random Mode como prueba variable de las plantillas FMS. Con imagen queda para el futuro. |
 | Intercambio | 4x4, 8x8, 12x12 (30 segundos por intervención, alternando A → B → A → B…) y 16x16 (1 minuto por intervención). Se confirma que 16x16 recorre A → B → B → A, con un minuto en cada intervención: cuatro minutos de rap en total (dos por MC), sin contar pausas. En 12x12 no se impone la inversión B → A de la vuelta del 16x16; se mantiene la alternancia entre MC. |
 | Cantidad de patrones | 1, 2, 3, 4 o 5, con restricciones según intercambio. En 4x4, solo 3, 4 o 5; en 16x16, obligatoriamente 1 y con ida y vuelta en orden A → B → B → A. No asumir que ese «1» elimina la vuelta. |
 
@@ -26,8 +26,9 @@ Contenido definido por el usuario:
 
 - **Libre:** solo rapean.
 - **Con concepto/temática:** se confirma un único concepto compartido por ambos MC durante toda la ronda de 4x4, 8x8 y 12x12, sin cambiarlo para cada nuevo par A → B ni para cada casilla FMS. El 29/11 se confirma mantener la excepción de 16x16: un concepto compartido durante la ida A → B y otro concepto compartido durante la vuelta B → A, con cambio en el corte entre ambas. Se mantienen las seis casillas FMS por minuto.
-- **Random Mode:** una palabra cada 10 segundos. Disponible en 4x4, 8x8, 12x12 y 16x16. El 29/11 se confirma que cada intervención comienza con una palabra nueva y reinicia el intervalo completo de 10 segundos; el MC no hereda el tiempo restante de la palabra anterior.
+- **Easy Mode:** una palabra cada 10 segundos. Disponible en 4x4, 8x8, 12x12 y 16x16. El 29/11 se confirma que cada intervención comienza con una palabra nueva y reinicia el intervalo completo de 10 segundos; el MC no hereda el tiempo restante de la palabra anterior.
 - **Hard Mode:** palabras cada 5 segundos. Disponible en 4x4, 8x8, 12x12 y 16x16. El 29/11 se confirma que cada intervención comienza con una palabra nueva y reinicia el intervalo completo de 5 segundos.
+- **Random Mode:** nombre reservado desde el 29/11 para la prueba de estímulo variable de FMS, diferenciada del Easy de palabras cada diez segundos. Las pruebas disponibles y su selección se concretan con las plantillas.
 - **Deluxe:** 4x4; las primeras dos intervenciones de cada MC son a capella y todas las restantes continúan en 4x4 libre con base, según la confirmación del usuario. Son dos intervenciones a capella por MC, no dos entre ambos. Se mantiene la restricción de al menos tres intervenciones por MC para 4x4 y el límite configurado de hasta cinco.
 - **Con imagen:** funcionalidad futura; no habilitarla como si estuviera disponible.
 
@@ -54,9 +55,9 @@ N corresponde a las intervenciones configuradas por MC en 4x4, 8x8 y 12x12. El 1
 
 **Solicitado, pendiente de completar el diseño e implementar:** añadir plantillas denominadas «FMS antiguo» y «FMS moderno» y permitir que quien tenga cuenta cree, guarde y reutilice sus formatos con rondas, entradas y configuración. La propuesta previa de tres rondas libres como preselección no recibió aprobación y no se registra como valor inicial confirmado.
 
-La [investigación con fuentes de Urban Roosters](../referencias/formatos-fms.md) corrige el esquema antiguo añadiendo minutos a sangre; distingue la estructura moderna Random → ida → vuelta → Deluxe y el agrupamiento de los dos minutos que propone el usuario. Las cantidades y la edición de referencia de cada plantilla siguen por concretar.
+La [investigación con fuentes de Urban Roosters](../referencias/formatos-fms.md) documenta el bloque antiguo de minutos a sangre y la estructura moderna Random → ida → vuelta → Deluxe. El usuario confirma que «minutos a sangre» es el mismo bloque de minutos libres de ida y vuelta; no añadirlo como otro bloque independiente. Las cantidades y la edición de referencia de cada plantilla siguen por concretar.
 
-**Conflicto de nombres pendiente:** lo que llamamos Random Mode con palabras cada diez segundos corresponde a Easy Mode en FMS. Se propone renombrarlo y reservar Random Mode para la ronda de estímulo variable. La petición del usuario incluye como posibles pruebas imagen, concepto, Easy, Hard y personajes contrapuestos; imagen seguía como futuro y personajes aún necesita diseño. No habilitar esos tipos solo por figurar en una plantilla ni cambiar las reglas aprobadas de los jueces a partir de las fuentes externas.
+**Nombres confirmados el 29/11:** Easy Mode corresponde a palabras cada diez segundos; Random Mode queda reservado para la ronda de estímulo variable. El usuario aprueba corregir la denominación anterior del diseño. La petición del usuario incluye como posibles pruebas imagen, concepto, Easy, Hard y personajes contrapuestos; imagen seguía como futuro y personajes aún necesita diseño. No habilitar esos tipos solo por figurar en una plantilla ni cambiar las reglas aprobadas de los jueces a partir de las fuentes externas.
 
 **Propuesta de recorrido, aún no aprobada:** elegir primero una plantilla FMS, un formato propio guardado o personalizar; continuar con el editor compartido por ronda y llegar al lobby editable. Guardar la composición con un nombre vinculado a la cuenta y aplicar una copia al reutilizarla. Privacidad, compartir, actualización y alcance de ajustes guardados siguen abiertos. El guardado depende de cuentas persistentes; no basta el nickname o la sesión de una sala.
 

@@ -19,7 +19,7 @@ La [presentación oficial de octubre de 2021](https://urbanroosters.news/asi-va-
 | Minutos a sangre | Ataque y respuesta sin tema impuesto, con inversión del orden de los MC. |
 | Deluxe | Parte a capella y continuación mediante intercambio 4x4. El anuncio de esa edición reduce su duración a 120 segundos; el reparto exacto de las partes debe fijarse al concretar la plantilla. |
 
-Al esquema recordado por el usuario le faltaban los **minutos a sangre**. La [retrospectiva oficial](https://urbanroosters.news/asi-ha-evolucionado-el-formato-fms-desde-sus-inicios/amp/) también muestra que los primeros años tenían personajes contrapuestos antes de su sustitución parcial por Random Mode y que el Deluxe inicial usaba tres patrones a capella. No extender automáticamente el Deluxe de dos entradas acordado para nuestra configuración a todas las temporadas antiguas.
+El usuario confirma el 29/11 que **minutos a sangre** es el mismo bloque de **minutos libres de ida y vuelta**. Registrar los nombres como equivalentes y evitar añadir ambos como bloques distintos. La [retrospectiva oficial](https://urbanroosters.news/asi-ha-evolucionado-el-formato-fms-desde-sus-inicios/amp/) también muestra que los primeros años tenían personajes contrapuestos antes de su sustitución parcial por Random Mode y que el Deluxe inicial usaba tres patrones a capella. No extender automáticamente el Deluxe de dos entradas acordado para nuestra configuración a todas las temporadas antiguas.
 
 ### FMS moderno: estructura documentada por Urban Roosters
 
@@ -36,11 +36,11 @@ El [reglamento oficial](https://urbanroosters.news/reglamento-disciplinario-free
 
 **Precisión temporal:** las páginas oficiales consultadas tienen cabeceras de 2026/27, URL o fecha editorial de 2024 y, en el reglamento, texto de 2025/26. Registrar versión y fecha de consulta; no atribuir todas sus cifras a una temporada homogénea. Las pruebas concretas de Random también varían por evento.
 
-## Aclaración de nombres pendiente de aprobación
+## Terminología aprobada el 29/11
 
 En las fuentes FMS, **Easy Mode** significa palabras cada diez segundos. **Random Mode** es el bloque de prueba variable; no es sinónimo de ese intervalo. La [retrospectiva](https://urbanroosters.news/asi-ha-evolucionado-el-formato-fms-desde-sus-inicios/amp/) y la [presentación de 2021](https://urbanroosters.news/asi-va-a-ser-el-nuevo-formato-fms/) documentan esa diferencia.
 
-En la conversación de la app se había denominado Random Mode al cambio de palabra cada diez segundos. **Propuesta:** renombrar ese contenido a Easy Mode y reservar Random Mode para la selección de un tipo de estímulo. Mantener Hard Mode con cinco segundos. No cambiar contratos ni nombres existentes hasta aprobar esta reconciliación.
+En la conversación de la app se había denominado Random Mode al cambio de palabra cada diez segundos. **Aprobado por el usuario el 29/11:** corregirlo a Easy Mode y reservar Random Mode para la prueba de estímulo variable. Hard Mode conserva los cinco segundos. La documentación del diseño adopta estos nombres; los nuevos modos y contratos siguen pendientes de implementar.
 
 El usuario propone para el Random moderno imágenes, concepto/temática, Easy, Hard y personajes contrapuestos. La investigación valida el carácter variable de la prueba; la lista exacta disponible en la app todavía debe acordarse e implementarse. Con imagen seguía señalado como futuro y personajes requiere definir la asignación de dos roles distintos. Una plantilla completa no puede ofrecer silenciosamente estímulos que la app aún no sabe ejecutar.
 
