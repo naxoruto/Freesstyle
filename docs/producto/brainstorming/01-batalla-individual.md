@@ -60,7 +60,7 @@ La [investigación con fuentes de Urban Roosters](../referencias/formatos-fms.md
 **Estructura de FMS antiguo confirmada el 29/11; pendiente de implementar:** conservar los seis bloques dentro del máximo de **5 rondas** agrupando Easy y Hard como dos fases de la primera ronda:
 
 1. Easy Mode → Hard Mode, dos fases de una sola ronda.
-2. Concepto/temática.
+2. Concepto/temática: un único tema compartido por ambos MC durante toda la ronda, confirmado el 29/11; no dividirla en dos fases temáticas. Intercambio y cantidad de entradas pendientes.
 3. Random Mode.
 4. Minutos a sangre (ida y vuelta).
 5. Deluxe.
