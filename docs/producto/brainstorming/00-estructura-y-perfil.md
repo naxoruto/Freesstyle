@@ -17,6 +17,8 @@ Se confirma la solicitud de que una persona con cuenta pueda crear un formato de
 
 Acceso a «Mis formatos» confirmado el 29/11: si la persona no ha iniciado sesión, mostrar un mensaje y un botón «Iniciar sesión» para acceder a su biblioteca privada. La cuenta puede existir aunque la sesión no esté iniciada; no confundir este estado con una biblioteca vacía. Diseño registrado, pendiente de implementación. El registro y la autenticación continúan pendientes de definición e implementación.
 
+Biblioteca vacía confirmada el 29/11: con sesión iniciada y sin formatos guardados, mostrar «Crear mi primer formato» para abrir el editor compartido de rondas, contenido y entradas. Diseño registrado, pendiente de implementación. El editor de la biblioteca reutiliza las reglas de composición de formatos; la identidad y la biblioteca siguen pendientes de implementación.
+
 ## Antecedentes
 
 Las [notas anteriores](README.md) exploran flujos, perfiles, crew, nivel general y estadísticas por rol. Se conservan y se revisarán junto con estas decisiones nuevas. El detalle de cuentas todavía no está implementado por el hecho de haber sido propuesto.
