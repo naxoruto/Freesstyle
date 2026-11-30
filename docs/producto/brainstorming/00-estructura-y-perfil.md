@@ -21,6 +21,8 @@ Biblioteca vacía confirmada el 29/11: con sesión iniciada y sin formatos guard
 
 Nombre confirmado el 29/11: guardar un formato requiere un nombre obligatorio para reconocerlo en «Mis formatos», por ejemplo «Entrenamiento semanal». Rechazar un nombre vacío o formado solo por espacios. El nombre es una etiqueta de la biblioteca; la composición guardada sigue limitada a rondas, contenido, intercambio y entradas. Pendiente de implementación.
 
+Gestión de «Mis formatos» confirmada el 29/11: la cuenta propietaria puede renombrar y eliminar sus formatos. Renombrar exige un nombre válido según la regla de nombre obligatorio. Eliminar requiere confirmación antes de efectuar el borrado y permite cancelar conservando el formato. Estas acciones solo afectan a la biblioteca propia; las batallas que ya aplicaron una copia conservan su configuración. Aplicar la propiedad del formato en interfaz y servidor. Decisión registrada, pendiente de implementación.
+
 ## Antecedentes
 
 Las [notas anteriores](README.md) exploran flujos, perfiles, crew, nivel general y estadísticas por rol. Se conservan y se revisarán junto con estas decisiones nuevas. El detalle de cuentas todavía no está implementado por el hecho de haber sido propuesto.
