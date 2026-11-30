@@ -19,6 +19,8 @@ Acceso a «Mis formatos» confirmado el 29/11: si la persona no ha iniciado sesi
 
 Biblioteca vacía confirmada el 29/11: con sesión iniciada y sin formatos guardados, mostrar «Crear mi primer formato» para abrir el editor compartido de rondas, contenido y entradas. Diseño registrado, pendiente de implementación. El editor de la biblioteca reutiliza las reglas de composición de formatos; la identidad y la biblioteca siguen pendientes de implementación.
 
+Nombre confirmado el 29/11: guardar un formato requiere un nombre obligatorio para reconocerlo en «Mis formatos», por ejemplo «Entrenamiento semanal». Rechazar un nombre vacío o formado solo por espacios. El nombre es una etiqueta de la biblioteca; la composición guardada sigue limitada a rondas, contenido, intercambio y entradas. Pendiente de implementación.
+
 ## Antecedentes
 
 Las [notas anteriores](README.md) exploran flujos, perfiles, crew, nivel general y estadísticas por rol. Se conservan y se revisarán junto con estas decisiones nuevas. El detalle de cuentas todavía no está implementado por el hecho de haber sido propuesto.
