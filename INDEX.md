@@ -41,8 +41,8 @@ Las pruebas están junto al código, en archivos `*.test.ts`. Las pruebas de int
 | Producto y cambios | [Registro central](docs/producto/CAMBIOS.md) |
 | Ideas previas de experiencia y perfiles | [Brainstorming previo](docs/producto/brainstorming/README.md) |
 | Diseño de juegos diarios | [Plan de juegos](docs/producto/GAMES_PLAN.md) — backlog especializado, no prioridad actual |
-| Configuración guiada de rondas | [Propuesta visual](docs/producto/propuestas/configurar-rondas.html) — editor, revisión y regreso al lobby; datos de ejemplo, pendiente de aprobación |
-| Plantillas y formatos FMS | [Investigación de formatos FMS](docs/producto/referencias/formatos-fms.md) — antiguo/moderno, diferencias de nombres y formatos personales; diseño pendiente |
+| Configuración guiada de rondas | [Propuesta visual](docs/producto/propuestas/configurar-rondas.html) — maqueta parcial; decisiones y trabajo pendiente consolidados en el plan §10.1, revisión integrada pendiente |
+| Plantillas y formatos FMS | [Investigación de formatos FMS](docs/producto/referencias/formatos-fms.md) — antiguo/moderno y formatos personales; composiciones base confirmadas, integración pendiente |
 | Política de fuentes del catálogo | [Fuentes](docs/datos/DATA_SOURCES.md) |
 | Plan de trabajo consolidado | [Plan de trabajo](docs/PLAN_DE_TRABAJO.md) — producto + técnica, jerarquizado con dependencias |
 | Sistema de diseño UI | [Guía de componentes UI](docs/producto/GUIA_COMPONENTES_UI.md) — inventario, catálogo compartido y regla de reutilización |
