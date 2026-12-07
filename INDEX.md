@@ -14,7 +14,7 @@ Este es el punto de entrada para personas y asistentes de IA. Leerlo antes de el
 
 Las batallas activas se reconstruyen pausadas al arrancar y requieren reanudación explícita del organizador. El núcleo de torneos también se recupera al arrancar; T10/T10b cubren inscripción guiada y por enlace. T11 (sorteo revisable con auditoría) está implementado; T12 (cuadro en vivo) y T13 (repesca web) siguen pendientes.
 
-La prioridad del usuario es ahora mejorar batalla individual, torneos y Rey de la pista, y diseñar un perfil con registro mediante Google o correo y foto. Primero se afinan y documentan las decisiones. No implementar las propuestas abiertas como si estuvieran aprobadas.
+La prioridad confirmada es completar el recorrido del torneo para organizadores, con fecha objetivo del 21 de diciembre de 2026. T11 está implementado; T12 (cuadro en vivo) y T13 (repesca web) siguen pendientes. Cerrar antes las decisiones abiertas que afecten su comportamiento; no iniciar automáticamente otros frentes técnicos ni implementar propuestas como si estuvieran aprobadas.
 
 ## Mapa del código
 

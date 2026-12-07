@@ -12,7 +12,7 @@ Registro central para continuar el proyecto sin depender del historial del chat.
 
 ## Prioridad actual
 
-La batalla individual ya tiene su recorrido de producto entregado; queda T12 (refactor de la página). El torneo tiene el backend, el formulario, la inscripción guiada del organizador (T10), el enlace público (T10b) y el sorteo revisable con auditoría (T11) implementados; siguen pendientes T12–T13. Las decisiones pendientes se cierran antes de implementar el comportamiento al que afectan. La reorganización de documentos no modifica las reglas de juego.
+La prioridad confirmada es completar para organizadores el recorrido del torneo, con fecha objetivo del 21 de diciembre de 2026. El backend, el formulario, la inscripción guiada (T10), el enlace público (T10b) y el sorteo revisable con auditoría (T11) están implementados; siguen pendientes T12 (cuadro en vivo) y T13 (repesca web). Las decisiones pendientes se cierran antes de implementar el comportamiento al que afectan. La reorganización de documentos no modifica las reglas de juego.
 
 | ID | Iniciativa | Estado | Referencia / siguiente paso |
 |---|---|---|---|
@@ -128,5 +128,6 @@ Revisión 1vs1 del 26/11/2026: se implementan los seis ajustes solicitados de co
 | DEC-020 | Plan de trabajo consolidado en [Plan de trabajo](../PLAN_DE_TRABAJO.md); es el plan único y no compite con este registro | Confirmado el 25 de noviembre de 2026 |
 | DEC-021 | Torneo: recorrido guiado «crear → inscribir y confirmar → sortear e iniciar»; reglas fijadas antes de compartir y editables hasta iniciar; el organizador puede mover o quitar inscritos; quien se inscribe ve su estado y reglas vigentes; la inscripción pública se cierra al confirmar titulares | Confirmado el 25 de noviembre de 2026; detalle en [especificación de torneo](specs/torneo.md). Pendiente de implementar |
 | DEC-022 | La interfaz web debe usar un sistema de diseño y una biblioteca compartida para controles comunes; antes de crear UI nueva se revisa el catálogo para reutilizar o extender componentes. Las excepciones de identidad visual se conservan cuando son intencionales y quedan documentadas | Confirmado el 25 de noviembre de 2026; plan en [§10.1](../PLAN_DE_TRABAJO.md) y [guía UI](GUIA_COMPONENTES_UI.md); implementación inicial en curso |
+| DEC-023 | Priorizar completar el recorrido del torneo para organizadores, revisando el estado de T11 y cerrando T12–T13 según el alcance confirmado | Confirmado el 7 de diciembre de 2026; fecha objetivo: 21 de diciembre de 2026 |
 
 Al aprobar una decisión nueva, registrarla aquí y desarrollar sus reglas en el documento de producto correspondiente. No abrir otro plan global que compita con este registro; el [Plan de trabajo](../PLAN_DE_TRABAJO.md) lo complementa y no lo sustituye.
