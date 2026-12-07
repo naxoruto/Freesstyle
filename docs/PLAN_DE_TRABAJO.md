@@ -32,7 +32,7 @@
 | 3 | Rey de la pista | Sesión abierta con voto de concursantes | Fase 2 + decisiones de Rey | Sesión abierta con entradas/salidas y voto correcto |
 | 4 | Perfil y cuentas | Identidad persistente (Google/correo + foto) | Fases 1–3 + decisiones de perfil | Registro + perfil con foto e historial |
 | 5 | Niveles y progresión | Nivel general + estadísticas por rol | Fase 4 + decisiones de XP | XP y stats por rol calculados |
-| T | Track técnico transversal | Refactor, DX y CI | Intercalado (ver §10) | — |
+| T | Track técnico transversal | Refactor, DX, CI, SEO y accesibilidad | Intercalado (ver §10) | — |
 
 ---
 
@@ -281,6 +281,8 @@ El usuario aprobó la [vista de juez](producto/propuestas/vista-juez.html) el 27
 | UI-02 | Definir tokens visuales y componentes UI comunes | En curso; primera base implementada | Botones, campos, paneles y avisos; completar controles restantes y ejemplos |
 | UI-03 | Migrar páginas por etapas y dividir composiciones grandes | En curso; Inicio, inscripción, creación/operación de torneo y pantallas de batalla migradas parcialmente | Reusar UI-02; WEB-01/02 quedan coordinados con esta migración |
 | UI-04 | Mantener catálogo y revisar reutilización al planear cada funcionalidad | continuo | Actualizar guía e inventario con cada cambio de interfaz |
+| SEO-01..04 | SEO técnico, contenido y medición de la portada pública | Transversal; por priorizar | Mejorar descubribilidad y vistas compartidas sin indexar salas temporales |
+| A11Y-01 | Contraste y nombres accesibles de los controles del inicio | Transversal; coordinar con UI-03 | Navegación legible y nombres accesibles coherentes con los botones visibles |
 
 **Nota:** SEG-02/03/04 cambian comportamiento; se implementan cuando la decisión de producto correspondiente esté registrada (ver §12).
 
@@ -402,6 +404,28 @@ Orden de ejecución:
 **Límite:** reutilizar no significa forzar todos los diseños en una única apariencia ni convertir cada fragmento JSX en componente. Catálogo, póster, demo y sala pueden conservar identidad propia; sus botones y campos sí deben usar variantes comunes cuando no exista una razón documentada para apartarse.
 
 **Criterios de aceptación:** existe un catálogo vigente; los botones y controles comunes comparten variantes y estados; cada página migrada consume ese catálogo; los componentes de dominio siguen siendo composiciones reutilizables; las nuevas funcionalidades incluyen revisión de reutilización antes de añadir UI duplicada.
+
+---
+
+### 10.2 SEO y accesibilidad de la portada
+
+**Auditoría de referencia (7 de diciembre de 2026):** revisión móvil de la portada local con Lighthouse. Resultado: SEO 100, buenas prácticas 100 y accesibilidad 96. El 100 de SEO cubre comprobaciones técnicas generales; no detecta por sí solo la falta de H1 ni asegura relevancia para búsquedas. No se encontró URL de producción, así que canonical, rastreo externo e indexación real siguen sin verificar. LCP/INP/CLS no se midieron; el modo de desarrollo no sirve como línea base de producción.
+
+Hallazgos observados:
+
+- El título global es «Freestyle Arena» y la descripción es genérica; la portada no tiene H1 ni texto explicativo, solo acciones para unirse o crear una sala.
+- No aparecen canonical ni metadatos Open Graph/Twitter. `/robots.txt` y `/sitemap.xml` responden 404 en la vista local.
+- Los enlaces del menú tienen contraste 2,51:1 (objetivo 4,5:1). Los nombres accesibles de los dos botones principales omiten parte de su texto visible.
+
+| ID | Trabajo pendiente | Dependencia / criterio de aceptación |
+|---|---|---|
+| SEO-01 | Dar a la portada intención clara: un H1 y texto indexable que expliquen crear/unirse a batallas de freestyle; reemplazar el título y descripción genéricos por metadata propia, legible y específica. Borrador: título «Batallas de freestyle online: crea tu sala | Freestyle Arena»; revisar el texto final antes de implementarlo. | Un H1 claro en HTML inicial; título de aproximadamente 50–60 caracteres y descripción de 120–160 que describan funciones existentes, sin repetir keywords artificialmente. |
+| SEO-02 | Confirmar el dominio público; configurar `metadataBase`, canonical propia, `robots.txt` y sitemap. Incluir las páginas públicas previstas y excluir del sitemap las salas temporales (`/battle/[id]`, `/tournament/join/[id]`); decidir `noindex` para esas rutas según su contenido final. | Requiere dominio de producción. Canonical debe usar ese origen; robots y sitemap deben responder 200 y el sitemap solo listar URLs públicas que se quieran indexar. |
+| SEO-03 | Añadir metadatos Open Graph/Twitter y una imagen social de la marca. | La vista previa compartida debe mostrar título, descripción e imagen correctos para la portada. |
+| SEO-04 | Medir Core Web Vitals con una compilación de producción en una URL accesible. | Registrar LCP, INP y CLS; tomar como objetivos LCP < 2,5 s, INP < 200 ms y CLS < 0,1. No inferirlos del servidor de desarrollo. |
+| A11Y-01 | Subir el contraste de los enlaces «Inicio», «Jugar» y «Torneos»; hacer que el nombre accesible de «Unirse» y «Crear sala» incluya su texto visible. | Contraste de texto normal ≥ 4,5:1 y etiquetas accesibles coherentes con el texto que ve la persona. Coordinar con UI-03. |
+
+Este bloque registra hallazgos y criterios; queda pendiente de priorización y no autoriza por sí solo cambios de comportamiento. La auditoría fue local y no valida el despliegue ni la indexación de producción.
 
 ---
 
