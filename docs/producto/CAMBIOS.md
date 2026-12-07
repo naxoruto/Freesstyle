@@ -12,14 +12,14 @@ Registro central para continuar el proyecto sin depender del historial del chat.
 
 ## Prioridad actual
 
-La batalla individual ya tiene su recorrido de producto entregado; queda T12 (refactor de la página). El torneo tiene el backend, el formulario, la inscripción guiada del organizador (T10) y el enlace público (T10b) entregados; siguen T11–T13. Las decisiones pendientes se cierran antes de implementar el comportamiento al que afectan. La reorganización de documentos no modifica las reglas de juego.
+La batalla individual ya tiene su recorrido de producto entregado; queda T12 (refactor de la página). El torneo tiene el backend, el formulario, la inscripción guiada del organizador (T10), el enlace público (T10b) y el sorteo revisable con auditoría (T11) implementados; siguen pendientes T12–T13. Las decisiones pendientes se cierran antes de implementar el comportamiento al que afectan. La reorganización de documentos no modifica las reglas de juego.
 
 | ID | Iniciativa | Estado | Referencia / siguiente paso |
 |---|---|---|---|
 | ORG-01 | Índice y orientación para IA | Implementado | [INDEX](../../INDEX.md), [AGENTS](../../AGENTS.md) |
 | ORG-02 | Reunir documentación y separar antecedentes | Implementado | [Organización](../ORGANIZACION.md) |
 | UX-01 | Mejorar batalla individual | Flujo inicial, roles, exhibición, selector y estabilidad de modalidad confirmados | [Decisiones de batalla](brainstorming/01-batalla-individual.md); preparar especificación tras revisar las demás experiencias |
-| UX-02 | Mejorar torneos | Backend e inscripción T10/T10b implementados; T11 en implementación; pendientes T12–T13 | [Especificación de torneo](specs/torneo.md); [plan](planes/torneo.md) |
+| UX-02 | Mejorar torneos | Backend, inscripción T10/T10b y sorteo revisable T11 implementados; pendientes T12–T13 | [Especificación de torneo](specs/torneo.md); [plan](planes/torneo.md) |
 | UX-03 | Mejorar Rey de la pista | En definición | [Notas previas](brainstorming/03-rey-de-pista.md); confirmar reglas de sesión abierta |
 | PERF-01 | Perfil y registro con Google o correo | Decisiones de acceso confirmadas; implementación pendiente | [Estructura y perfil](brainstorming/00-estructura-y-perfil.md); invitado juega con nickname; cuenta guarda perfil e historial; acceso Google o enlace/código por correo |
 | PERF-02 | Foto y datos personales del perfil | Campos y privacidad confirmados; implementación pendiente | Nickname y avatar opcional públicos; correo privado, sin otros datos personales; avatar editable; nickname cambia como máximo cada 30 días |
@@ -47,7 +47,7 @@ La batalla individual ya tiene su recorrido de producto entregado; queda T12 (re
 | TEC-10 | Fase 2 (torneo) — backend T1–T8 y formulario web T9 | Implementado; 246 pruebas verdes y typecheck limpio al cierre de T9; [plan](planes/torneo.md). En ese momento faltaban T10–T13 y T10b |
 | TEC-11 | Fase 2 (torneo) — T10: reglas antes de crear, inscripción manual guiada, titulares/suplentes, mover/quitar y confirmar | Implementado; 251 pruebas del servidor, lint/typecheck/build y recorrido HTTP/navegador sobre base descartable |
 | TEC-12 | Fase 2 (torneo) — T10b: autoinscripción por enlace, estado individual, reglas vigentes y cierre al confirmar | Implementado; 256 pruebas del servidor. El organizador recupera el torneo en la misma sesión tras recargar |
-| TEC-13 | Fase 2 (torneo) — T11: sorteo separado del inicio, reorden manual y auditoría visible | En implementación; cerrar según decisiones registradas y validar antes de marcar como entregado |
+| TEC-13 | Fase 2 (torneo) — T11: sorteo separado del inicio, reorden manual y auditoría visible | Implementado y verificado según el [plan de torneo](planes/torneo.md); T12–T13 siguen pendientes |
 | TEC-14 | Sistema de diseño UI: auditoría, componentes base y migración inicial | UI-01 documentado; UI-02 implementado inicialmente; UI-03 migró controles del torneo y batalla, con páginas restantes pendientes | [Plan de trabajo §10.1](../PLAN_DE_TRABAJO.md); [guía de componentes UI](GUIA_COMPONENTES_UI.md) |
 
 La recuperación de batallas no implica recuperar el torneo al que pertenecen. Tampoco reconstruye votos históricos que solo existían en memoria o fueron sobrescritos antes de las migraciones.

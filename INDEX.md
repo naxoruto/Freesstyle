@@ -12,7 +12,7 @@ Este es el punto de entrada para personas y asistentes de IA. Leerlo antes de el
 
 ## Estado y prioridad actual
 
-Las batallas activas se reconstruyen pausadas al arrancar y requieren reanudación explícita del organizador. El núcleo de torneos también se recupera al arrancar; T10/T10b cubren inscripción guiada y por enlace. T11 (sorteo revisable) está en implementación; el cuadro en vivo y la repesca web siguen pendientes.
+Las batallas activas se reconstruyen pausadas al arrancar y requieren reanudación explícita del organizador. El núcleo de torneos también se recupera al arrancar; T10/T10b cubren inscripción guiada y por enlace. T11 (sorteo revisable con auditoría) está implementado; T12 (cuadro en vivo) y T13 (repesca web) siguen pendientes.
 
 La prioridad del usuario es ahora mejorar batalla individual, torneos y Rey de la pista, y diseñar un perfil con registro mediante Google o correo y foto. Primero se afinan y documentan las decisiones. No implementar las propuestas abiertas como si estuvieran aprobadas.
 
