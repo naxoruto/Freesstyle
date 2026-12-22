@@ -16,5 +16,5 @@
 - Entorno: Node v22.22.2, pnpm 9.12.0, Chrome 159.0.8154.113 al cierre, playwright-core 1.66.1, PostgreSQL 16.14 descartable `freestyle-audit-postgres` en 127.0.0.1:55433, 20 migraciones. `entorno.txt` guarda versiones y PIDs de referencia.
 - Procesos propios: API/web detenidos; puertos 3910 y 3911 libres. El último escenario `recovery` administró y detuvo su propia API. No quedan procesos de prueba propios activos.
 - Defectos de automatización durante el desarrollo: localizadores de plantillas/labels anidados, mayúsculas por CSS en escenas públicas, plantilla Gran evento con 3 rondas base (no 5), permiso de `openOrganizerRoom` para voto en vivo, carrera del muestreo en vivo (resuelta con espera observable) y expectativas de R5/R6 tras reinicio/salida seleccionada. Todos corregidos antes de las corridas finales; no se contaron como defectos de producto.
-- Estado de cierre: misión ejecutada. Falta únicamente el commit documental y push de la rama; no se fusionó `main`.
+- Estado de cierre: misión ejecutada; commit documental `13e8fe2`; rama subida a `origin/codex/mision-03-integracion` y SHA remoto verificado; `main` no se modificó.
 - Próximo paso: Producto debe decidir E10; luego implementar la política autorizada y repetir E03/E10 y recuperación afectada antes de revisar/fusionar la rama.
