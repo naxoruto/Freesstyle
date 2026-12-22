@@ -2,6 +2,8 @@
 
 ## Jurado individual en 1vs1
 
+Chrome con cuatro sesiones de escritorio y seis móviles emuladas (390 × 844), PostgreSQL descartable. Pasaron el voto secreto con anuncio del host y el voto en vivo con relevo del organizador. Se verificaron recarga de planilla, resultado 3–2 y ancho de página en lobby, batalla, espera y cierre. El comprobador crea la sala por API y entra directamente con alias de prueba. Con Chrome instalado, web local en 3910, API en 3911 y playwright-core en .turbo/jury-check, ejecutar `node scripts/verify-jury-browser.cjs` y repetir con `--live`.
+
 Las salas nuevas de la web con decisión por mayoría permiten preparar métodos individuales, editar y guardar planillas FMS o por rondas, confirmar un voto y resolver réplicas por voto libre. El voto es secreto por defecto y el anuncio automático o manual. La votación en vivo es opcional. El estado se conserva en el JSON de configuración de la sala y se filtra por destinatario. Se comprobó la recuperación del anuncio pendiente con PostgreSQL descartable. La rúbrica por puntos sigue como opción clásica independiente.
 
 ## Maqueta del recorrido del jurado
