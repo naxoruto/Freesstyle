@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createDefaultConfig, normalizeConfig, validateConfig, type BattleModeConfig, type Tournament, type TournamentType } from "@freestyle/shared";
 import { JuryMonitor } from "../../components/JuryMonitor";
+import { TournamentEntries, template, RulesPreview } from "../../components/TournamentEntries";
+import { TournamentFinish } from "../../components/TournamentFinish";
+import { juryPhases, validEntryRules, type EntryRules, type TournamentCapacity } from "@freestyle/shared";
 import { TournamentJury } from "../../components/TournamentJury";
 import { BattleModeSelector } from "../../components/BattleModeSelector";
 import { Alert, Button, ButtonLink, Panel, TextArea, TextField } from "../../components/ui";
@@ -20,8 +23,16 @@ export default function TournamentPage() {
   const [logo, setLogo] = useState("");
   const [organizer, setOrganizer] = useState("");
   const [capacity, setCapacity] = useState<number>(8);
-  const [random, setRandom] = useState(true);
+  const [base,setBase] = useState<EntryRules>();
+  const [phases,setPhases] = useState<Record<string,EntryRules>>({});
+  const [judges,setJudges] = useState("");
   const [type, setType] = useState<TournamentType>("single_elimination");
+  const context = {type,capacity:capacity as TournamentCapacity};
+  const draft = base ? {
+    seats:judges.split("\n").map(n=>n.trim().replace(/\s+/g," ")).filter(Boolean),
+    rules:base, exceptions:{}, phaseRules:Object.fromEntries(Object.entries(phases).filter(([p])=>juryPhases(context).includes(p))),
+  } : undefined;
+  const [random, setRandom] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [tournament, setTournament] = useState<Tournament | null>(null);
@@ -81,6 +92,10 @@ export default function TournamentPage() {
   };
 
   const handleCreate = async () => {
+    if (draft && (![1,3,5].includes(draft.seats.length) || new Set(draft.seats.map(n=>n.toLowerCase())).size!==draft.seats.length
+      || !validEntryRules(draft.rules) || !Object.values(draft.phaseRules).every(validEntryRules))) {
+      setError("Revisa las consignas y escribe 1, 3 o 5 jueces distintos."); return;
+    }
     if (!name.trim()) { setError("Escribe un nombre para el torneo"); return; }
     if (!validateConfig(modeConfig).valid) { setError("Revisa las reglas de las batallas antes de crear el torneo"); return; }
     const participants = aliases.split("\n").map(alias => alias.trim()).filter(Boolean);
@@ -92,6 +107,7 @@ export default function TournamentPage() {
     setError("");
     try {
       const body: Record<string, unknown> = { name, bracketMode: random ? "random" : "manual", type, logo: logo.trim() || undefined, organizer: organizer.trim() || undefined, capacity, modeConfig };
+      if (draft) body.judgeTable = draft;
       if (participants.length > 0) body.participants = participants;
       const createResponse = await fetch(`${API_URL}/api/tournaments`, {
         method: "POST",
@@ -274,6 +290,20 @@ export default function TournamentPage() {
           save={table=>updateSetup("/jury","PUT",{table})}/>}
       {step === "form" && (
         <div className="mt-8 space-y-6">
+          <Panel className="space-y-3">
+            <h2 className="font-battle text-2xl uppercase">Plantillas por entradas</h2>
+            <p className="text-sm text-gray-300">Aplica una base editable. Se reemplazan el cupo, las rondas y sus excepciones. Conservas los nombres.</p>
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+              {([["Rápido",4,1,1,1],["Plaza",8,3,2,1],["Competitivo",8,5,3,2],["Gran evento",16,5,3,2]] as const).map(([title,n,j,r,max])=>
+                <Button key={title} variant="option" onClick={()=>{
+                  setCapacity(n);
+                  setBase(template(r,max));
+                  setPhases(n===16?{"Octavos de final":template(2,1),Final:{...template(5,3),method:"fms"}}:{});
+                }}>
+                  <strong>{title}</strong><span>{n} MC · {j} {j===1?"juez sugerido":"jueces sugeridos"}</span>
+                </Button>)}
+            </div>
+          </Panel>
           <Panel className="space-y-4">
             <div>
               <p className="text-xs text-gray-400 uppercase tracking-widest mb-2">Tipo de torneo</p>
@@ -308,7 +338,11 @@ export default function TournamentPage() {
 
             <div className="border-t border-white/10 pt-4">
               <p className="text-xs text-gray-400 uppercase tracking-widest mb-3">Reglas de las batallas</p>
-              <BattleModeSelector value={modeConfig} onChange={changeRules} disabled={loading} />
+              <TournamentEntries tournament={context} base={base} setBase={setBase} phases={phases} setPhases={setPhases}/>
+              {draft ? <div className="mt-4 space-y-3">
+                <TextArea label="Mesa de jueces" hint="1, 3 o 5 jueces, uno por línea. Podrás cambiar integrantes por fase antes de iniciar." value={judges} onChange={e=>setJudges(e.target.value)}/>
+                <RulesPreview table={draft}/>
+              </div> : <BattleModeSelector value={modeConfig} onChange={changeRules} disabled={loading} />}
             </div>
 
             <div>
@@ -348,7 +382,7 @@ export default function TournamentPage() {
                 <TextField label="Enlace de inscripción" readOnly value={typeof window === "undefined" ? "" : `${window.location.origin}/tournament/join/${tournament.id}`} onFocus={event => event.currentTarget.select()} hint="Comparte el enlace después de revisar las reglas. La inscripción pública se cerrará al confirmar titulares." />
               </div>}
             </div>
-            <div className="border-t border-white/10 pt-4">
+            {!tournament.judgeTable?.rules && <div className="border-t border-white/10 pt-4">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm font-bold">Reglas de las batallas</p>
                 <Button type="button" variant="ghost" size="sm" onClick={() => { setModeConfig(tournament.modeConfig ?? createDefaultConfig("clasico")); setEditingRules(!editingRules); }}>
@@ -362,7 +396,7 @@ export default function TournamentPage() {
                   <Button onClick={handleSaveRules} disabled={loading}>Guardar reglas</Button>
                 </div>
               )}
-            </div>
+            </div>}
             <div className="border-t border-white/10 pt-4">
               <div className="flex gap-2">
                 <TextField id="participant-alias" label="Agregar participante a mano" value={participantAlias} onChange={event => setParticipantAlias(event.target.value)} maxLength={40} placeholder="AKA o nombre" className="min-w-0 flex-1" />
@@ -506,6 +540,7 @@ export default function TournamentPage() {
       {step === "active" && tournament && (
         <div className="mt-8 space-y-8">
           <h2 className="font-battle text-xl font-black uppercase text-white/50">{tournament.name}</h2>
+          {tournament.status==="finished" && tournament.winnerId && <TournamentFinish t={tournament}/>}
           {!adminToken && tournament.status === "setup" && <Alert variant="info">El torneo aún está en preparación. El cuadro aparecerá cuando comience.</Alert>}
           <Panel>
             <h3 className="font-battle text-2xl uppercase">Ahora / Después</h3>

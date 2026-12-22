@@ -1,3 +1,4 @@
+import { validEntryRules, entryPlan } from "@freestyle/shared";
 import { createHmac } from "node:crypto";
 import { juryPhases, type JudgeTable, LOCAL_PARTICIPANT_PREFIX } from "@freestyle/shared";
 import { v4 as uuid } from "uuid";
@@ -12,6 +13,7 @@ interface TournamentCreateOptions {
   organizer?: string;
   capacity?: number;
   modeConfig?: BattleModeConfig;
+  judgeTable?: JudgeTable;
 }
 
 function phaseName(size: number): string {
@@ -73,6 +75,11 @@ export class TournamentRoomManager {
       auditLog: [],
       createdAt: new Date().toISOString(),
     };
+    if (options?.judgeTable !== undefined) {
+      const table = this.parseTable(tournament, options.judgeTable);
+      if (!table) return null;
+      tournament.judgeTable = table;
+    }
     this.tournaments.set(id, tournament);
     this.adminTokens.set(id, adminToken);
     if (queueWrite) this.queueCreation(tournament, adminToken);
@@ -170,6 +177,8 @@ export class TournamentRoomManager {
       registrationClosed: !!tournament.registrationClosed,
       tournamentStatus: tournament.status,
       modeConfig: tournament.modeConfig ?? getDefaultModeConfig("clasico"),
+      entryRules: tournament.judgeTable?.rules,
+      phaseRules: tournament.judgeTable?.phaseRules,
       rulesUpdatedAt: tournament.rulesUpdatedAt,
     };
   }
@@ -307,6 +316,15 @@ export class TournamentRoomManager {
   async configureTable(id:string, token:string, input:JudgeTable|null){
     const t=this.authorize(id,token);
     if(!t || t.status!=="setup" || t.type==="king_of_the_hill") return null;
+    const table = this.parseTable(t, input);
+    if (table === null) return null;
+    const updated={...t,judgeTable:table};
+    await this.persistence.update(updated);
+    t.judgeTable=table;
+    return t;
+  }
+
+  private parseTable(t:Tournament, input:JudgeTable|null){
     const valid=(a:string[])=>Array.isArray(a)&&[1,3,5].includes(a.length)
       && a.every(n=>typeof n==="string" && n===n.trim().replace(/\s+/g," ") && n.length>0 && n.length<=40 && !/[<>]/.test(n))
       && new Set(a.map(n=>n.toLowerCase())).size===a.length;
@@ -314,16 +332,25 @@ export class TournamentRoomManager {
     if(input!==null){
       if(!input||!valid(input.seats)||!input.exceptions||typeof input.exceptions!=="object"||Array.isArray(input.exceptions))return null;
       table={seats:input.seats,exceptions:{}};
+      if (input.rules !== undefined) {
+        if (!validEntryRules(input.rules)) return null;
+        table.rules = input.rules;
+      }
+      if (input.phaseRules !== undefined) {
+        if (!table.rules || !input.phaseRules || typeof input.phaseRules !== "object" || Array.isArray(input.phaseRules)) return null;
+        table.phaseRules = {};
+        for (const [name, rules] of Object.entries(input.phaseRules)) {
+          if (!juryPhases(t).includes(name) || !validEntryRules(rules)) return null;
+          table.phaseRules[name] = rules;
+        }
+      }
       for(const [name,item] of Object.entries(input.exceptions)){
         if(!juryPhases(t).includes(name)||!item||!valid(item.seats)||
            (item.method!==undefined&&!["free","fms","wins","sum"].includes(item.method)))return null;
         table.exceptions[name]={seats:item.seats,method:item.method};
       }
     }
-    const updated={...t,judgeTable:table};
-    await this.persistence.update(updated);
-    t.judgeTable=table;
-    return t;
+    return table;
   }
 
   private pass(t:Tournament,alias:string){
@@ -373,14 +400,17 @@ export class TournamentRoomManager {
   private room(t:Tournament,phase:string,mode:BattleModeConfig,a?:string,b?:string,replicaConfig?:ReplicaConfig){
     if(!t.judgeTable)return this.battleManager.createBattle(mode,[],replicaConfig).id;
     const rule=t.judgeTable.exceptions[phase];
-    const table={tournamentId:t.id,phase,seats:rule?.seats??t.judgeTable.seats,method:rule?.method};
+    const settings = t.judgeTable.phaseRules?.[phase] ?? t.judgeTable.rules;
+    const table={tournamentId:t.id,phase,seats:rule?.seats??t.judgeTable.seats,method:rule ? rule.method : settings?.method};
+    if (settings) mode = { ...mode, plan: entryPlan(settings), manualAnnouncement: settings.manual,
+      liveVotes: settings.live, showScoresToSpectators: settings.live };
     const participants=[a,b].map(id=>{
       const person=t.participants.find(p=>p.userId===id)!;
       return {userId:LOCAL_PARTICIPANT_PREFIX+person.userId,alias:person.alias,name:person.alias,currentScore:0,roundsWon:0,isActive:false};
     });
     // La réplica se juega en la misma fase: conserva su mesa (incluidas las excepciones de
     // la fase), el modo individual y la configuración de voto de la fase actual.
-    const configuredReplica:ReplicaConfig|undefined=replicaConfig?{
+    const configuredReplica:ReplicaConfig|undefined=!settings && replicaConfig?{
       ...replicaConfig,
       mode:{...mode,...replicaConfig.mode,table,individual:true,exhibition:false,
         liveVotes:mode.liveVotes===true,manualAnnouncement:mode.manualAnnouncement===true},

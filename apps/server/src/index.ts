@@ -268,6 +268,7 @@ app.post("/api/tournaments", async (req, res) => {
     organizer: typeof req.body.organizer === "string" && req.body.organizer.trim() ? req.body.organizer.trim() : undefined,
     capacity: typeof req.body.capacity === "number" ? req.body.capacity : undefined,
     modeConfig: req.body.modeConfig,
+    judgeTable: req.body.judgeTable,
   };
   if (!name || name.length > 100) { res.status(400).json({ error: "El nombre es obligatorio y debe tener hasta 100 caracteres" }); return; }
   if (req.body.participants !== undefined) {

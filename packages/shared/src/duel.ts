@@ -1,23 +1,28 @@
+import { entryLabel, validEntryRound } from "./tournamentEntries";
 import type { Battle, BattleModeConfig, DuelPlan, RoundSpec } from "./types";
 
 export const contentNames = { libre: "Libre", concepto: "Concepto", easy: "Easy Mode", hard: "Hard Mode", deluxe: "Deluxe" };
 
 export function validRound(r: RoundSpec) {
-  return !!r && typeof r.content === "string" && Object.hasOwn(contentNames, r.content)
+  return !!r && !r.entry && typeof r.content === "string" && Object.hasOwn(contentNames, r.content)
     && [4,8,12,16].includes(r.exchange) && Number.isInteger(r.entries)
     && r.entries >= 1 && r.entries <= 5 && (r.exchange !== 4 || r.entries >= 3)
     && (r.exchange !== 16 || r.entries === 1) && (r.content !== "deluxe" || r.exchange === 4);
 }
 
-export function validPlan(p: DuelPlan) {
+export function validPlan(p: DuelPlan, tournament = false) {
+  const valid = (r: RoundSpec) => tournament && r?.entry
+    ? validEntryRound(r.entry) && r.entries === r.entry.entries && [4,8].includes(r.exchange)
+    : validRound(r);
   return !!p && Array.isArray(p.rounds) && p.rounds.length >= 1 && p.rounds.length <= 5
-    && p.rounds.every(validRound) && validRound(p.tie)
+    && p.rounds.every(valid) && valid(p.tie)
     && Number.isInteger(p.limit) && p.limit >= 0 && p.limit <= 5
     && (p.criterion === "majority" || p.criterion === "points")
     && Number.isInteger(p.margin) && p.margin >= 0 && p.margin <= 100;
 }
 
 export function describeRound(r: RoundSpec) {
+  if (r.entry) return entryLabel(r.entry);
   return contentNames[r.content]+" · "+r.exchange+"×"+r.exchange+" · "+
     (r.exchange === 16 ? "60 s · ida y vuelta" : r.entries+" por MC"+(r.exchange === 12 ? " · 30 s" : ""));
 }
@@ -79,7 +84,7 @@ export function evaluate(b:Battle, sheet:Sheet) {
   return {rounds,totals,missing,choice:missing?undefined:choice};
 }
 
-export function juryPhases(t:import("./types").Tournament){
+export function juryPhases(t:Pick<import("./types").Tournament,"type"|"capacity">){
   const phases:string[]=[];
   for(let n:number=t.capacity;n>=2;n/=2) phases.push(n===2?"Final":n===4?"Semifinal":n===8?"Cuartos de final":"Octavos de final");
   if(t.type==="with_third_place") phases.push("Tercer puesto");

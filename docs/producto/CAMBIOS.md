@@ -1,5 +1,11 @@
 # Cambios y prioridades
 
+## Torneos con rondas por entradas
+
+En creación o en «Configurar mesa», activa «Personalizar rondas por entradas». Cada ronda tiene formato, apertura y entre 1 y 24 entradas por MC. Las plantillas son editables. Temática y Personajes requieren una consigna pública. Las fases heredan la base hasta personalizarlas, momento en que conservan una copia completa. «Restaurar base» vuelve a vincularlas. Las excepciones de integrantes y método se configuran en la mesa y tienen prioridad. El voto individual permite combinar FMS, rondas ganadas, acumulado y voto libre. Las réplicas se votan libremente.
+
+El cierre muestra el campeón, el podio disponible, el recorrido y las estadísticas de victorias y derrotas del cuadro. La [maqueta](propuestas/estudio-torneo.html) usa datos ficticios y los resultados de la aplicación proceden del torneo.
+
 ## Validación del jurado en torneos (22/12/2026, ejecución previa main-after-fix-02)
 
 Se automatizó el recorrido principal de ocho MC en `scripts/verify-tournament-jury-browser.cjs --scenario main`: siete cruces por la interfaz (anuncio manual, voto secreto, modo individual y réplica se fijaron por API porque no existen controles en la UI), mesa de cinco jueces, excepción de semifinales, preferencias, voto secreto, anuncio manual, réplica en C3 y campeón único A. Resultado final **PASA** en `main-after-fix-02`, con evidencia depurada en `docs/producto/evidencia/jurado-torneos/`.

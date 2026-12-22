@@ -31,6 +31,7 @@ export type BattleFormat = "1x1" | "4x4" | "8x8";
 export type VotingSystem = "rubrica" | "patron" | "free_vote" | "room_vote";
 
 export interface RoundSpec {
+  entry?: import("./tournamentEntries").EntryRound;
   content: "libre" | "concepto" | "easy" | "hard" | "deluxe";
   exchange: 4 | 8 | 12 | 16;
   entries: number;
@@ -177,6 +178,8 @@ export interface JuryMonitorRoom {
 }
 
 export interface JudgeTable {
+  rules?: import("./tournamentEntries").EntryRules;
+  phaseRules?: Record<string, import("./tournamentEntries").EntryRules>;
   seats:string[];
   exceptions:Record<string,{seats:string[];method?:Method}>;
 }
