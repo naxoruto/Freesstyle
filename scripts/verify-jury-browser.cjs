@@ -8,6 +8,26 @@ const edge=solo||mixed
 if(edge) for(const list of [aliases,roles]) list.splice(solo?3:5,solo?4:2)
 const states=[],pages=[],errors=[],btn=(p,name)=>p.getByRole('button',{name,exact:typeof name==='string'}), click=(p,n)=>btn(p,n).click()
 async function wait(fn){for(let i=0;i<200;i++){if(fn())return;await new Promise(r=>setTimeout(r,100))}throw Error(String(fn))}
+async function score(p,field,value){
+ if(await field.getAttribute('data-cell')){
+   await field.click()
+   await p.locator('[data-note="'+value+'"]').click()
+ }else await field.selectOption(value)
+}
+async function restoredSheet(p,value){
+ await p.locator('[data-cell]').first().waitFor()
+ assert.equal(await btn(p,'Compacta').getAttribute('aria-pressed'),'true')
+ assert((await p.locator('[data-cell]').first().innerText()).endsWith(value))
+}
+async function chooseLayout(p){
+ await btn(p,'Táctil').waitFor()
+ for(const [width,name] of [[390,'Táctil'],[900,'Compacta'],[1366,'Profesional']]){
+   await p.setViewportSize({width,height:844})
+   await p.getByRole('button',{name,pressed:true}).waitFor()
+ }
+ await click(p,'Compacta')
+ await p.setViewportSize({width:390,height:844})
+}
 async function check(stage){
  for(const [i,p] of pages.entries()){
  if(p.isClosed())continue
@@ -68,6 +88,7 @@ async function check(stage){
      await click(p,['Clásica FMS','Rondas ganadas','Voto libre'][i])
      await click(p,'Estoy listo')
    }
+   await chooseLayout(j)
    await click(a,'Iniciar batalla')
    for(let rep=0;rep<=(mixed?2:0);rep++){
      await click(h,'Lanzar moneda')
@@ -81,15 +102,26 @@ async function check(stage){
        if(current().roundPhase==='countdown')await phase()
        if(!rep){
          for(const [i,p] of judges.slice(0,2).entries()){
-           const fields=p.locator('fieldset select')
+           const fields=p.locator('fieldset select:visible, [data-cell]:visible')
            await wait(()=>states[2+i].currentRound===round+1)
            await fields.first().waitFor()
            const count=i?2:[8,10,10,28,10][round]
            assert.equal(await fields.count(),count)
            for(let q=0;q<count;q++){
              const value=i?(q?'8':'7'):'2.5'
-             await fields.nth(q).selectOption(value)
+             await score(p,fields.nth(q),value)
              await wait(()=>Object.values(states[2+i].jury.sheets)[0].notes[[round,Number(q>=count/2),q%(count/2)].join('-')]===Number(value))
+           }
+           if(i===0 && round===0){
+             await click(p,'Táctil')
+             await click(p,'Norte')
+             await p.locator('[data-cell="0-0-0"]').click()
+             await p.locator('[data-note="0"]').click()
+             await wait(()=>Object.values(states[2].jury.sheets)[0].notes['0-0-0']===0)
+             await click(p,'Profesional')
+             await click(p,'Deshacer')
+             await wait(()=>Object.values(states[2].jury.sheets)[0].notes['0-0-0']===2.5)
+             await click(p,'Compacta')
            }
            assert((await fields.first().boundingBox()).height>=44,'Las casillas deben tener al menos 44 px')
            if(round===0||round===3)await p.screenshot({path:'.turbo/jury-check/sheet-'+round+'-'+i+'.png',fullPage:true})
@@ -101,7 +133,7 @@ async function check(stage){
            for(const p of [j,k]){
              await p.context().setOffline(false)
              await p.goto('http://127.0.0.1:3910/battle/'+id)
-             assert.equal(await p.locator('fieldset select').first().inputValue(),p===j?'2.5':'7')
+             if(p===j)await restoredSheet(p,'2.5');else assert.equal(await p.locator('fieldset select').first().inputValue(),'7')
            }
          }
        }
@@ -151,6 +183,9 @@ async function check(stage){
  await click(pages[i+2],method);await click(pages[i+2],'Estoy listo')
  }
  await wait(()=>states.every(b=>b.progress.every(p=>p.ready)))
+ await chooseLayout(j)
+ assert.equal(await btn(n,'Táctil').getAttribute('aria-pressed'),'true')
+ await click(n,'Profesional')
  await check('lobby')
  await click(a,'Iniciar batalla')
  await click(h,'Lanzar moneda')
@@ -159,18 +194,17 @@ async function check(stage){
  await btn(h,'Entrada completada').waitFor()
  await check('battle')
  for(const p of [j,k,l,n]){
- const fields=p.locator('fieldset select'),len=await fields.count()
+ const fields=p.locator('fieldset select:visible, [data-cell]:visible'),len=await fields.count()
  assert.equal(len,p===j||p===n?8:2)
  for(let i=0;i<len;i++){
  const value=(i<len/2)!==(p===n)?'3':'2'
- await fields.nth(i).selectOption(value)
+ await score(p,fields.nth(i),value)
  await wait(()=>Object.keys(Object.values(states[pages.indexOf(p)].jury.sheets)[0].notes).length===i+1)
  }
  }
  if(live)await wait(()=>Object.values(states[9].jury.sheets).filter(s=>Object.keys(s.notes).length).length===4)
  await j.reload()
- await j.locator('fieldset select').first().waitFor()
- assert.equal(await j.locator('fieldset select').first().inputValue(),'3')
+ await restoredSheet(j,'3')
  await click(h,'Entrada completada')
  await wait(()=>states[1].roundPhase==='pause')
  await click(h,'Entrada completada')

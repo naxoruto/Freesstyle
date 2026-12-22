@@ -1,3 +1,4 @@
+import { FmsSheet } from "./FmsSheet";
 import { useState } from "react";
 import { Battle, JuryAction, Method, Sheet, canRequestTie, evaluate, width } from "@freestyle/shared";
 import { Panel, Button } from "./ui";
@@ -5,7 +6,7 @@ import { Panel, Button } from "./ui";
 const methods={fms:"Clásica FMS",wins:"Rondas ganadas",sum:"Puntaje acumulado",free:"Voto libre"};
 type Send=(event:Omit<JuryAction,"type"|"revision">)=>void;
 
-function Card({b,s,send}:{b:Battle;s:Sheet;send?:Send}){
+function Card({b,s,send,id}:{id?:string;b:Battle;s:Sheet;send?:Send}){
   const [selected,setSelected]=useState<number>();
   const [choice,setChoice]=useState("");
   const lobby=b.status==="lobby";
@@ -25,7 +26,9 @@ function Card({b,s,send}:{b:Battle;s:Sheet;send?:Send}){
           onClick={()=>setSelected(i)}>R{i+1} · {scores.join(" / ")}</Button>)}</div>
       {selected!==undefined && !lobby && r!==b.currentRound-1 &&
         <Button variant="secondary" onClick={()=>setSelected(undefined)}>Volver a la ronda actual</Button>}
-      {[0,1].map(mc=><fieldset key={mc} className="min-w-0">
+      {fms && id && send ? <FmsSheet key={id+":"+r} b={b} sheet={s} id={id} round={r} count={count}
+        scores={result.rounds} totals={result.totals} mark={(cell,value)=>send({action:"mark",cell,value})}/> :
+      [0,1].map(mc=><fieldset key={mc} className="min-w-0">
         <legend className="font-bold">{b.participants[mc]?.alias??"MC "+(mc+1)} · {result.rounds[r][mc]} pts</legend>
         <div className={fms?"grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8":"max-w-40"}>{Array.from({length:count},(_,i)=>{
           const cell=[r,mc,i].join("-");
@@ -71,7 +74,7 @@ export function Jury({b,id,send,config}:{b:Battle;id:string;send:Send;config:(v:
     })}</div>
     {judge&&lobby&&<div className="flex flex-wrap gap-2">{(Object.keys(methods) as Method[]).map(method=>
       <Button key={method} variant="option" aria-pressed={own?.method===method} onClick={()=>send({action:"prepare",method,ready:false})}>{methods[method]}</Button>)}</div>}
-    {judge&&own&&<Card key={own.method} b={b} s={own} send={send}/>}
+    {judge&&own&&<Card id={id} key={own.method} b={b} s={own} send={send}/>}
     {judge&&own&&lobby&&<Button disabled={own.ready} onClick={()=>send({action:"prepare",method:own.method,ready:true})}>{own.ready?"Listo · esperando al organizador":"Estoy listo"}</Button>}
     {!lobby&&b.judges.map(j=>j.id!==id&&b.jury?.sheets[j.id]&&<details key={j.id}><summary>{j.alias} · {b.jury.sheets[j.id].vote?"Confirmado":"Provisional"}</summary><Card b={b} s={b.jury.sheets[j.id]}/></details>)}
     {b.preview?<div className="space-y-2"><p>Veredicto confidencial · {label(b.preview)}</p><Button onClick={()=>send({action:"announce"})}>Veredicto anunciado</Button></div>

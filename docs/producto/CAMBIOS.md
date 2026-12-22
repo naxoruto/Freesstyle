@@ -2,7 +2,7 @@
 
 ## Comparación de planillas FMS
 
-La [maqueta de tres vistas](propuestas/planillas-juez.html) comparte notas y turnos entre los diseños compacto, táctil y profesional. Es una propuesta local con datos simulados, pendiente de selección.
+La [maqueta de tres vistas](propuestas/planillas-juez.html) comparte notas y turnos entre los diseños compacto, táctil y profesional. Los tres diseños están integrados en la planilla FMS individual de 1vs1. Por ancho disponible se usa Táctil por debajo de 768 px, Compacta de 768 a 1199 px y Profesional desde 1200 px. La selección manual se guarda en el navegador por identidad de sala. «Usar automático» restablece la adaptación. Cambiar de vista conserva método, notas y preparación.
 
 ## Jurado individual en 1vs1
 
