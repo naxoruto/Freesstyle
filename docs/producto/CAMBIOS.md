@@ -1,5 +1,9 @@
 # Cambios y prioridades
 
+## Maqueta del recorrido del jurado
+
+Se añadió la [maqueta interactiva del jurado](propuestas/recorrido-jurado.html). Permite probar selección individual del método, preparación, planillas FMS y por rondas, voto libre, confirmación, espera, réplica y anuncio automático o manual. Usa datos simulados y guarda las notas localmente en el navegador. Es una propuesta de experiencia y no modifica las reglas ni la privacidad de la aplicación.
+
 ## Revisión de implementación posterior
 
 En 1vs1, «Diseñar rondas y réplicas» permite editar hasta cinco rondas y entre cero y cinco réplicas de formato común. El lobby permite revisar y aplicar cambios. El servidor gestiona la moneda inicial y de cada réplica, la alternancia, las entradas y el corte de 16×16. La mayoría usa voto libre al final de la batalla. La alternativa por puntos usa rúbrica por ronda y margen para el primer desempate. Cada réplica reinicia los totales y usa voto libre. Quedan pendientes el método individual por juez, la privacidad y el anuncio manual del veredicto. La [maqueta](propuestas/configurar-rondas.html) queda como referencia.
