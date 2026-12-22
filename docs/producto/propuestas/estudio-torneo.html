@@ -75,13 +75,13 @@ const names=['Norte','Kairo','Rima','Delta','Faro','Luna','Sur','Nexo','Ámbar',
 const people=['Alba','Bruno','Cata','Dante','Eva']
 const steps=['Plantilla','Evento','Batallas','Jurado','Fases','Resumen']
 const formats=['Eliminación directa','Con tercer puesto','Doble eliminación','Rey de la pista']
-const methods=['Individual','FMS','Rondas ganadas','Puntaje acumulado','Voto libre']
+const methods=['Cada juez elige','FMS','Rondas ganadas','Puntaje acumulado','Voto libre']
 const types=['Libre','Palabras','Temática','Personajes','4×4','8×8']
 let s,page,phase,results,publicView,tab,action,announced,final,replicas,edited=false
 function preset(i){
  const [label,size,j,r,max]=presets[i]
- edited=false;s={i,size,name:'Copa Distrito',org:'Colectivo Central',format:formats[0],mc:[...names],people:[...people],rules:{j,r,max,seconds:60,method:methods[0],privacy:'Secreto',announce:'Manual',tie:'4×4',entries:3,open:'Sorteo',order:'Ida y vuelta',rounds:['Libre','Palabras','4×4','Temática','Libre']},over:{}}
- if(i===3)s.over={'Octavos':{r:2,j:3,max:1},Final:{r:5,max:3,seconds:90,method:'FMS'}}
+ edited=false;s={i,size,name:'Copa Distrito',org:'Colectivo Central',format:formats[0],mc:[...names],people:[...people],choices:['FMS','Voto libre','Rondas ganadas','Puntaje acumulado','FMS'],rules:{j,r,max,method:methods[0],privacy:'Secreto',announce:'Manual',tie:'4×4',entries:3,rounds:['Libre','Palabras','4×4','Temática','Libre'].map((type,i)=>({type,turns:[4,3,4,3,4][i],open:'Sorteo'}))},over:{}}
+ if(i===3)s.over={'Octavos':{r:2,j:3,max:1},Final:{r:5,max:3,method:'FMS'}}
  phase=0
 }
 function reset(){preset(2);page=0;publicView=false;results=[];render()}
@@ -93,20 +93,37 @@ function phases(){
  if(double())p.push(...Array.from({length:2*n-2},(_,i)=>'Repesca '+(i+1)),'Gran final','Reinicio')
  return p
 }
-const rule=p=>({...s.rules,...s.over[p]})
+function rule(p){
+ const o=s.over[p]||{}
+ return {...s.rules,...o,rounds:s.rules.rounds.map((r,i)=>({...r,...o.custom?.[i]}))}
+}
 const count=p=>p==='Pista'?s.size-1:p.startsWith('Repesca')?s.size/2**(2+Math.floor((+p.split(' ')[1]-1)/2)):({Octavos:8,Cuartos:4,Semifinal:2}[p]||1)
 const matches=()=>phases().reduce((n,p)=>n+count(p),0)
-const duration=()=>Math.ceil(phases().reduce((n,p)=>{const r=rule(p);return n+count(p)*r.r*r.seconds*(r.order==='Ida y vuelta'?4:2)},0)/60)
+const total=r=>r.rounds.slice(0,r.r).reduce((sum,x)=>sum+x.turns,0)
+const volume=()=>phases().reduce((n,p)=>n+count(p)*total(rule(p))*2,0)
+const turns=Array.from({length:24},(_,i)=>i+1)
+function roundCards(r,p){
+ return r.rounds.slice(0,r.r).map((item,i)=>{
+  const custom=s.over[p]?.custom?.[i]
+  function control(label,key,opts){
+   const inherit='Heredar · '+s.rules.rounds[i][key]
+   return p?field(label,'custom.'+i+'.'+key,custom?.[key]??inherit,[inherit,...opts]):
+    field(label,'rules.rounds.'+i+'.'+key,item[key],opts)
+  }
+  return `<div class="match stack"><div class="split"><h3>Ronda ${i+1}</h3><small class="accent">${item.turns*2} entradas en total</small></div>
+  <div class="fields">${control('Formato','type',types)}${control('Entradas por MC','turns',turns)}<div class="wide">${control('Apertura','open',['Sorteo','Primer MC','Segundo MC','Alternar'])}</div></div></div>`
+ }).join('')+`<p class="note">${total(r)} entradas por MC · ${total(r)*2} por batalla, sin réplicas. Cada entrada es una intervención de un MC.</p>`
+}
 const btn=(label,a,on=false,cls='')=>`<button data-act="${a}" ${on?'aria-pressed="true"':''} class="${cls}">${label}</button>`
-const field=(label,key,val,list)=>`<label>${label}${list?`<select data-key="${key}">${list.map(v=>`<option ${v===val?'selected':''}>${v}</option>`).join('')}</select>`:`<input maxlength="36" data-key="${key}" value="${esc(val)}">`}</label>`
+const field=(label,key,val,list)=>`<label>${label}${list?`<select data-key="${key}">${list.map(v=>`<option ${v===val?'selected':''}>${esc(v)}</option>`).join('')}</select>`:`<input maxlength="36" data-key="${key}" value="${esc(val)}">`}</label>`
 const line=(a,b)=>`<div class="split line"><span>${a}</span><strong>${esc(b)}</strong></div>`
 const stat=(a,b)=>`<div class="stat"><b>${b}</b><small>${a}</small></div>`
 const intro=(a,b)=>`<div class="intro"><small class="accent">Estudio de torneos &nbsp; / &nbsp; 0${page+1}</small><h1>${a}</h1><p>${b}</p></div>`
 function ticket(){
  return `<aside><div class="poster">${poster}<small>FA &nbsp; / &nbsp; ${s.size} MC</small><div class="big">${esc(s.name)}</div></div>
- <div class="ticket"><div class="row">${stat('Cruces',(double()?'≤ ':'')+matches())}${stat('Jueces',king()?0:s.rules.j)}${stat('Min en pista',duration())}</div>
+ <div class="ticket"><div class="row">${stat('Cruces',(double()?'≤ ':'')+matches())}${stat('Jueces',king()?0:s.rules.j)}${stat('Entradas',volume())}</div>
  ${line('Formato',s.format)}${line('Rondas base',s.rules.r)}${line('Réplicas máx.',s.rules.max)}${line('Fases especiales',Object.keys(s.over).length)}
- <p>Solo tiempo de actuación. Excluye réplicas, pausas y anuncios.${double()?' Incluye un posible reinicio.':''}</p></div></aside>`
+ <p>Entradas de ambos MC en todo el torneo, sin réplicas.${double()?' Incluye un posible reinicio.':''}</p></div></aside>`
 }
 function config(){
  const r=s.rules, f=(l,k,opts)=>field(l,'rules.'+k,r[k],opts)
@@ -114,13 +131,13 @@ function config(){
  if(page===1)return `<div class="box stack"><div class="fields">${field('Nombre del torneo','name',s.name)}${field('Organización','org',s.org)}${field('Participantes','size',s.size,[4,8,16])}${field('Competición','format',s.format,formats)}</div>
  <div class="note">${king()?'El ganador sigue en pista. Decide el público de la sala.':double()?'Dos derrotas eliminan. Si gana la repesca en la gran final, hay reinicio.':third()?'Los perdedores de semifinales disputan el tercer puesto.':'Cada derrota elimina al MC.'}<br>${phases().map(p=>p+' ('+count(p)+')').join(' → ')}</div>
  <div class="split"><h3>Orden de entrada</h3>${btn('Mezclar','shuffle')}</div><div class="fields">${s.mc.slice(0,s.size).map((m,i)=>field('MC '+(i+1),'mc.'+i,m)).join('')}</div></div>`
- if(page===2)return `<div class="box stack"><h2>Estructura base</h2><div class="fields">${f('Rondas','r',[1,2,3,4,5])}${f('Segundos por turno','seconds',[30,45,60,90,120])}${f('Intercambio','order',['Solo ida','Ida y vuelta'])}${f('Abre la batalla','open',['Sorteo','Primer MC','Segundo MC'])}</div>
- <div class="fields">${r.rounds.slice(0,r.r).map((v,i)=>field('Ronda '+(i+1),'rules.rounds.'+i,v,types)).join('')}</div>
+ if(page===2)return `<div class="box stack"><h2>Estructura base</h2><div class="fields">${f('Rondas','r',[1,2,3,4,5])}</div>${roundCards(r)}
  <h2>Desempate</h2><div class="fields">${f('Máximo de réplicas · 0 desactiva','max',[0,1,2,3])}${r.max?f('Formato','tie',['4×4','8×8','Libre'])+f('Entradas por MC','entries',[1,2,3,4,6]):''}</div>
  <p class="note">${r.max?'Cada réplica usa voto libre. ':''}Al alcanzar el límite, la simulación pide un ganador directo. La regla definitiva sigue abierta.</p></div>`
  if(page===3)return king()?'<div class="box"><h2>Voto de sala</h2><p>El público decide quién permanece en pista. La mesa de jueces queda desactivada para este formato.</p></div>':
- `<div class="box stack"><h2>Mesa titular</h2><div class="fields">${f('Jueces','j',[1,3,5])}${f('Evaluación','method',methods)}</div>
- <div class="fields">${s.people.map((n,i)=>field(i<r.j?'Juez '+(i+1):'Reserva '+(i+1),'people.'+i,n)).join('')}</div>
+ `<div class="box stack"><h2>Mesa titular</h2><div class="fields">${f('Jueces','j',[1,3,5])}${f('Regla de evaluación','method',methods)}</div>
+ <p class="note">${r.method===methods[0]?'Simula la elección de cada juez. Pueden combinar métodos y cada voto cuenta igual.':'Método obligatorio para toda la mesa · '+r.method+'. Las preferencias individuales se conservan.'}</p>
+ ${s.people.map((n,i)=>`<div class="fields">${field(i<r.j?'Juez '+(i+1):'Reserva '+(i+1),'people.'+i,n)}${r.method===methods[0]?field('Método del juez','choices.'+i,s.choices[i],methods.slice(1)):'<label>Método obligatorio<input disabled value="'+r.method+'"></label>'}</div>`).join('')}
  <p>Las reservas pueden entrar en fases personalizadas. Cada juez conserva su diseño de planilla.</p>
  <h2>Veredicto</h2><div class="fields">${f('Voto','privacy',['Secreto','En vivo'])}${f('Anuncio','announce',['Manual','Automático'])}</div>
  <div class="note">Mayoría de jueces. El voto se bloquea al confirmar. ${r.privacy==='Secreto'?'El público espera el anuncio.':'El público puede seguir el recuento.'} ${r.announce==='Manual'?'Anuncia el host o, en su ausencia, el organizador.':'El resultado se publica al completar la mesa.'}</div></div>`
@@ -131,14 +148,18 @@ function config(){
  return `<div class="box stack"><div class="row chips">${phases().map((x,i)=>btn(x+(s.over[x]?' •':''),'phase:'+i,i===phase)).join('')}</div>
  <div class="split"><h2>${p}</h2><span class="tag">${s.over[p]?'Personalizada':'Reglas generales'}</span></div>
  <p>Modifica solo las excepciones. Los demás valores seguirán los cambios de la configuración general.</p>
- <div class="fields">${override('Rondas','r',[1,2,3,4,5])}${override('Segundos','seconds',[30,45,60,90,120])}${override('Máximo de réplicas','max',[0,1,2,3])}${king()?'':override('Jueces','j',[1,3,5])+override('Evaluación','method',methods)+override('Anuncio','announce',['Manual','Automático'])+override('Voto','privacy',['Secreto','En vivo'])}</div>
+ <div class="fields">${override('Rondas','r',[1,2,3,4,5])}${override('Máximo de réplicas','max',[0,1,2,3])}${king()?'':override('Jueces','j',[1,3,5])+override('Evaluación','method',methods)+override('Anuncio','announce',['Manual','Automático'])+override('Voto','privacy',['Secreto','En vivo'])}</div>
+ ${roundCards(v,p)}
  ${king()?'':`<h3>Integrantes · ${v.j} plazas</h3><div class="fields">${Array.from({length:v.j},(_,i)=>field('Plaza '+(i+1),'seat.'+i,s.people[v.ids?.[i]??i].trim(),s.people.map(x=>x.trim()))).join('')}</div>`}
  <p class="note">${summary(p)}</p>${btn('Restaurar reglas generales','inherit')}</div>`
 }
 function members(r){return Array.from({length:r.j},(_,i)=>s.people[r.ids?.[i]??i].trim())}
 function summary(p){
  const r=rule(p)
- return esc([r.rounds.slice(0,r.r).join(' / '),r.seconds+' s',r.max?'Hasta '+r.max+' réplica(s) de '+r.tie+' · '+r.entries+' entradas':'Sin réplica',king()?'Voto de sala':members(r).join(', ')+' · '+r.method+' · '+r.privacy+' · '+r.announce].join(' · '))
+ const rounds=r.rounds.slice(0,r.r).map((x,i)=>`R${i+1} · ${x.type} · ${x.turns} por MC · ${x.open}`)
+ const panel=r.method===methods[0]?members(r).map((name,i)=>name+' ('+s.choices[r.ids?.[i]??i]+')').join(', '):members(r).join(', ')+' · Todos con '+r.method
+ return [...rounds,r.max?'Hasta '+r.max+' réplica(s) de '+r.tie+' · '+r.entries+' entradas por MC':'Sin réplica',king()?'Voto de sala':panel+' · '+r.privacy+' · '+r.announce].map(esc).join('<br>')
+
 }
 function check(){
  const valid=arr=>arr.every(x=>x.trim())&&new Set(arr.map(x=>x.trim().toLowerCase())).size===arr.length
@@ -149,7 +170,7 @@ function check(){
 }
 function review(){
  return `<div class="cols"><div class="stack"><section class="box"><div class="split"><h2>Reglas por fase</h2>${btn('Editar','go:4')}</div>
- <p>${s.rules.order} · Apertura por ${s.rules.open.toLowerCase()}</p>
+ <p>Las entradas se cuentan por MC. Cada ronda tiene su propia apertura.</p>
  ${phases().map(p=>`<div class="line"><b>${p} · ${count(p)} cruce(s)</b> ${s.over[p]?'<span class="tag">Excepción</span>':''}<p>${summary(p)}</p></div>`).join('')}</section>
  <section class="box"><div class="split"><h2>${king()?'Fila de entrada':'Primeros cruces'}</h2>${btn('Editar','go:1')}</div>
  ${king()?esc(s.mc.slice(0,s.size).join(' → ')):Array.from({length:s.size/2},(_,i)=>line('Cruce '+(i+1),s.mc[2*i]+' vs '+s.mc[2*i+1])).join('')}</section></div>
@@ -247,7 +268,13 @@ function write(el){
  edited=true
  const keys=el.dataset.key.split('.'),key=keys.pop(),v=el.value
  const value=/^\d+$/.test(v)&&el.tagName==='SELECT'?Number(v):v
- if(keys[0]==='override'||keys[0]==='seat'){
+ if(keys[0]==='custom'){
+  const p=phases()[phase],o=s.over[p]??={},c=o.custom??={},i=keys[1],row=c[i]??={}
+  if(v.startsWith('Heredar'))delete row[key];else row[key]=value
+  if(!Object.keys(row).length)delete c[i]
+  if(!Object.keys(c).length)delete o.custom
+  if(!Object.keys(o).length)delete s.over[p]
+ }else if(keys[0]==='override'||keys[0]==='seat'){
   const p=phases()[phase],o=s.over[p]??={}
   if(keys[0]==='seat'){
    o.ids??=[0,1,2,3,4];o.ids[key]=s.people.findIndex(x=>x.trim()===v)
