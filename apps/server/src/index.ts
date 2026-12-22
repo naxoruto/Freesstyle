@@ -1,3 +1,4 @@
+import { monitorRooms } from "./rooms/juryMonitor";
 import { validPlan } from "@freestyle/shared";
 import express from "express";
 import { createServer } from "http";
@@ -391,6 +392,17 @@ app.post("/api/tournaments/:id/battles/:battleId/access", (req, res) => {
   const battleAdminToken = tournamentManager.getBattleAdminToken(req.params.id, adminToken, req.params.battleId);
   if (!battleAdminToken) { res.status(403).json({ error: "Acceso denegado" }); return; }
   res.json({ adminToken: battleAdminToken });
+});
+
+app.post("/api/tournaments/:id/jury/monitor", (req, res) => {
+  res.set("Cache-Control", "private, no-store");
+  const token = req.body?.adminToken;
+  if (typeof token !== "string" || !tournamentManager.canMonitorJury(req.params.id, token)) {
+    res.sendStatus(403);
+    return;
+  }
+  const tournament = tournamentManager.getTournament(req.params.id)!;
+  res.json(monitorRooms(tournament, battleManager.listBattles()));
 });
 
 app.get("/api/tournaments/:id", (req, res) => {

@@ -31,6 +31,10 @@ export class TournamentRoomManager {
 
   constructor(private battleManager: BattleRoomManager) {}
 
+  canMonitorJury(id: string, token: string): boolean {
+    return !!token && !!this.authorize(id, token)?.judgeTable;
+  }
+
   createTournamentWithParticipants(name: string, bracketMode: "manual" | "random", type: TournamentType, aliases: unknown, options?: TournamentCreateOptions): { tournament: Tournament; adminToken: string } | null {
     if (!Array.isArray(aliases) || aliases.length < 4 || aliases.length > 128 || (aliases.length & (aliases.length - 1)) !== 0) return null;
     if (!aliases.every(alias => typeof alias === "string" && alias.trim().length > 0 && alias.trim().length <= 40)) return null;
