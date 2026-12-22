@@ -10,6 +10,7 @@ Este es el punto de entrada para personas y asistentes de IA. Leerlo antes de el
 4. [Entorno local](docs/ENTORNO_LOCAL.md): configuración, migraciones y pruebas.
 5. [Recuperación de batallas](docs/RECUPERACION_BATALLAS.md): contrato técnico, verificaciones y límites.
 6. [Plan de validación del jurado en torneos](docs/producto/PLAN-VALIDACION-JURADO-TORNEOS.md) para ejecutar la simulación, comprobar casos extremos y evaluar mejoras propuestas.
+7. [Informe de validación del jurado en torneos](docs/producto/INFORME-JURADO-TORNEOS.md): recorrido principal automatizado y verde tras corregir réplicas; casos extremos, reinicios reales y `pnpm check` global todavía pendientes.
 
 ## Estado y prioridad actual
 

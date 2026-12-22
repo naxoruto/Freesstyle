@@ -1,0 +1,17 @@
+{"id":"CONFIG-01","status":"PASA","summary":"Copa de 8 creada desde la interfaz con lista A..H, orden manual, 3 rondas por entradas; torneo 1orjt96y","at":"2026-12-22T15:31:11.797Z"}
+{"id":"CONFIG-02","status":"PASA","summary":"Mesa de jueces configurada desde la interfaz: J1–J5 titulares; Semifinal solo Alba, Cata y Eva con voto libre obligatorio","at":"2026-12-22T15:31:12.082Z"}
+{"id":"CONFIG-03","status":"PASA","summary":"Titulares confirmados, sorteo realizado y reordenados por la interfaz a A,B,C,D,E,F,G,H; cruces A–B, C–D, E–F, G–H visibles","at":"2026-12-22T15:31:13.075Z"}
+{"id":"CONFIG-04","status":"OBSERVACIÓN","summary":"Brecha de interfaz: anuncio manual, voto secreto, modo individual y réplica no tienen controles en la configuración del torneo; se configuraron por API antes de iniciar. Validación visual de esos controles queda pendiente.","at":"2026-12-22T15:31:13.082Z"}
+{"id":"CONFIG-05","status":"OBSERVACIÓN","summary":"El botón «Iniciar torneo» no envía replicaConfig y la interfaz no tiene control para réplica; el inicio se hizo por API con réplica 1 y luego se recargó el cuadro. Validación visual pendiente.","at":"2026-12-22T15:31:13.088Z"}
+{"id":"CONFIG-06","status":"PASA","summary":"Los cinco enlaces personales se abrieron en contextos aislados; cada juez ve habilitados los 4 cruces de cuartos","at":"2026-12-22T15:31:15.510Z"}
+{"id":"CONFIG-07","status":"PASA","summary":"Cuadro recargado: 4 cruces jugables, sin botones de ganador manual, panel Ahora/Después A vs B → C vs D","at":"2026-12-22T15:31:16.088Z"}
+{"id":"C1","status":"PASA","summary":"C1 A vs B: A avanza; 5 jueces, A una sola plaza; controles normales de UI/reloj","at":"2026-12-22T15:31:55.357Z"}
+{"id":"C2","status":"PASA","summary":"C2 C vs D: D avanza; 5 jueces, D una sola plaza; turnos acelerados por socket del host","at":"2026-12-22T15:32:10.171Z"}
+{"id":"C3","status":"PASA","summary":"C3 E vs F: E avanza; 5 jueces, réplica 3–2 y E una sola plaza; turnos acelerados por socket del host","at":"2026-12-22T15:32:28.622Z"}
+{"id":"C4","status":"PASA","summary":"C4 G vs H: H avanza; 5 jueces, H una sola plaza; turnos acelerados por socket del host","at":"2026-12-22T15:32:47.417Z"}
+{"id":"S1","status":"PASA","summary":"S1 A vs D: A avanza; 3 jueces, A una sola plaza; turnos acelerados por socket del host","at":"2026-12-22T15:32:55.910Z"}
+{"id":"S2","status":"PASA","summary":"S2 E vs H: H avanza; 3 jueces, H una sola plaza; turnos acelerados por socket del host","at":"2026-12-22T15:33:02.523Z"}
+{"id":"F","status":"PASA","summary":"F A vs H: A avanza; 5 jueces, A una sola plaza; turnos acelerados por socket del host","at":"2026-12-22T15:33:17.646Z"}
+{"id":"FINAL-VISIBILIDAD","status":"OBSERVACIÓN","summary":"P2/UX: en eliminación directa la vista del cuadro (organizador y público) no muestra el nombre del campeón; solo «Ganador registrado» por cruce. El ganador único A está en la API. No se cambia comportamiento en esta fase.","at":"2026-12-22T15:33:18.414Z"}
+{"id":"MAIN-FINAL","status":"PASA","summary":"Torneo completo: 7 cruces, réplica en C3, 6 eliminados antes de la final, A campeón único. API, recarga del organizador y regreso del público al cuadro confirman el estado final.","at":"2026-12-22T15:33:18.415Z"}
+{"id":"LIMPIEZA","status":"PASA","summary":"Eliminados solo los registros de la ejecución: torneo 1orjt96y y 7 salas de esta ejecución (PostgreSQL descartable)","at":"2026-12-22T15:33:18.918Z"}

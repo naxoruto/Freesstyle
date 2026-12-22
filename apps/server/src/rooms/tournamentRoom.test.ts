@@ -485,4 +485,41 @@ describe("TournamentRoomManager", () => {
 
     expect(tournament.grandFinal?.battleId).toBeTruthy();
   });
+
+  it("entrega la réplica configurada a las salas del torneo y conserva mesa, excepción de fase e individualidad", async () => {
+    const rooms = new BattleRoomManager();
+    const manager = new TournamentRoomManager(rooms);
+    const created = manager.createTournamentWithParticipants("Copa con réplica", "manual", "single_elimination", ["A", "B", "C", "D"], { capacity: 4 })!;
+    const id = created.tournament.id;
+    const token = created.adminToken;
+    const table = { seats: ["Alba", "Bruno", "Cata"], exceptions: { Final: { seats: ["Alba", "Dante", "Eva"], method: "free" as const } } };
+    expect(await manager.configureTable(id, token, table)).toBeTruthy();
+    manager.confirmParticipants(id, token);
+    manager.sortParticipants(id, token);
+    const mode = { ...getDefaultModeConfig("clasico"), rounds: 3, votingSystem: "free_vote" as const, individual: true, liveVotes: false, manualAnnouncement: true };
+    manager.updateRules(id, token, mode);
+    const replica = { enabled: true, maxReplicas: 1, tieRange: 0, mode: { ...mode, rounds: 1 } };
+    const tournament = manager.startTournament(id, token, mode, replica)!;
+    const battles = () => rooms.listBattles().filter((battle) => battle.mode.table?.tournamentId === id);
+
+    const firstPhase = battles().filter((battle) => battle.mode.table?.phase === tournament.phases[0].name);
+    expect(firstPhase).toHaveLength(2);
+    for (const battle of firstPhase) {
+      expect(battle.replicaConfig).toMatchObject({ enabled: true, maxReplicas: 1, tieRange: 0 });
+      expect(battle.replicaConfig?.mode).toMatchObject({
+        table: { tournamentId: id, phase: "Semifinal", seats: ["Alba", "Bruno", "Cata"] },
+        individual: true, liveVotes: false, manualAnnouncement: true, rounds: 1, votingSystem: "free_vote", exhibition: false,
+      });
+    }
+
+    // Con mesa configurada las salas informan el ganador oficial; recordWinner está reservado al flujo clásico.
+    for (const match of tournament.phases[0].battles) expect(manager.recordBattleResult(match.battleId!, match.mc1Id!)).toBeTruthy();
+    const finalBattle = battles().find((battle) => battle.mode.table?.phase === "Final");
+    expect(finalBattle).toBeTruthy();
+    expect(finalBattle?.replicaConfig?.enabled).toBe(true);
+    expect(finalBattle?.replicaConfig?.mode).toMatchObject({
+      table: { phase: "Final", seats: ["Alba", "Dante", "Eva"], method: "free" },
+      individual: true, liveVotes: false, manualAnnouncement: true,
+    });
+  });
 });

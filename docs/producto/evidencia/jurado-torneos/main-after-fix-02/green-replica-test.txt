@@ -1,0 +1,114 @@
+
+ RUN  v4.1.10 C:/Users/mvergara/Documents/Nacho/freestyle/apps/server
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > allows public enrollment until confirmation and reports the provisional place
+🎮 Batalla creada: 6lenvc7e (modo: libre)
+🎮 Batalla creada: byio5qx0 (modo: libre)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > runs the 4-player organizer flow with a substitute and final result
+🎮 Batalla creada: 0d8amtx8 (modo: clasico)
+🎮 Batalla creada: kxfar7i9 (modo: clasico)
+🎮 Batalla creada: r8lrmu2d (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > runs the 8-player organizer flow with a substitute and final result
+🎮 Batalla creada: r5j0nqn6 (modo: clasico)
+🎮 Batalla creada: 51qzco9w (modo: clasico)
+🎮 Batalla creada: or7ll51w (modo: clasico)
+🎮 Batalla creada: 238f5j5y (modo: clasico)
+🎮 Batalla creada: 5870ctps (modo: clasico)
+🎮 Batalla creada: ylu1ks7x (modo: clasico)
+🎮 Batalla creada: 9awyumq4 (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > requiere confirmar el cupo antes de iniciar y cierra la inscripción pública
+🎮 Batalla creada: lzeovxxc (modo: clasico)
+🎮 Batalla creada: 16nancvz (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > conserva las reglas elegidas y permite editarlas solo antes de iniciar
+🎮 Batalla creada: 0aid2bmz (modo: clasico)
+🎮 Batalla creada: gcad1ple (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > rechaza reglas incompletas y aplica el tiempo anunciado a la sala
+🎮 Batalla creada: rjo2wynp (modo: clasico)
+🎮 Batalla creada: l8iaio4o (modo: clasico)
+🎮 Batalla creada: 5d0cr6nb (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > builds a bracket and advances winners to the final
+🎮 Batalla creada: 5c7pz87q (modo: clasico)
+🎮 Batalla creada: nzhhkz21 (modo: clasico)
+🎮 Batalla creada: npc9tbd2 (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > accepts automatic results from completed battle rooms
+🎮 Batalla creada: npzj2yxy (modo: clasico)
+🎮 Batalla creada: 6nopl0r8 (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > reorders participants during setup and the bracket respects the new order
+🎮 Batalla creada: 46h8hqkn (modo: clasico)
+🎮 Batalla creada: h3mpz600 (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > sorts participants before starting and preserves the reviewed order when starting
+🎮 Batalla creada: ffgb4xwx (modo: clasico)
+🎮 Batalla creada: e69sy1k0 (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > rejects reorder once the tournament has started
+🎮 Batalla creada: kn5qvysc (modo: clasico)
+🎮 Batalla creada: 02xts3xk (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > runs a four-player double-elimination bracket and reaches the grand final
+🎮 Batalla creada: a99tbofa (modo: clasico)
+🎮 Batalla creada: xkhferrk (modo: clasico)
+🎮 Batalla creada: 0a1krgaz (modo: clasico)
+🎮 Batalla creada: ylzd1l0u (modo: clasico)
+🎮 Batalla creada: 9j66vsrg (modo: clasico)
+🎮 Batalla creada: d6dat3jd (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > creates a reset final when the repesca champion beats the undefeated champion
+🎮 Batalla creada: 9s1gokvi (modo: clasico)
+🎮 Batalla creada: 433drri3 (modo: clasico)
+🎮 Batalla creada: mwig3k9t (modo: clasico)
+🎮 Batalla creada: ggmtzndo (modo: clasico)
+🎮 Batalla creada: jjo6w8cq (modo: clasico)
+🎮 Batalla creada: 95ojb9br (modo: clasico)
+🎮 Batalla creada: mobggd6n (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > generates the standard loser bracket sizes for 8 and 16 participants
+🎮 Batalla creada: wu3666c3 (modo: clasico)
+🎮 Batalla creada: 29irc8a6 (modo: clasico)
+🎮 Batalla creada: 2eatd5o8 (modo: clasico)
+🎮 Batalla creada: spyzc3t9 (modo: clasico)
+🎮 Batalla creada: mw8wfslz (modo: clasico)
+🎮 Batalla creada: f1b6qrj2 (modo: clasico)
+🎮 Batalla creada: 3qw4mlrg (modo: clasico)
+🎮 Batalla creada: yz7v9dbg (modo: clasico)
+🎮 Batalla creada: zyaj047a (modo: clasico)
+🎮 Batalla creada: kd1p5pm3 (modo: clasico)
+🎮 Batalla creada: n6z0zxqp (modo: clasico)
+🎮 Batalla creada: bcr6hxrf (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > advances an 8-player loser bracket into the grand final
+🎮 Batalla creada: 611dskx4 (modo: clasico)
+🎮 Batalla creada: gpgeg013 (modo: clasico)
+🎮 Batalla creada: ora6weib (modo: clasico)
+🎮 Batalla creada: k8iq1euh (modo: clasico)
+🎮 Batalla creada: nuz9qsx3 (modo: clasico)
+🎮 Batalla creada: vgngd0m2 (modo: clasico)
+🎮 Batalla creada: 60813tgw (modo: clasico)
+🎮 Batalla creada: u402vhcc (modo: clasico)
+🎮 Batalla creada: 4d366k65 (modo: clasico)
+🎮 Batalla creada: lqoyjsnh (modo: clasico)
+🎮 Batalla creada: h7csrpeg (modo: clasico)
+🎮 Batalla creada: cfq0scau (modo: clasico)
+🎮 Batalla creada: 61j1hpda (modo: clasico)
+🎮 Batalla creada: 6210lcad (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > entrega la réplica configurada a las salas del torneo y conserva mesa, excepción de fase e individualidad
+🎮 Batalla creada: 0atsicwi (modo: clasico)
+🎮 Batalla creada: 92wh3vko (modo: clasico)
+🎮 Batalla creada: x0e8hpwj (modo: clasico)
+
+ ✓ src/rooms/tournamentRoom.test.ts (35 tests) 99ms
+
+ Test Files  1 passed (1)
+      Tests  35 passed (35)
+   Start at  12:28:43
+   Duration  644ms (transform 188ms, setup 0ms, import 372ms, tests 99ms, environment 0ms)
+

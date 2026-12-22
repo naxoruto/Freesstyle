@@ -1,5 +1,11 @@
 # Cambios y prioridades
 
+## Validación del jurado en torneos (22/12/2026)
+
+Se automatizó el recorrido principal de ocho MC en `scripts/verify-tournament-jury-browser.cjs --scenario main`: siete cruces por la interfaz (anuncio manual, voto secreto, modo individual y réplica se fijaron por API porque no existen controles en la UI), mesa de cinco jueces, excepción de semifinales, preferencias, voto secreto, anuncio manual, réplica en C3 y campeón único A. Resultado final **PASA** en `main-after-fix-02`, con evidencia depurada en [informe](INFORME-JURADO-TORNEOS.md) y en `docs/producto/evidencia/jurado-torneos/`.
+
+Se corrigió un defecto P1: la réplica configurada en el torneo se guardaba en las fases pero no llegaba a las salas (`replicaConfig=null`), por lo que en C3 no aparecía el voto «Réplica» y el cruce quedaba bloqueado. `BattleRoomManager.createBattle` acepta ahora la réplica opcional y `TournamentRoomManager.room` la entrega conservando mesa, excepción de fase e individualidad; prueba de regresión roja→verde en `tournamentRoom.test.ts` (suite 278/278). `pnpm check` no completó por un EPERM temporal de Vitest; lint, typecheck y tests directos pasaron. Quedan **pendientes y sin evidencia** E01–E15, R1–R4, la validación visual de los controles ausentes y el build dentro de `pnpm check`; por eso el dictamen es «validación incompleta». Las propuestas M1–M5 están en el informe sin aprobar ni implementar.
+
 ## Propuesta de panel del organizador
 
 La [maqueta del panel de jurado](propuestas/panel-jurado.html) simula la preparación, los votos secretos, una réplica, la desconexión del host y el avance del cuadro. Los controles de simulación solo modifican datos locales ficticios. La propuesta sigue pendiente de validación.

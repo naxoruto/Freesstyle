@@ -366,16 +366,23 @@ export class TournamentRoomManager {
     }
   }
 
-  private room(t:Tournament,phase:string,mode:BattleModeConfig,a?:string,b?:string){
-    if(!t.judgeTable)return this.battleManager.createBattle(mode).id;
+  private room(t:Tournament,phase:string,mode:BattleModeConfig,a?:string,b?:string,replicaConfig?:ReplicaConfig){
+    if(!t.judgeTable)return this.battleManager.createBattle(mode,[],replicaConfig).id;
     const rule=t.judgeTable.exceptions[phase];
     const table={tournamentId:t.id,phase,seats:rule?.seats??t.judgeTable.seats,method:rule?.method};
     const participants=[a,b].map(id=>{
       const person=t.participants.find(p=>p.userId===id)!;
       return {userId:LOCAL_PARTICIPANT_PREFIX+person.userId,alias:person.alias,name:person.alias,currentScore:0,roundsWon:0,isActive:false};
     });
+    // La réplica se juega en la misma fase: conserva su mesa (incluidas las excepciones de
+    // la fase), el modo individual y la configuración de voto de la fase actual.
+    const configuredReplica:ReplicaConfig|undefined=replicaConfig?{
+      ...replicaConfig,
+      mode:{...mode,...replicaConfig.mode,table,individual:true,exhibition:false,
+        liveVotes:mode.liveVotes===true,manualAnnouncement:mode.manualAnnouncement===true},
+    }:undefined;
     return this.battleManager.createBattle({...mode,table,individual:true,exhibition:false,liveControlEnabled:true,
-      plan:mode.plan?{...mode.plan,criterion:"majority"}:undefined},participants).id;
+      plan:mode.plan?{...mode.plan,criterion:"majority"}:undefined},participants,configuredReplica).id;
   }
 
   startTournament(
@@ -429,7 +436,7 @@ export class TournamentRoomManager {
       phases[0].battles.forEach((match, index) => {
         match.mc1Id = participants[index * 2].userId;
         match.mc2Id = participants[index * 2 + 1].userId;
-        match.battleId = this.room(tournament,phases[0].name,modeConfig,match.mc1Id,match.mc2Id);
+        match.battleId = this.room(tournament,phases[0].name,modeConfig,match.mc1Id,match.mc2Id,phases[0].replicaConfig);
       });
     }
 
@@ -537,7 +544,7 @@ export class TournamentRoomManager {
           tournament.thirdPlaceMatch.mc1Id = semiLosers[0];
           tournament.thirdPlaceMatch.mc2Id = semiLosers[1];
           const mode = tournament.phases[0].modeConfig;
-          tournament.thirdPlaceMatch.battleId = this.room(tournament,"Tercer puesto",mode,semiLosers[0],semiLosers[1]);
+          tournament.thirdPlaceMatch.battleId = this.room(tournament,"Tercer puesto",mode,semiLosers[0],semiLosers[1],tournament.phases[0].replicaConfig);
         }
       }
       if(!tournament.judgeTable || !tournament.thirdPlaceMatch?.battleId || tournament.thirdPlaceMatch.winnerId)tournament.status="finished";
@@ -550,7 +557,7 @@ export class TournamentRoomManager {
     if (matchIndex % 2 === 0) nextMatch.mc1Id = winnerId;
     else nextMatch.mc2Id = winnerId;
     if (nextMatch.mc1Id && nextMatch.mc2Id && !nextMatch.battleId) {
-      nextMatch.battleId = this.room(tournament,nextPhase.name,nextPhase.modeConfig,nextMatch.mc1Id,nextMatch.mc2Id);
+      nextMatch.battleId = this.room(tournament,nextPhase.name,nextPhase.modeConfig,nextMatch.mc1Id,nextMatch.mc2Id,nextPhase.replicaConfig);
     }
     if (phase.battles.every(current => current.winnerId)) tournament.currentPhaseIndex++;
     return tournament;
@@ -587,7 +594,7 @@ export class TournamentRoomManager {
         tournament.grandFinalReset = {
           mc1Id: grandFinal.mc1Id,
           mc2Id: grandFinal.mc2Id,
-          battleId: this.room(tournament,"Final de reinicio",tournament.phases[0].modeConfig,grandFinal.mc1Id,grandFinal.mc2Id),
+          battleId: this.room(tournament,"Final de reinicio",tournament.phases[0].modeConfig,grandFinal.mc1Id,grandFinal.mc2Id,tournament.phases[0].replicaConfig),
         };
       }
       return tournament;
@@ -600,7 +607,7 @@ export class TournamentRoomManager {
         const nextMatch = nextPhase.battles[Math.floor(matchIndex / 2)];
         if (matchIndex % 2 === 0) nextMatch.mc1Id = winnerId;
         else nextMatch.mc2Id = winnerId;
-        if (nextMatch.mc1Id && nextMatch.mc2Id && !nextMatch.battleId) nextMatch.battleId = this.room(tournament,nextPhase.name,nextPhase.modeConfig,nextMatch.mc1Id,nextMatch.mc2Id);
+        if (nextMatch.mc1Id && nextMatch.mc2Id && !nextMatch.battleId) nextMatch.battleId = this.room(tournament,nextPhase.name,nextPhase.modeConfig,nextMatch.mc1Id,nextMatch.mc2Id,nextPhase.replicaConfig);
       }
     }
 
@@ -640,7 +647,7 @@ export class TournamentRoomManager {
         if (match.battleId) continue;
         match.mc1Id = ids[index * 2];
         match.mc2Id = ids[index * 2 + 1];
-        match.battleId = this.room(tournament,phase.name,phase.modeConfig,match.mc1Id,match.mc2Id);
+        match.battleId = this.room(tournament,phase.name,phase.modeConfig,match.mc1Id,match.mc2Id,phase.replicaConfig);
       }
     }
 
@@ -650,7 +657,7 @@ export class TournamentRoomManager {
       tournament.grandFinal = {
         mc1Id: finalWinners,
         mc2Id: finalLoserWinner,
-        battleId: this.room(tournament,"Gran final",tournament.phases[0].modeConfig,finalWinners,finalLoserWinner),
+        battleId: this.room(tournament,"Gran final",tournament.phases[0].modeConfig,finalWinners,finalLoserWinner,tournament.phases[0].replicaConfig),
       };
     }
   }

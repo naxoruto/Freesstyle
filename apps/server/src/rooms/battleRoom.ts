@@ -61,7 +61,7 @@ export class BattleRoomManager {
     });
   }
 
-  createBattle(mode?: Partial<BattleModeConfig>, participants: Participant[]=[]): Battle {
+  createBattle(mode?: Partial<BattleModeConfig>, participants: Participant[]=[], replicaConfig?: ReplicaConfig): Battle {
     const id = generateShortId();
     const format = mode?.format ?? "1x1";
     const fmtDefaults = FORMAT_DEFAULTS[format];
@@ -99,6 +99,7 @@ export class BattleRoomManager {
       createdAt: new Date().toISOString(),
     };
     if (battleMode.plan) this.applyPlan(battle, battleMode);
+    if (replicaConfig) battle.replicaConfig = { ...replicaConfig, mode: { ...replicaConfig.mode } };
     resetJury(battle);
     this.battles.set(id, battle);
     this.adminTokens.set(id, uuid());

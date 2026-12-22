@@ -1,0 +1,177 @@
+
+ RUN  v4.1.10 C:/Users/mvergara/Documents/Nacho/freestyle/apps/server
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > allows public enrollment until confirmation and reports the provisional place
+🎮 Batalla creada: cz7csdms (modo: libre)
+🎮 Batalla creada: tpj72g4l (modo: libre)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > runs the 4-player organizer flow with a substitute and final result
+🎮 Batalla creada: h4ow5ak4 (modo: clasico)
+🎮 Batalla creada: jmty7c5z (modo: clasico)
+🎮 Batalla creada: ql86lv1f (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > runs the 8-player organizer flow with a substitute and final result
+🎮 Batalla creada: 24r3z2jq (modo: clasico)
+🎮 Batalla creada: pilyx07u (modo: clasico)
+🎮 Batalla creada: zvweux5v (modo: clasico)
+🎮 Batalla creada: 2di94cdz (modo: clasico)
+🎮 Batalla creada: t7dh3wlq (modo: clasico)
+🎮 Batalla creada: mjxzd9j8 (modo: clasico)
+🎮 Batalla creada: xw37td5p (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > requiere confirmar el cupo antes de iniciar y cierra la inscripción pública
+🎮 Batalla creada: 62laxawy (modo: clasico)
+🎮 Batalla creada: xct5ig3t (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > conserva las reglas elegidas y permite editarlas solo antes de iniciar
+🎮 Batalla creada: 96k8de7j (modo: clasico)
+🎮 Batalla creada: lkyp53ar (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > rechaza reglas incompletas y aplica el tiempo anunciado a la sala
+🎮 Batalla creada: g4jb41zt (modo: clasico)
+🎮 Batalla creada: b0fswmpl (modo: clasico)
+🎮 Batalla creada: k95re2ti (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > builds a bracket and advances winners to the final
+🎮 Batalla creada: wq60zu0r (modo: clasico)
+🎮 Batalla creada: 4qayb6a4 (modo: clasico)
+🎮 Batalla creada: 7igsdgyh (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > accepts automatic results from completed battle rooms
+🎮 Batalla creada: 97sc1xz9 (modo: clasico)
+🎮 Batalla creada: lguqgbji (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > reorders participants during setup and the bracket respects the new order
+🎮 Batalla creada: v1etpn6s (modo: clasico)
+🎮 Batalla creada: 23kwmm7f (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > sorts participants before starting and preserves the reviewed order when starting
+🎮 Batalla creada: 6qar6moc (modo: clasico)
+🎮 Batalla creada: 72af6m4g (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > rejects reorder once the tournament has started
+🎮 Batalla creada: wvk30r3t (modo: clasico)
+🎮 Batalla creada: dkev1sxm (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > runs a four-player double-elimination bracket and reaches the grand final
+🎮 Batalla creada: mqx1nbtg (modo: clasico)
+🎮 Batalla creada: c375lhqr (modo: clasico)
+🎮 Batalla creada: tjb47mgl (modo: clasico)
+🎮 Batalla creada: 60nbnpo1 (modo: clasico)
+🎮 Batalla creada: f2dj28mx (modo: clasico)
+🎮 Batalla creada: ce5wibgu (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > creates a reset final when the repesca champion beats the undefeated champion
+🎮 Batalla creada: pkcz9tgw (modo: clasico)
+🎮 Batalla creada: kklur7qg (modo: clasico)
+🎮 Batalla creada: l1r3qbp7 (modo: clasico)
+🎮 Batalla creada: pybfjww1 (modo: clasico)
+🎮 Batalla creada: 2c91hwbu (modo: clasico)
+🎮 Batalla creada: 6h03wwya (modo: clasico)
+🎮 Batalla creada: usjhi3ss (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > generates the standard loser bracket sizes for 8 and 16 participants
+🎮 Batalla creada: ztpo6dsy (modo: clasico)
+🎮 Batalla creada: m7n1jg6o (modo: clasico)
+🎮 Batalla creada: qn6ya68s (modo: clasico)
+🎮 Batalla creada: ql37evf7 (modo: clasico)
+🎮 Batalla creada: hgucfyad (modo: clasico)
+🎮 Batalla creada: wckr0oqv (modo: clasico)
+🎮 Batalla creada: tvxr3dwk (modo: clasico)
+🎮 Batalla creada: wo8yifmc (modo: clasico)
+🎮 Batalla creada: um0xk104 (modo: clasico)
+🎮 Batalla creada: lhi12duf (modo: clasico)
+🎮 Batalla creada: etckskhe (modo: clasico)
+🎮 Batalla creada: 68fjj5x3 (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > advances an 8-player loser bracket into the grand final
+🎮 Batalla creada: lc5k3tpq (modo: clasico)
+🎮 Batalla creada: uvly913k (modo: clasico)
+🎮 Batalla creada: l50z3yt8 (modo: clasico)
+🎮 Batalla creada: l1vfh0uh (modo: clasico)
+🎮 Batalla creada: f4ga1g4f (modo: clasico)
+🎮 Batalla creada: zu81iy4z (modo: clasico)
+🎮 Batalla creada: j262qd5j (modo: clasico)
+🎮 Batalla creada: pr0q48o6 (modo: clasico)
+🎮 Batalla creada: jvfqe6fo (modo: clasico)
+🎮 Batalla creada: emfsaxym (modo: clasico)
+🎮 Batalla creada: eay0xb1u (modo: clasico)
+🎮 Batalla creada: 6p6sn5sn (modo: clasico)
+🎮 Batalla creada: 0jwygdqn (modo: clasico)
+🎮 Batalla creada: 1enrjicj (modo: clasico)
+
+stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > entrega la réplica configurada a las salas del torneo y conserva mesa, excepción de fase e individualidad
+🎮 Batalla creada: 1dohcdmq (modo: clasico)
+🎮 Batalla creada: n15ikyyk (modo: clasico)
+
+ ❯ src/rooms/tournamentRoom.test.ts (35 tests | 1 failed) 118ms
+     ✓ allows public enrollment until confirmation and reports the provisional place 36ms
+     ✓ does not duplicate a public registration retried with the same identifier 12ms
+     ✓ rolls back a failed public enrollment and allows a retry 8ms
+     ✓ creates a tournament with all participants in one operation 1ms
+     ✓ queues the initial roster with the first tournament write 1ms
+     ✓ runs the 4-player organizer flow with a substitute and final result 2ms
+     ✓ runs the 8-player organizer flow with a substitute and final result 2ms
+     ✓ separa la carga inicial entre titulares y suplentes según la capacidad 1ms
+     ✓ rejects an invalid participant list without creating a tournament 1ms
+     ✓ rechaza capacidad y tipo inválidos 1ms
+     ✓ mantiene titulares y suplentes según la capacidad 1ms
+     ✓ requiere confirmar el cupo antes de iniciar y cierra la inscripción pública 1ms
+     ✓ permite mover titulares y suplentes y quitar una inscripción con autorización 1ms
+     ✓ conserva las reglas elegidas y permite editarlas solo antes de iniciar 1ms
+     ✓ rechaza reglas incompletas y aplica el tiempo anunciado a la sala 1ms
+     ✓ deja una auditoría de las correcciones de inscripción y reglas 1ms
+     ✓ registra el sorteo y el reorden en la auditoría 1ms
+     ✓ sustituye a un titular ausente por un suplente 1ms
+     ✓ builds a bracket and advances winners to the final 2ms
+     ✓ requires a power-of-two participant count 1ms
+     ✓ accepts automatic results from completed battle rooms 1ms
+     ✓ reorders participants during setup and the bracket respects the new order 1ms
+     ✓ sorts participants before starting and preserves the reviewed order when starting 1ms
+     ✓ keeps the bracket open and its draw intact when a titular changes position 1ms
+     ✓ cancels a confirmed tournament when a titular is removed 1ms
+     ✓ rejects reorder with an invalid admin token 0ms
+     ✓ rejects reorder once the tournament has started 1ms
+     ✓ clears the saved draw when titular membership changes 1ms
+     ✓ requires confirmation and a full roster before drawing 1ms
+     ✓ rejects reorder with missing, duplicate or unknown ids 1ms
+     ✓ runs a four-player double-elimination bracket and reaches the grand final 2ms
+     ✓ creates a reset final when the repesca champion beats the undefeated champion 2ms
+     ✓ generates the standard loser bracket sizes for 8 and 16 participants 3ms
+     ✓ advances an 8-player loser bracket into the grand final 2ms
+     × entrega la réplica configurada a las salas del torneo y conserva mesa, excepción de fase e individualidad 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/rooms/tournamentRoom.test.ts > TournamentRoomManager > entrega la réplica configurada a las salas del torneo y conserva mesa, excepción de fase e individualidad
+AssertionError: expected undefined to match object { enabled: true, maxReplicas: 1, …(1) }
+
+- Expected:
+{
+  "enabled": true,
+  "maxReplicas": 1,
+  "tieRange": 0,
+}
+
++ Received:
+undefined
+
+ ❯ src/rooms/tournamentRoom.test.ts:508:36
+    506|     expect(firstPhase).toHaveLength(2);
+    507|     for (const battle of firstPhase) {
+    508|       expect(battle.replicaConfig).toMatchObject({ enabled: true, maxR…
+       |                                    ^
+    509|       expect(battle.replicaConfig?.mode).toMatchObject({
+    510|         table: { tournamentId: id, phase: "Semifinal", seats: ["Alba",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 34 passed (35)
+   Start at  12:28:14
+   Duration  940ms (transform 315ms, setup 0ms, import 541ms, tests 118ms, environment 0ms)
+
+undefined
+C:\Users\mvergara\Documents\Nacho\freestyle\apps\server:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/rooms/tournamentRoom.test.ts
