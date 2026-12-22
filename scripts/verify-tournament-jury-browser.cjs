@@ -3819,7 +3819,7 @@ async function recoveryR4() {
   recordResult("R4", "PASA", `Reinicio real del API antes de la final (PID ${prePid}→${recoveryApiProcess.pid}): se conservan los finalistas A y C, la final en lobby (sin jueces, votos ni resultados) y las preferencias personales persistidas (Alba FMS+Compacta, Bruno FMS+Profesional, Cata Rondas ganadas, Dante Puntaje acumulado, Eva Voto libre). Al abrir la final ingresan los cinco jueces con sus métodos y diseños recuperados y sin preparación, notas ni votos heredados. La final se completa con A campeón único (3–2), tres eliminados y un único resultado con cinco votos en PostgreSQL.`);
 }
 
-async function openRecoveryEmission(run, label) {
+async function openRecoveryEmission(run, label, { battleId } = {}) {
   const org = ctx.actors.organizer;
   await gotoActor(org, `${WEB}/tournament`);
   await org.page.evaluate(([id, token]) => sessionStorage.setItem(`tournament_admin_${id}`, token), [run.id, run.adminToken]);
@@ -3831,6 +3831,11 @@ async function openRecoveryEmission(run, label) {
   const open = details.getByRole("button", { name: "Abrir consola", exact: true });
   if (await open.count()) await open.click();
   await details.getByRole("link", { name: /Abrir salida limpia/ }).waitFor({ state: "visible", timeout: 10000 });
+  if (battleId) {
+    const selector = details.getByRole("combobox", { name: "Cruce en emisión", exact: true });
+    await selector.waitFor({ state: "visible" });
+    await selector.selectOption(battleId);
+  }
   const link = await details.getByRole("link", { name: /Abrir salida limpia/ }).getAttribute("href");
   const url = new URL(link, WEB);
   const hash = new URLSearchParams(url.hash.slice(1));
@@ -3897,7 +3902,7 @@ async function recoveryR5() {
       const saved = dbJurySaved(battleId);
       return saved?.sheets?.[judgeId]?.notes?.["1-0-0"] === 3 && saved?.sheets?.[judgeId]?.notes?.["1-0-1"] === 3 && saved?.sheets?.[judgeId]?.notes?.["1-1-0"] === 1;
     }, "R5: notas parciales FMS guardadas antes del reinicio", 6000);
-    const oldShot = await openRecoveryEmission(run, "R5 antigua");
+    const oldShot = await openRecoveryEmission(run, "R5 antigua", { battleId });
     const oldKey = oldShot.key, oldScope = oldShot.scope;
     const preSession = { admin: admin.sessionId, host: host.sessionId, judge: judge.sessionId };
     expect(!!preSession.admin && !!preSession.host && !!preSession.judge, "R5: sesiones capturadas");
@@ -3913,7 +3918,7 @@ async function recoveryR5() {
     expect(judge2.state.judges?.[0]?.alias === "Alba" && judgeSheet(judge2)?.method === "fms", "R5: juez Alba y método FMS conservados");
     expect(judgeSheet(judge2)?.notes?.["1-0-0"] === 3 && judgeSheet(judge2)?.notes?.["1-0-1"] === 3 && judgeSheet(judge2)?.notes?.["1-1-0"] === 1, "R5: notas parciales de la planilla conservadas");
     await oldShot.context.close();
-    const newShot = await openRecoveryEmission(run, "R5 nueva");
+    const newShot = await openRecoveryEmission(run, "R5 nueva", { battleId });
     expect(newShot.url !== oldShot.url, "R5: la consola reabierta desde la interfaz genera una salida nueva");
     const newHash = new URLSearchParams(new URL(newShot.url).hash.slice(1));
     expect(newHash.get("key") !== oldKey, "R5: la nueva salida usa una clave distinta");
@@ -3957,7 +3962,10 @@ async function recoveryR5() {
     }, "R5: planilla FMS completa tras reanudar", 8000);
     await answerJury(judge2, { action: "confirm", choice: headA }, { waitState: (s) => judgeSheet(judge2)?.vote === headA, label: "R5 voto" });
     await host2.waitState((s) => s.preview === headA, "R5: vista previa del host");
-    await answerJury(host2, { action: "announce" }, { waitState: (s) => s.roundPhase === "round_result" && s.roundResults.length === 1, label: "R5 anuncio" });
+    await answerJury(host2, { action: "announce" }, {
+      waitState: (s) => s.roundPhase === "round_result" && s.roundResults.at(-1)?.round === 2 && s.roundResults.at(-1)?.judgeVotes?.length === 1,
+      label: "R5 anuncio",
+    });
     await nextPhaseSocket(host2, (s) => s.status === "finished", "R5 fin");
     await waitFor(async () => {
       const tt = await getTournament(run.id);
@@ -4006,7 +4014,7 @@ async function recoveryR6() {
     await admin2.waitState((s) => s.recovery?.paused === true && s.roundPhase === "voting", "R6: recuperada en pausa con voto completo", 9000);
     expect(judge2.state.preview === undefined && judge2.state.progress?.[0]?.voted === true, "R6: juez sin vista previa y con su voto conservado");
     expect(host2.state.preview === targetId, "R6: vista previa solo en host mientras sigue pendiente");
-    newShot = await openRecoveryEmission(run, "R6 nueva");
+    newShot = await openRecoveryEmission(run, "R6 nueva", { battleId });
     const readPaused = await http("POST", `/api/screen/${newShot.scope}`, { action: "read", key: newShot.key });
     expect(readPaused.status === 200 && readPaused.data.scene === "break" && !("winner" in readPaused.data), "R6: salida nueva en pausa sin vencedor ni resultado");
     await resumeRecoveredBattle(admin2, "R6");
@@ -4021,8 +4029,8 @@ async function recoveryR6() {
     await nextPhaseSocket(host2, (s) => s.status === "finished", "R6 fin");
     await waitFor(async () => {
       const tt = await getTournament(run.id);
-      return tt.status === "finished" && tt.winnerId === tt.participants.find((p) => p.alias === "A").userId;
-    }, "R6: cuadro con un único campeón", 9000);
+      return tt.phases[0].battles[0].winnerId === tt.participants.find((p) => p.alias === "A").userId;
+    }, "R6: A clasifica una única vez a la final", 9000);
     await waitFor(async () => {
       const res = await http("POST", `/api/screen/${newShot.scope}`, { action: "read", key: newShot.key });
       return res.status === 200 && res.data.scene === "result" && res.data.winner === "A";
@@ -4030,13 +4038,14 @@ async function recoveryR6() {
     const finalRead = await http("POST", `/api/screen/${newShot.scope}`, { action: "read", key: newShot.key });
     expect(finalRead.data.scene === "result" && finalRead.data.winner === "A" && Array.isArray(finalRead.data.scores), "R6: resultado público único A y marcador");
     const tt = await getTournament(run.id);
-    expect(tt.winnerId === tt.participants.find((p) => p.alias === "A").userId && tt.phases.flatMap((p) => p.battles).filter((m) => m.winnerId).length === 1, "R6: una única clasificación en el cuadro");
+    expect(tt.phases[0].battles[0].winnerId === tt.participants.find((p) => p.alias === "A").userId && tt.phases.flatMap((p) => p.battles).filter((m) => m.winnerId).length === 1,
+      "R6: una única clasificación en el cuadro (A a la final, sin clasificar la final todavía)");
     expect(dbCount("live_battle_round_results", battleId) === 1 && savedVoteCount(battleId) === 1, "R6: PostgreSQL con un resultado y un voto");
     await newShot.context.close();
     closeClients({ admin: admin2, host: host2, judges: { Alba: judge2 } });
     closeClients(clients);
     log({ event: "R6", summary: `reinicio con todos los votos y anuncio pendiente: pid=${prePid}→${recoveryApiProcess.pid}; salida nueva en pausa y al reanudar sin vencedor; sólo después de anunciar/cerrar mostró A con un único resultado` });
-    recordResult("R6", "PASA", `Reinicio real del API con todos los votos confirmados y anuncio manual pendiente (PID ${prePid}→${recoveryApiProcess.pid}): el voto de Alba se conservó, el juez no recibió vista previa y el host sí. La emisión nueva se abrió desde la interfaz después del reinicio: durante la pausa mostró sólo «Pausa técnica»; al reanudar mostró espera 1/1 sin vencedor ni voto individual. Sólo tras el anuncio y el cierre del cruce apareció el vencedor público A con marcador, una única clasificación en el cuadro y un solo resultado/voto en PostgreSQL.`);
+    recordResult("R6", "PASA", `Reinicio real del API con todos los votos confirmados y anuncio manual pendiente (PID ${prePid}→${recoveryApiProcess.pid}): el voto de Alba se conservó, el juez no recibió vista previa y el host sí. La emisión nueva se abrió desde la interfaz después del reinicio: durante la pausa mostró sólo «Pausa técnica»; al reanudar mostró espera 1/1 sin vencedor ni voto individual. Sólo tras el anuncio y el cierre del cruce apareció el vencedor público A con marcador, una única clasificación de A a la final y un solo resultado/voto en PostgreSQL.`);
   } catch (error) {
     try { await newShot?.context.close(); } catch {}
     closeClients(clients);
