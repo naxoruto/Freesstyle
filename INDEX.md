@@ -1,5 +1,7 @@
 # Índice del proyecto — Freestyle Arena
 
+[Maqueta interactiva · Contingencias del jurado](docs/producto/propuestas/contingencia-jurado.html) — propuesta E10, sin cambios en las reglas vigentes.
+
 Encargo para la IA ejecutora · [Misión 03 · Consolidación y validación del MVP desde la interfaz](docs/producto/MISION-03-CONSOLIDACION-MVP.md). Ejecutada en `codex/mision-03-integracion`: [informe](docs/producto/mision-03/INFORME.md), [matriz](docs/producto/mision-03/MATRIZ.md), [progreso](docs/producto/mision-03/PROGRESO.md) y evidencia en `docs/producto/evidencia/jurado-torneos/fase-3/`. Dictamen: APTO EN EL ALCANCE VALIDADO; 83/84 filas PASA y E10 pendiente de decisión de producto.
 
 Este es el punto de entrada para personas y asistentes de IA. Leerlo antes de elegir tareas o tomar un plan antiguo como vigente.

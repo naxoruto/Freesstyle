@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contingencias del jurado · Copa Distrito · Freestyle Arena</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0c0d11;--card:#16171e;--edge:#2b2d37;--dim:#adb0bf;--mint:#65e6b4;--red:#ff5268;--gold:#ffca76}
+body{margin:0;background:var(--bg);color:#f6f6fc;font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1200px;margin:auto;padding:0 32px}
+header{border-bottom:1px solid var(--edge);background:#111218}
+.flex,.split,button,.pill,.brand,.person{display:flex;align-items:center;gap:10px}
+.split{justify-content:space-between}
+header>div{min-height:68px}
+.brand,h1,.mc,.vs{font:italic 900 22px/1 Impact,"Arial Black",sans-serif;letter-spacing:-.6px;text-transform:uppercase}
+.brand{gap:4px;white-space:nowrap}.brand i{color:var(--red)}
+.mark{width:25px;height:23px;transform:skew(-21deg);background:repeating-linear-gradient(90deg,var(--red) 0 6px,transparent 6px 9px);margin-right:8px}
+.divider{height:22px;width:1px;background:#393b46;margin:0 12px}
+.muted,p,small,time{color:var(--dim)}
+small,.eyebrow,.pill,th{font:700 11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+.pill{display:inline-flex;gap:6px;padding:5px 9px;border-radius:6px;background:#282a35;color:#d4d6e0}
+.icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,select{background:#20212b;border:1px solid #393b48;border-radius:9px;color:inherit;font:600 14px "Segoe UI",sans-serif;min-height:44px;padding:0 14px;cursor:pointer;justify-content:center}
+button:hover:not(:disabled),select:hover{background:#30323f;border-color:#656779}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #9cc9ff;outline-offset:3px}
+.primary,.primary:hover:not(:disabled){color:#16070a;background:var(--red);border-color:transparent;font-weight:800}
+.primary:hover:not(:disabled){background:#ff8795}
+.title{margin:30px 0 22px}.title small{color:#c0c2cf}
+h1{font-size:clamp(32px,4vw,46px);margin:7px 0 0}
+h2{font-size:18px;letter-spacing:-.4px;margin:0}
+p{margin:6px 0 0;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(var(--count),1fr);gap:10px;margin-bottom:18px}
+nav button{display:block;text-align:left;min-width:0;padding:11px 15px;background:#15161c;border-color:var(--edge)}
+nav button[aria-pressed=true]{background:#26222b;border-color:var(--red);box-shadow:inset 0 -2px var(--red)}
+nav strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:5px;font-size:15px}
+nav small{font-size:10px;letter-spacing:.5px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.green{color:var(--mint)}.amber{color:var(--gold)}.red{color:#ff7385}
+.hero{border:1px solid #363542;border-radius:15px;overflow:hidden;position:relative;background:linear-gradient(108deg,#411c29,#191920 44%,#191920 56%,#182f4d)}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff08 0 1px,transparent 1px 7px);mask-image:linear-gradient(90deg,#000,transparent 42%,transparent 58%,#000)}
+.duel{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:24px;padding:25px 12px 22px}
+.mc{font-size:clamp(30px,4.5vw,56px);text-shadow:0 3px 14px #0005}
+.mc:first-child{color:#ff7183}.mc:last-child{color:#81bcff}
+.vs{font-size:26px;color:#e8e8ed;transform:skew(-5deg)}
+.herofooter{position:relative;justify-content:center;background:#10111699;padding:11px;gap:20px;font-size:13px;font-weight:600;flex-wrap:wrap}
+.herofooter .flex{gap:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(310px,1fr);gap:18px;margin-top:18px;align-items:start}
+.card,dialog{background:var(--card);border:1px solid var(--edge);border-radius:15px}
+.pad{padding:19px 22px}
+.card+.card{margin-top:16px}
+table{border-collapse:collapse;width:100%;text-align:left}
+th{color:var(--dim);background:#111218;font-size:10px}
+th,td{padding:11px 8px}td{border-bottom:1px solid var(--edge);font-size:14px;height:61px}
+th:first-child,td:first-child{padding-left:22px}td:last-child,th:last-child{padding-right:22px}
+.person{font-weight:650}
+.avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tint,#303442);font-size:12px;letter-spacing:.3px;color:#fff;flex:none}
+.status{display:inline-flex;align-items:center;gap:7px}
+.foot{padding:14px 22px;font-size:13px;color:var(--dim)}
+.numbers{font-weight:750;font-size:30px;line-height:1}.numbers span{font-size:18px;color:var(--dim)}
+.track{display:flex;gap:5px;margin:17px 0 12px}.track i{height:7px;flex:1;border-radius:4px;background:#353743}.track .on{background:var(--mint)}
+.host{border-top:1px solid var(--edge);padding-top:15px;margin-top:16px;font-size:14px}
+.log{list-style:none;margin:12px 0 0;padding:0;max-height:182px;overflow:auto}
+.log li{display:flex;gap:12px;align-items:baseline;padding:7px 0;font-size:13px}
+time{font:12px Consolas,monospace}
+.demo{margin:18px 0 36px;border:1px dashed #50515d;padding:15px 18px;border-radius:13px;flex-wrap:wrap}
+.demo .flex{flex-wrap:wrap}.demo small{color:#cdc1ff}
+.demo button,.demo select{font-size:13px}
+a{color:#d6cbff;text-underline-offset:4px;font-weight:600;font-size:14px;padding:10px 0}
+#battle{scroll-margin-top:12px}
+dialog{padding:25px;max-width:min(410px,92vw);color:inherit}dialog::backdrop{background:#05060bba}
+dialog .flex{margin-top:20px;justify-content:flex-end}
+#announce{width:100%;margin-top:16px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}aside{display:grid;gap:14px;grid-template-columns:1fr 1fr}.card+.card{margin:0}main,header>div{padding:0 18px}.demo .flex{width:100%}}
+@media(max-width:650px){
+header>div{min-height:56px}.brand{font-size:17px}.mark{width:19px;height:18px}
+.wide,.divider{display:none}.title{align-items:start;flex-direction:column;margin:21px 0 14px;gap:15px}
+.title .flex,.title select{width:100%}nav{grid-template-columns:repeat(min(2,var(--count)),1fr);gap:7px;margin-bottom:12px}
+nav button{padding:9px 10px}nav small{font-size:9px}nav strong{font-size:13px}
+.duel{gap:9px;padding:22px 6px}.mc{font-size:clamp(21px,6vw,34px)}.vs{font-size:17px}
+.herofooter{gap:9px;font-size:11px;padding:9px 4px}.herofooter .flex{gap:4px}
+main,header>div{padding:0 12px}aside{display:block}.card+.card{margin-top:12px}
+.grid{margin-top:12px;gap:12px}.pad{padding:15px}.foot{padding:13px}
+table,tbody{display:block}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+tr{display:grid;grid-template-columns:1fr auto;gap:3px 6px;border-bottom:1px solid var(--edge);padding:11px 14px}
+td,td:first-child,td:last-child{height:auto;border:0;padding:0;font-size:13px}
+td:nth-child(even){text-align:right}td:nth-child(3){padding-left:44px;color:var(--dim);font-size:12px}
+td:nth-child(3):before{content:"Preparación · "}td:nth-child(2){align-self:center}
+.demo{padding:13px}.demo button,.demo select{flex:1 1 135px;min-width:0}.demo .primary{flex-basis:100%}
+}
+.gold{color:var(--gold)}.green{color:var(--mint)}
+.match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;padding:22px 0}
+.match b{font-size:clamp(24px,4vw,46px);letter-spacing:-1px}
+.match small{display:block;margin-bottom:4px}
+.wrap,dialog .flex{flex-wrap:wrap}
+#case{border:1px solid #80603b;background:linear-gradient(105deg,#33271e,#1c1c22);border-radius:14px;margin-top:16px}
+#case.clear{border-color:#335548;background:#15251f}
+#case h2{margin-top:6px;font-size:20px}
+p{margin:7px 0 14px;color:#c1c2ce}
+#count{font-size:30px;letter-spacing:-1px}
+.track{display:flex;gap:5px;margin:12px 0}.track i{flex:1;background:#393945;height:7px;border-radius:5px}.track .on{background:var(--mint)}
+#log{max-height:265px}.log time{white-space:nowrap}
+#demo{margin-bottom:32px}
+dialog select{width:100%;margin:6px 0 12px}label{display:block;margin-top:10px}
+input{accent-color:var(--red);width:17px;height:17px;vertical-align:middle}
+#public{border-top:1px solid var(--edge);padding-top:14px}
+#public p{margin-bottom:0}
+@media(max-width:650px){.wrap button{flex:1 1 125px}.match small{font-size:9px}.match{padding:14px 0}#case h2{font-size:18px}.title{margin:16px 0}dialog{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="split">
+<div class="flex"><div class="brand"><b class="mark"></b>Freestyle <i>Arena</i></div><span class="divider"></span><span class="wide muted">Organización</span></div>
+<div class="flex"><a href="#demo">Simulador ↓</a><span class="pill wide">Maqueta</span></div>
+</div></header>
+
+<main>
+<div class="split title"><div><small>Copa Distrito &nbsp; / &nbsp; Semifinal 1</small><h1>Mesa de jueces</h1></div>
+<a href="#log">Registro de incidencias ↓</a></div>
+<section class="hero match"><b>Norte</b><div><small id="stage"></small><strong>VS</strong></div><b>Delta</b></section>
+<section class="pad" id="case" aria-live="polite"></section>
+<div class="grid">
+<section class="card">
+<div class="pad split"><h2>Estado del jurado</h2><span class="pill">3 plazas</span></div>
+<table><thead><tr><th>Juez</th><th>Conexión</th><th>Preparación</th><th>Voto secreto</th></tr></thead><tbody></tbody></table>
+<div class="foot">Voto secreto · Solo se muestra el estado de cada envío.</div>
+</section>
+<aside><section class="card pad" id="progress"></section>
+<section class="card pad"><div class="split"><h2>Registro de incidencias</h2><small>S1</small></div>
+<ol class="log" id="log" tabindex="0" aria-label="Incidencias más recientes primero"></ol></section></aside>
+</div>
+<section class="demo split wrap" id="demo"><div><small>Simulador · E10</small><p>Solo datos locales. Cambiar de caso reinicia el registro.</p></div>
+<div class="flex"><select id="scenario" aria-label="Caso de prueba">
+<option value="vote">Votación · 2 de 3</option><option value="pre">Antes de empezar</option><option value="battle">Batalla en curso</option><option value="sent">Voto ya confirmado</option></select>
+<button id="reset">Reiniciar caso</button><a href="#case">Ver mesa ↑</a></div></section>
+</main>
+<dialog aria-labelledby="heading"><form id="form"><h2 id="heading"></h2><div id="content"></div><div class="flex"><button type="button" id="cancel">Cancelar</button><button class="primary" id="submit"></button></div></form></dialog>
+<script>
+const $=q=>document.querySelector(q), modal=$('dialog')
+let phase,judge,offline,paused,votes,attempt,sent
+const stamp=()=>new Date().toLocaleTimeString('es-CL',{hour12:false})
+function log(message){
+ const li=document.createElement('li')
+ li.innerHTML='<time>'+stamp()+'</time><span>'+message+'</span>'
+ $('#log').prepend(li)
+ $('#log').scrollTop=0
+}
+function lost(){
+ offline=Date.now()
+ sent=false
+ log(judge+' perdió la conexión.')
+ render()
+}
+function reset(){
+ const mode=$('#scenario').value
+ phase=mode==='sent'?'vote':mode
+ judge='Cata';paused=false;attempt=1
+ votes=mode==='sent'?3:mode==='vote'?2:0
+ $('#log').replaceChildren()
+ log('Mesa de semifinal confirmada.')
+ if(votes)log(votes+' votos confirmados.')
+ lost()
+}
+function timer(){
+ if(!$('#elapsed'))return
+ const sec=Math.floor((Date.now()-offline)/1000)
+ $('#elapsed').textContent=[Math.floor(sec/60),sec%60].map(x=>String(x).padStart(2,'0')).join(':')
+}
+setInterval(timer,1000)
+const btn=(id,title,primary=false)=>'<button data-id="'+id+'" class="'+(primary?'primary':'')+'">'+title+'</button>'
+function render(){
+ const done=phase==='done', pre=phase==='pre', battle=phase==='battle', full=votes===3
+ const status=done?'Anunciado':paused?'Pausa técnica':pre?'Preparación':battle?'En batalla':full?'Anuncio pendiente':'Votación'
+ $('#stage').textContent=status
+ const issue=offline&&!done
+ let title=issue?judge+' perdió la conexión':done?'Veredicto anunciado':paused?'Mesa completa · Batalla en pausa':pre?'Mesa lista':battle?'Batalla en curso':full?'Votación completa':'Esperando a '+judge
+ let info=issue?(full?'Su voto ya quedó confirmado. Se conserva aunque no vuelva.':pre?'El inicio queda bloqueado. Recupera la plaza o designa un suplente.':battle?'Pausa la batalla para gestionar la ausencia. El suplente deberá presenciarla completa.':'Falta un voto. La mesa sigue siendo de tres y el resultado permanece oculto.'):
+ done?'Este cruce está cerrado. No se admiten cambios retroactivos.':paused?'La plaza se recuperó. El host puede reanudar la batalla.':pre?'Los tres jueces pueden evaluar desde el inicio.':battle?'El host controla el desarrollo del cruce.':full?'El host puede anunciar el veredicto.': 'Los votos confirmados se conservan.'
+ let actions=''
+ if(issue&&!full){
+  if(battle&&!paused) actions+=btn('pause','Pausar batalla',true)
+  actions+=btn('manage',battle&&!paused?'Pausar y gestionar ausencia':'Gestionar ausencia',!battle||paused)
+  if(!sent)actions+=btn('invite','Reenviar invitación')
+ }
+ if(issue)actions+=btn('recover','Simular reconexión')
+ if(!done&&(!issue||full)){
+  actions+=full?btn('announce','Simular anuncio del host',true):pre?btn('start','Iniciar batalla',true):paused?btn('resume','Reanudar batalla',true):battle?btn('finish','Simular fin de batalla',true):btn('vote','Simular voto de '+judge,true)
+  if(!issue)actions+=btn('lost','Simular desconexión')
+ }
+ $('#case').className='pad'+(issue?'':' clear')
+ $('#case').innerHTML='<small class="'+(issue?'gold':'green')+'">'+(issue?'Sin conexión · <span id="elapsed"></span>':'Control de mesa')+' &nbsp; / &nbsp; Intento '+attempt+'</small><h2>'+title+'</h2><p>'+info+(sent&&issue?' Invitación simulada enviada.':'')+'</p><div class="flex wrap">'+actions+'</div>'
+ timer()
+ if($('#elapsed'))$('#elapsed').setAttribute('aria-live','off')
+ $('tbody').innerHTML=['Alba','Bruno',judge].map((name,i)=>{
+  const out=offline&&i===2
+  return '<tr><td><div class="person"><b class="avatar" style="--tint:'+['#6d4260','#345780','#3d645d'][i]+'">'+name[0]+'</b><b>'+name+'</b></div></td><td class="'+(out?'gold':'green')+'">'+(out?'Sin conexión':'En línea')+'</td><td>'+(out?'Ausente':'Listo')+'</td><td>'+(votes>i?'Confirmado':phase==='vote'?'Pendiente':'—')+'</td></tr>'
+ }).join('')
+ $('#progress').innerHTML='<div class="split"><h2>Votos confirmados</h2><b id="count">'+votes+'/3</b></div><div class="track">'+[1,2,3].map(n=>'<i class="'+(votes>=n?'on':'')+'"></i>').join('')+'</div><p>'+status+'</p><div id="public"><small>Pantalla pública</small><p>Norte vs. Delta · '+(done?'Ganador: Norte':phase==='vote'?'Esperando el veredicto':status)+'</p></div>'
+}
+function manage(){
+ const repeat=phase!=='pre'
+ if(phase==='battle'&&!paused){
+  paused=true
+  log('Organización activó la pausa técnica.')
+  render()
+ }
+ $('#heading').textContent=repeat?'Repetición excepcional':'Sustituir a '+judge
+ $('#content').innerHTML='<p>'+(repeat?'El suplente no presenció toda la batalla. Para incorporarlo hay que repetir el cruce desde el inicio. Se invalidarán '+votes+' votos y las planillas de este intento. El cuadro no avanzará.':'La batalla todavía no empezó. El suplente ocupará la plaza solo en este cruce.')+'</p><p>Se revocará el acceso de '+judge+' a este cruce. No se transferirán notas ni votos. Si prefieres esperar, cancela esta acción.</p><label>Suplente disponible<select id="sub">'+['Diego','Eva','Cata'].filter(n=>n!==judge).map(n=>'<option>'+n+'</option>').join('')+'</select></label><label>Motivo<select id="reason"><option>Desconexión prolongada</option><option>Retiro del juez</option><option>Fallo del dispositivo</option></select></label><label><input type="checkbox" required> Confirmo que el suplente está listo y acepto '+(repeat?'invalidar el intento actual.':'el cambio de plaza.')+'</label>'
+ $('#submit').textContent=repeat?'Sustituir y repetir':'Confirmar sustitución'
+ modal.showModal()
+}
+$('#form').onsubmit=e=>{
+ e.preventDefault()
+ const next=$('#sub').value
+ log('Organización sustituyó a '+judge+' por '+next+' en S1. '+$('#reason').value+'. Acceso anterior revocado.')
+ if(phase!=='pre'){
+  log('Intento '+attempt+' invalidado por organización. Votos anulados: '+votes+'. Repetición autorizada.')
+  attempt++
+ }
+ judge=next;offline=0;paused=false;phase='pre';votes=0;sent=false
+ modal.close()
+ render()
+}
+$('#cancel').onclick=()=>modal.close()
+$('#case').onclick=e=>{
+ switch(e.target.dataset.id){
+  case 'lost':return lost()
+  case 'manage':return manage()
+  case 'pause':paused=true;log('Organización pausó la batalla.');break
+  case 'invite':sent=true;log('Organización reenvió la invitación a '+judge+'.');break
+  case 'recover':offline=0;sent=false;log(judge+' recuperó su plaza. Votos conservados.');break
+  case 'start':case 'resume':phase='battle';log(paused?'Host reanudó la batalla.':'Host inició el intento '+attempt+'.');paused=false;break
+  case 'finish':phase='vote';votes=2;log('Fin de batalla. Alba y Bruno confirmaron.');break
+  case 'vote':votes=3;log(judge+' confirmó. Anuncio pendiente.');break
+  case 'announce':phase='done';log('Host anunció el resultado. Cruce cerrado.');break
+  default:return
+ }
+ render()
+}
+$('#reset').onclick=reset
+$('#scenario').onchange=()=>{reset();$('#case').scrollIntoView()}
+reset()
+</script>
+</body>
+</html>
