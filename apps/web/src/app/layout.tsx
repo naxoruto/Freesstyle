@@ -29,7 +29,7 @@ export default function RootLayout({
             <a href="/" className="brand-wordmark" aria-label="Freestyle Arena">
               <Image src="/brand/fa-wordmark.svg" alt="" width={170} height={50} priority />
             </a>
-            <nav className="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm text-white/30">
+            <nav className="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm text-white/70">
               <a href="/" className="hover:text-white transition">Inicio</a>
               <a href="/juegos/freestyler" className="hover:text-white transition">Jugar</a>
               <a href="/tournament" className="hover:text-white transition">Torneos</a>

@@ -11,6 +11,7 @@ Ejecutar desde la raíz del repositorio. Requieren las dependencias del monorepo
 | `verify-battle-recovery.cjs` | Reinicios reales, sesiones, votos recuperados, reanudación y plazos vencidos en las cuatro modalidades. Exige `DATABASE_URL` hacia una base descartable llamada `freestyle_test`. |
 | `lobby-restart-probe.cjs` | Recuperación de lobby, permisos e invitaciones y fallo de guardado de roles. Utiliza la base aislada de la auditoría en el puerto 55433 y detiene/reinicia únicamente `freestyle-audit-postgres`. |
 | `phase-failure-probe.cjs` | Fallos de inicio/avance y guardado de padrón y voto de sala. Utiliza la misma base y contenedor aislados. Las variantes se seleccionan con `PROBE_START_FAILURE=1` o `PROBE_ROOM_SUCCESS=1`. |
+| `verify-tournament-http.cjs` | Recorre torneos de 4 y 8 por HTTP antes y después de reiniciar el servidor: suplente, sorteo, resultados y campeón. Usar `prepare`, reiniciar el servidor conectado a la base descartable y usar `finish`. El estado intermedio con tokens de prueba se guarda temporalmente en `.turbo/` y `finish` lo elimina. URL predeterminada: `http://127.0.0.1:3101`; se puede cambiar con `FREESTYLE_VERIFY_URL`. |
 
 Los dos comprobadores de auditoría se trasladaron desde `.turbo/` para conservarlos como código revisable. Las contraseñas incluidas corresponden exclusivamente al entorno local descartable de la auditoría.
 

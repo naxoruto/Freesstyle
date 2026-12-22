@@ -26,10 +26,12 @@
 | T10 · Inscripción guiada y confirmación de titulares | ✅ Implementado | Esta entrega |
 | T10b · Autoinscripción por enlace (API + página) | ✅ Implementado | Esta entrega |
 | T11 · Sorteo y auditoría (web) | ✅ Implementado | Esta entrega |
-| T12 · Cuadro en vivo (web) | Implementación inicial: vista pública, Ahora / Después y refresco cada 5 s; recorrido manual pendiente | — |
-| T13 · Repesca (web) | Implementación inicial: sustitución confirmada por suplente antes del inicio; prueba aislada de flujos de 4/8 en verde; recorrido manual pendiente | — |
+| T12 · Cuadro en vivo (web) | ✅ Vista pública, Ahora / Después y refresco cada 5 s; verificación HTTP y navegador móvil | `100b6c3` |
+| T13 · Repesca (web) | ✅ Sustitución confirmada por suplente antes del inicio; verificación HTTP y navegador | `100b6c3` |
 
-**Evidencia:** al cerrar T10, 251 pruebas del servidor en verde, lint y typecheck limpios, compilaciones de web y servidor correctas; recorrido HTTP y de navegador con base descartable. T10b agrega el enlace público, la vista individual de inscripción y el cierre efectivo al confirmar. T11–T13 siguen pendientes.
+**Evidencia histórica:** al cerrar T10, 251 pruebas del servidor en verde, lint y typecheck limpios, compilaciones de web y servidor correctas; recorrido HTTP y de navegador con base descartable. T10b agregó el enlace público, la vista individual de inscripción y el cierre efectivo al confirmar. T11–T13 se completaron después.
+
+**Verificación posterior de T12/T13:** base descartable migrada en `freestyle-audit-postgres`; `scripts/verify-tournament-http.cjs` recorrió torneos de 4 y 8, sustitución, confirmación, sorteo, reorden, inicio, resultado parcial, reinicio real del servidor, recuperación y campeón. En navegador se comprobó la vista pública, actualización automática del resultado sin recarga, creación y sustitución del organizador, sorteo, inicio, recarga, apertura de sala y retorno al mismo torneo. Lighthouse móvil del cuadro público: accesibilidad 100 tras corregir contraste de navegación; sin desbordamiento horizontal a 390 px. El cuadro usa consulta cada cinco segundos mientras la pestaña está visible, no eventos push.
 
 ### Hallazgo resuelto: inscripción por enlace
 
@@ -189,25 +191,25 @@ T9 (form) → T10 (inscripción UI) → T10b (autoinscripción) → T11 (sorteo 
 - [x] **Paso 2 — Verificar**: pruebas del servidor, lint, typecheck, compilaciones y recorrido HTTP de sorteo, reorden, auditoría e inicio.
 - [x] **Paso 3 — Commit**: `feat(torneo): sorteo revisable con auditoría`.
 
-## T12 — Cuadro en vivo (web) ⏳
+## T12 — Cuadro en vivo (web) ✅
 
 **Files:** `apps/web/src/app/tournament/page.tsx`
 
 **Interfaces:** panel «Ahora / Después», cuadro actualizado en vivo, retorno a la misma sala.
 
-- [ ] **Paso 1 — Implementar**.
-- [ ] **Paso 2 — Verificar**: typecheck + manual.
-- [ ] **Paso 3 — Commit**: `feat(web): cuadro en vivo y panel ahora/después`.
+- [x] **Paso 1 — Implementar**.
+- [x] **Paso 2 — Verificar**: typecheck, HTTP y navegador móvil.
+- [x] **Paso 3 — Commit**: `100b6c3`.
 
-## T13 — Repesca (web) ⏳
+## T13 — Repesca (web) ✅
 
 **Files:** `apps/web/src/app/tournament/page.tsx`
 
 **Interfaces:** marcar ausencia y sustituir por suplente (visible para todos).
 
-- [ ] **Paso 1 — Implementar**.
-- [ ] **Paso 2 — Verificar**: typecheck + manual.
-- [ ] **Paso 3 — Commit**: `feat(web): repesca por suplentes`.
+- [x] **Paso 1 — Implementar**.
+- [x] **Paso 2 — Verificar**: typecheck, HTTP y navegador.
+- [x] **Paso 3 — Commit**: `100b6c3`.
 
 ---
 

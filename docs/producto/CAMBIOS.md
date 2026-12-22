@@ -2,6 +2,8 @@
 
 ## Revisión de implementación posterior
 
+Verificación final de T12/T13: se levantó PostgreSQL descartable, se ejecutaron las migraciones y se recorrieron por HTTP torneos de 4 y 8 con inscripción inicial, sustitución, confirmación, sorteo, reorden, inicio, resultado parcial, reinicio del servidor, recuperación y campeón. En navegador se comprobó la vista pública, el refresco del cuadro sin recargar, el recorrido del organizador hasta iniciar, la recarga y la apertura de sala con retorno al torneo. En móvil a 390 px no hubo desbordamiento horizontal. Lighthouse del cuadro público: accesibilidad 100 tras corregir el contraste de la navegación global; esta puntuación corresponde a esa pantalla, no a toda la plataforma. El comprobador reproducible está en `scripts/verify-tournament-http.cjs`.
+
 Verificación posterior del torneo: pruebas aisladas del flujo del organizador con 4 y 8 participantes en verde (inscripción, sustitución, confirmación, sorteo, reorden, rondas y campeón). Se corrigió la creación con lista inicial: ahora la primera escritura se encola después de asignar titulares y suplentes. Typecheck de web y servidor en verde. El recorrido HTTP/navegador y la recuperación contra PostgreSQL descartable siguen pendientes: Docker Desktop está instalado, pero su motor no respondió en este entorno.
 
 Se retiró del inicio el acceso de «Rey de la pista» que abría incorrectamente Torneos. La creación HTTP de torneos espera la escritura inicial antes de confirmar éxito. El cuadro web incorpora vista de consulta por enlace, panel «Ahora / Después» y actualización periódica mientras la pestaña está visible. La sustitución por el primer suplente puede confirmarse en la preparación y queda en la auditoría existente. Se añadió reducción global de movimiento. El typecheck de web y servidor pasó; el recorrido manual con base descartable sigue pendiente porque Docker no estaba disponible. T12 y T13 siguen en verificación.
@@ -18,14 +20,14 @@ Registro central para continuar el proyecto sin depender del historial del chat.
 
 ## Prioridad actual
 
-La prioridad confirmada es completar para organizadores el recorrido del torneo, con fecha objetivo del 21 de diciembre de 2026. El backend, el formulario, la inscripción guiada (T10), el enlace público (T10b) y el sorteo revisable con auditoría (T11) están implementados; siguen pendientes T12 (cuadro en vivo) y T13 (repesca web). Las decisiones pendientes se cierran antes de implementar el comportamiento al que afectan. La reorganización de documentos no modifica las reglas de juego.
+La prioridad confirmada era completar para organizadores el recorrido del torneo, con fecha objetivo del 21 de diciembre de 2026. El backend y T10–T13 están implementados y verificados en el recorrido principal. Las decisiones pendientes se cierran antes de implementar comportamientos nuevos. La reorganización de documentos no modifica las reglas de juego.
 
 | ID | Iniciativa | Estado | Referencia / siguiente paso |
 |---|---|---|---|
 | ORG-01 | Índice y orientación para IA | Implementado | [INDEX](../../INDEX.md), [AGENTS](../../AGENTS.md) |
 | ORG-02 | Reunir documentación y separar antecedentes | Implementado | [Organización](../ORGANIZACION.md) |
 | UX-01 | Mejorar batalla individual | Flujo inicial, roles, exhibición, selector y estabilidad de modalidad confirmados | [Decisiones de batalla](brainstorming/01-batalla-individual.md); preparar especificación tras revisar las demás experiencias |
-| UX-02 | Mejorar torneos | Backend, inscripción T10/T10b y sorteo revisable T11 implementados; pendientes T12–T13 | [Especificación de torneo](specs/torneo.md); [plan](planes/torneo.md) |
+| UX-02 | Mejorar torneos | Backend y recorrido principal T10–T13 implementados y verificados | [Especificación de torneo](specs/torneo.md); [plan](planes/torneo.md) |
 | UX-03 | Mejorar Rey de la pista | En definición | [Notas previas](brainstorming/03-rey-de-pista.md); confirmar reglas de sesión abierta |
 | PERF-01 | Perfil y registro con Google o correo | Decisiones de acceso confirmadas; implementación pendiente | [Estructura y perfil](brainstorming/00-estructura-y-perfil.md); invitado juega con nickname; cuenta guarda perfil e historial; acceso Google o enlace/código por correo |
 | PERF-02 | Foto y datos personales del perfil | Campos y privacidad confirmados; implementación pendiente | Nickname y avatar opcional públicos; correo privado, sin otros datos personales; avatar editable; nickname cambia como máximo cada 30 días |
@@ -53,7 +55,8 @@ La prioridad confirmada es completar para organizadores el recorrido del torneo,
 | TEC-10 | Fase 2 (torneo) — backend T1–T8 y formulario web T9 | Implementado; 246 pruebas verdes y typecheck limpio al cierre de T9; [plan](planes/torneo.md). En ese momento faltaban T10–T13 y T10b |
 | TEC-11 | Fase 2 (torneo) — T10: reglas antes de crear, inscripción manual guiada, titulares/suplentes, mover/quitar y confirmar | Implementado; 251 pruebas del servidor, lint/typecheck/build y recorrido HTTP/navegador sobre base descartable |
 | TEC-12 | Fase 2 (torneo) — T10b: autoinscripción por enlace, estado individual, reglas vigentes y cierre al confirmar | Implementado; 256 pruebas del servidor. El organizador recupera el torneo en la misma sesión tras recargar |
-| TEC-13 | Fase 2 (torneo) — T11: sorteo separado del inicio, reorden manual y auditoría visible | Implementado y verificado según el [plan de torneo](planes/torneo.md); T12–T13 siguen pendientes |
+| TEC-13 | Fase 2 (torneo) — T11: sorteo separado del inicio, reorden manual y auditoría visible | Implementado y verificado según el [plan de torneo](planes/torneo.md); T12–T13 se completaron después |
+| TEC-15 | Fase 2 (torneo) — T12/T13: cuadro público, actualización y sustitución web | Implementado y verificado en HTTP y navegador con base descartable; detalle en la revisión posterior y el [plan de torneo](planes/torneo.md) |
 | TEC-14 | Sistema de diseño UI: auditoría, componentes base y migración inicial | UI-01 documentado; UI-02 implementado inicialmente; UI-03 migró controles del torneo y batalla, con páginas restantes pendientes | [Plan de trabajo §10.1](../PLAN_DE_TRABAJO.md); [guía de componentes UI](GUIA_COMPONENTES_UI.md) |
 
 La recuperación de batallas no implica recuperar el torneo al que pertenecen. Tampoco reconstruye votos históricos que solo existían en memoria o fueron sobrescritos antes de las migraciones.
