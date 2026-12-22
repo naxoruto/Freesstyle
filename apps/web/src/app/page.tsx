@@ -77,10 +77,6 @@ export default function HomePage() {
               <span className="block font-battle text-xl font-black uppercase">Torneo</span>
               <span className="block text-sm text-gray-500 mt-1">Eliminatoria entre varios MC</span>
             </Button>
-            <Button variant="option" fullWidth onClick={() => router.push("/tournament")}>
-              <span className="block font-battle text-xl font-black uppercase">Rey de la pista</span>
-              <span className="block text-sm text-gray-500 mt-1">El ganador se mantiene contra la fila</span>
-            </Button>
           </div>
         </div>
       )}

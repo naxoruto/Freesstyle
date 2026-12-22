@@ -25,6 +25,7 @@ export class TournamentRoomManager {
   private adminTokens = new Map<string, string>();
   private persistence = new TournamentPersistence();
   private joinQueues = new Map<string, Promise<unknown>>();
+  private creationWrites = new Map<string, Promise<void>>();
 
   constructor(private battleManager: BattleRoomManager) {}
 
@@ -67,8 +68,24 @@ export class TournamentRoomManager {
     };
     this.tournaments.set(id, tournament);
     this.adminTokens.set(id, adminToken);
-    void this.persistence.create(tournament, adminToken).catch(error => console.error("No se pudo guardar el torneo", error));
+    const creation = this.persistence.create(tournament, adminToken);
+    this.creationWrites.set(id, creation);
+    void creation.catch(error => console.error("No se pudo guardar el torneo", error));
     return { tournament, adminToken };
+  }
+
+  async confirmCreation(id: string): Promise<void> {
+    const write = this.creationWrites.get(id);
+    if (!write) throw new Error("No hay creación pendiente");
+    try {
+      await write;
+    } catch (error) {
+      this.tournaments.delete(id);
+      this.adminTokens.delete(id);
+      throw error;
+    } finally {
+      this.creationWrites.delete(id);
+    }
   }
 
   addParticipant(tournamentId: string, adminToken: string, alias: string): Tournament | null {
@@ -264,6 +281,7 @@ export class TournamentRoomManager {
     if (!suplente) return null;
     const absent = tournament.participants[absentIndex];
     tournament.participants[absentIndex] = suplente;
+    this.invalidateDraw(tournament);
     tournament.auditLog.push({
       at: new Date().toISOString(),
       actorId: "admin",

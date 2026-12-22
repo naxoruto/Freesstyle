@@ -1,5 +1,9 @@
 # Cambios y prioridades
 
+## Revisión de implementación posterior
+
+Se retiró del inicio el acceso de «Rey de la pista» que abría incorrectamente Torneos. La creación HTTP de torneos espera la escritura inicial antes de confirmar éxito. El cuadro web incorpora vista de consulta por enlace, panel «Ahora / Después» y actualización periódica mientras la pestaña está visible. La sustitución por el primer suplente puede confirmarse en la preparación y queda en la auditoría existente. Se añadió reducción global de movimiento. El typecheck de web y servidor pasó; el recorrido manual con base descartable sigue pendiente porque Docker no estaba disponible. T12 y T13 siguen en verificación.
+
 Registro central para continuar el proyecto sin depender del historial del chat. Los detalles técnicos y de producto permanecen en los documentos enlazados; este archivo indica alcance, estado y siguiente decisión.
 
 ## Cómo interpretar el estado

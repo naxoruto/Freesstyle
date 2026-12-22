@@ -28,23 +28,38 @@ export default function TournamentPage() {
   const [modeConfig, setModeConfig] = useState<BattleModeConfig>(() => createDefaultConfig("clasico"));
   const [editingRules, setEditingRules] = useState(false);
   const [hasDrawn, setHasDrawn] = useState(false);
+  const activeTournamentId = tournament?.status !== "setup" ? tournament?.id : undefined;
 
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("id");
     if (!id) return;
     const token = sessionStorage.getItem(`tournament_admin_${id}`);
-    if (!token) return;
     fetch(`${API_URL}/api/tournaments/${id}`)
       .then(response => { if (!response.ok) throw new Error("No se pudo recuperar el torneo"); return response.json(); })
       .then((saved: Tournament) => {
-        setAdminToken(token);
+        setAdminToken(token ?? "");
         setTournament(saved);
         setHasDrawn(!!saved.drawOrder && saved.drawOrder.join(",") === saved.participants.map(participant => participant.userId).join(","));
         setModeConfig(saved.modeConfig ?? createDefaultConfig("clasico"));
-        setStep(saved.status === "setup" ? "setup" : "active");
+        setStep(saved.status === "setup" && token ? "setup" : "active");
       })
       .catch(() => setError("No se pudo recuperar el torneo"));
   }, []);
+
+  useEffect(() => {
+    if (!activeTournamentId) return;
+    const id = activeTournamentId;
+    const refresh = async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const response = await fetch(`${API_URL}/api/tournaments/${id}`, { cache: "no-store" });
+        if (response.ok) setTournament(await response.json() as Tournament);
+      } catch { /* Keep the last known bracket during a temporary disconnect. */ }
+    };
+    const timer = window.setInterval(refresh, 5000);
+    window.addEventListener("focus", refresh);
+    return () => { window.clearInterval(timer); window.removeEventListener("focus", refresh); };
+  }, [activeTournamentId]);
 
   const changeRules = (partial: Partial<BattleModeConfig>) => {
     setModeConfig(normalizeConfig(partial, partial.mode ?? "clasico"));
@@ -117,6 +132,10 @@ export default function TournamentPage() {
 
   const handleRemoveParticipant = (participantId: string) => updateSetup(`/participants/${participantId}`, "DELETE");
   const handlePlacement = (participantId: string, destination: "titular" | "suplente") => updateSetup("/participants/move", "POST", { participantId, destination });
+  const handleSubstitute = async (absentId: string) => {
+    if (!window.confirm("¿Confirmas la ausencia? Entrará el primer suplente y habrá que revisar el sorteo.")) return;
+    if (await updateSetup("/participants/substitute", "POST", { absentId })) setHasDrawn(false);
+  };
 
   const handleSaveRules = async () => {
     if (!validateConfig(modeConfig).valid) { setError("Revisa las reglas de las batallas"); return; }
@@ -205,11 +224,11 @@ export default function TournamentPage() {
         <p>{p1?.alias ?? "Por definir"}</p>
         <p className="my-1 text-xs text-red-500">VS</p>
         <p>{p2?.alias ?? "Por definir"}</p>
-        {match.battleId && (
+        {match.battleId && adminToken && (
           <Button onClick={() => openBattle(match.battleId!)} variant="ghost" size="sm" className="mt-3">Abrir sala {match.battleId}</Button>
         )}
 
-        {match.battleId && !match.winnerId && p1 && p2 && (
+        {match.battleId && adminToken && !match.winnerId && p1 && p2 && (
           <div className="mt-3 flex gap-2">
             <Button onClick={() => registerWinner(match.battleId!, p1.userId)} variant="secondary" size="sm">Ganó {p1.alias}</Button>
             <Button onClick={() => registerWinner(match.battleId!, p2.userId)} variant="secondary" size="sm">Ganó {p2.alias}</Button>
@@ -333,6 +352,7 @@ export default function TournamentPage() {
                   {tournament.participants.map(participant => (
                     <div key={participant.userId} className="flex items-center gap-2 border border-white/10 p-2 text-sm">
                       <span className="min-w-0 flex-1 truncate">{participant.alias}</span>
+                      {tournament.suplentes.length > 0 && <Button type="button" variant="secondary" size="sm" onClick={() => handleSubstitute(participant.userId)} disabled={loading}>No llegó · sustituir</Button>}
                       <Button type="button" variant="ghost" size="sm" onClick={() => handlePlacement(participant.userId, "suplente")} disabled={loading}>A suplentes</Button>
                       <Button type="button" variant="danger" size="sm" onClick={() => handleRemoveParticipant(participant.userId)} disabled={loading} aria-label={`Quitar a ${participant.alias}`}>Quitar</Button>
                     </div>
@@ -461,6 +481,26 @@ export default function TournamentPage() {
       {step === "active" && tournament && (
         <div className="mt-8 space-y-8">
           <h2 className="font-battle text-xl font-black uppercase text-white/50">{tournament.name}</h2>
+          {!adminToken && tournament.status === "setup" && <Alert variant="info">El torneo aún está en preparación. El cuadro aparecerá cuando comience.</Alert>}
+          <Panel>
+            <h3 className="font-battle text-2xl uppercase">Ahora / Después</h3>
+            {(() => {
+              const matches = [
+                ...tournament.phases.flatMap(phase => phase.battles),
+                ...(tournament.losersPhases?.flatMap(phase => phase.battles) ?? []),
+                ...(tournament.thirdPlaceMatch ? [tournament.thirdPlaceMatch] : []),
+                ...(tournament.grandFinal ? [tournament.grandFinal] : []),
+                ...(tournament.grandFinalReset ? [tournament.grandFinalReset] : []),
+              ].filter(match => match.mc1Id && match.mc2Id && !match.winnerId);
+              const label = (match: typeof matches[number]) => `${tournament.participants.find(p => p.userId === match.mc1Id)?.alias ?? "Por definir"} vs ${tournament.participants.find(p => p.userId === match.mc2Id)?.alias ?? "Por definir"}`;
+              return matches.length ? <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <p><span className="text-red-400">Ahora:</span> {label(matches[0])}</p>
+                <p><span className="text-white/60">Después:</span> {matches[1] ? label(matches[1]) : "Pendiente del resultado"}</p>
+              </div> : <p className="mt-3 text-white/60">No hay enfrentamientos pendientes.</p>;
+            })()}
+            <p className="mt-3 text-xs text-white/50">El cuadro consulta los resultados cada 5 segundos mientras la pestaña está visible.</p>
+          </Panel>
+          {error && <Alert variant="error">{error}</Alert>}
           {tournament.type === "king_of_the_hill" && (
             <div className="border border-red-500/30 bg-red-950/10 p-5">
               <p className="text-xs uppercase tracking-[0.2em] text-red-400">Dinámica de la pista</p>

@@ -247,7 +247,7 @@ app.post("/api/battles", async (req, res) => {
   }
 });
 
-app.post("/api/tournaments", (req, res) => {
+app.post("/api/tournaments", async (req, res) => {
   const name = typeof req.body.name === "string" ? req.body.name.trim() : "";
   const bracketMode = req.body.bracketMode === "random" ? "random" : "manual";
   const type = req.body.type === "with_third_place" || req.body.type === "double_elimination"
@@ -263,12 +263,14 @@ app.post("/api/tournaments", (req, res) => {
   if (req.body.participants !== undefined) {
     const created = tournamentManager.createTournamentWithParticipants(name, bracketMode, type, req.body.participants, options);
     if (!created) { res.status(400).json({ error: "Revisa la lista, la capacidad y las reglas del torneo" }); return; }
-    res.status(201).json(created);
+    try { await tournamentManager.confirmCreation(created.tournament.id); res.status(201).json(created); }
+    catch (error) { console.error("No se pudo guardar el torneo", error); res.status(503).json({ error: "No se pudo guardar el torneo" }); }
     return;
   }
   const created = tournamentManager.createTournament(name, bracketMode, type, options);
   if (!created) { res.status(400).json({ error: "Revisa la capacidad y las reglas del torneo" }); return; }
-  res.status(201).json(created);
+  try { await tournamentManager.confirmCreation(created.tournament.id); res.status(201).json(created); }
+  catch (error) { console.error("No se pudo guardar el torneo", error); res.status(503).json({ error: "No se pudo guardar el torneo" }); }
 });
 
 app.post("/api/tournaments/:id/participants", (req, res) => {
@@ -304,6 +306,12 @@ app.post("/api/tournaments/:id/participants/confirm", (req, res) => {
 app.post("/api/tournaments/:id/participants/sort", (req, res) => {
   const tournament = tournamentManager.sortParticipants(req.params.id, req.body?.adminToken);
   if (!tournament) { res.status(400).json({ error: "Confirma titulares y completa el cupo antes de sortear" }); return; }
+  res.json(tournament);
+});
+
+app.post("/api/tournaments/:id/participants/substitute", (req, res) => {
+  const tournament = tournamentManager.substituteParticipant(req.params.id, req.body?.adminToken, req.body?.absentId);
+  if (!tournament) { res.status(400).json({ error: "No se pudo sustituir: comprueba el titular, el suplente y el estado del torneo" }); return; }
   res.json(tournament);
 });
 
