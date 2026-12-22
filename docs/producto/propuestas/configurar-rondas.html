@@ -48,6 +48,10 @@
   #round-setup-study { max-width:900px; margin:auto; }
   @media(max-width:480px) { #round-setup-study .setup-app { padding:16px; } #round-setup-study h2 { font-size:23px; } #round-setup-study .setup-head { flex-wrap:wrap; } #round-setup-study .setup-row { align-items:flex-start; } #round-setup-study .setup-grid { gap:6px; } #round-setup-study .setup-button { padding:10px; } }
   @media(pointer:coarse) { #round-setup-study .setup-tabs .setup-button { min-height:44px; } #round-setup-study .setup-count input { font-size:16px; } }
+
+  #round-setup-study select { display:block; width:100%; margin-top:5px; padding:10px; min-height:46px; font:inherit; color:var(--s-text); background:var(--s-panel); border:1px solid var(--s-line); border-radius:4px; }
+  #round-setup-study .replica-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin:16px 0; }
+  #round-setup-study .replica-fields label { min-width:0; font-weight:600; }
 </style></head><body>
 <div id="round-setup-study" class="viz-dotted-background">
   <p class="setup-preview-label">Propuesta de diseño · formato personal con datos de ejemplo · cifras no definitivas</p>
@@ -84,7 +88,23 @@
           <div class="setup-group"><h3>¿Quién ve la votación mientras rapean?</h3><div class="setup-grid"><button type="button" class="setup-button cursor-interaction" data-vote="secret"><strong>Voto secreto</strong><small>Cada juez ve sus propias notas.</small></button><button type="button" class="setup-button cursor-interaction" data-vote="live"><strong>En vivo</strong><small>El público puede seguir las notas. Los MC no las ven.</small></button></div></div>
           <div class="setup-group"><h3>¿Cómo se anuncia el ganador?</h3><div class="setup-grid"><button type="button" class="setup-button cursor-interaction" data-delivery="all"><strong>En todas las pantallas</strong><small>El ganador aparece automáticamente.</small></button><button type="button" class="setup-button cursor-interaction" data-delivery="manual"><strong>Lo anuncia el host</strong><small>Sin host, lo anuncia el organizador.</small></button></div></div>
         </div>
-        <div class="setup-group"><h3>¿Cuántas réplicas se permiten?</h3><div class="setup-grid"><button type="button" class="setup-button" data-replicas="0">Ninguna</button><button type="button" class="setup-button" data-replicas="1">Una</button><button type="button" class="setup-button" data-replicas="2">Dos</button><button type="button" class="setup-button" data-replicas="3">Tres</button></div></div>
+        <div class="setup-group"><h3>¿Cuántas réplicas se permiten?</h3><div class="setup-grid"><button type="button" class="setup-button" data-replicas="0">Ninguna</button><button type="button" class="setup-button" data-replicas="1">Una</button><button type="button" class="setup-button" data-replicas="2">Dos</button><button type="button" class="setup-button" data-replicas="3">Tres</button><button class="setup-button" data-replicas="4">Cuatro</button><button class="setup-button" data-replicas="5">Cinco</button></div></div>
+        <section id="tie-editor" class="setup-story">
+          <h3>Formato de cada réplica</h3>
+          <p>Se repite una ronda con estas reglas cada vez que haya desempate.</p>
+          <div class="replica-fields">
+            <label>Contenido<select id="tie-content"></select></label>
+            <label>Intercambio<select id="tie-exchange"></select></label>
+            <label>Entradas por MC<select id="tie-count"></select></label>
+          </div>
+          <p id="tie-help"></p>
+          <div class="replica-fields">
+            <label>Cuándo hay réplica<select id="tie-method"><option value="majority">Sin mayoría absoluta</option><option value="points">Por puntos · sistema anterior</option></select></label>
+            <label id="tie-margin-label">Margen en puntos<select id="tie-margin"></select></label>
+          </div>
+          <p id="tie-rule"></p>
+          <p>En cada réplica se lanza otra moneda. Quien gana elige empezar o contestar. Los jueces votan libremente sobre esa actuación. En la última deben elegir a un MC.</p>
+        </section>
         <p class="setup-help">La votación, el anuncio y las réplicas se eligen para cada batalla. Cada juez elige su propio método.</p>
       </div>
       <div class="setup-footer"><button type="button" class="setup-button setup-plain cursor-interaction" data-action="back">← Volver a las rondas</button><button type="button" class="setup-button setup-primary cursor-interaction" data-action="lobby">Ir al lobby →</button></div>
@@ -92,7 +112,7 @@
     <section data-panel="lobby" hidden>
       <p class="setup-help">Sala en preparación</p>
       <div class="setup-lobby-line"><span id="setup-lobby-vote"></span><span>·</span><span id="setup-lobby-delivery"></span></div>
-      <div class="setup-settings-title"><h3>Formato de la batalla</h3><button type="button" class="setup-button setup-plain cursor-interaction" data-action="edit-lobby">Editar rondas</button></div>
+      <p class="setup-story" id="tie-lobby"></p><div class="setup-settings-title setup-group"><h3>Formato de la batalla</h3><button type="button" class="setup-button setup-plain cursor-interaction" data-action="edit-lobby">Editar rondas</button></div>
       <div id="setup-lobby-rounds" class="setup-list setup-group"></div>
       <p class="setup-help help-extra">Invita a los MC y asigna los roles antes de iniciar. Si cambias el formato, los jueces tendrán que confirmar de nuevo que están listos.</p>
       <div class="setup-footer"><button type="button" class="setup-button cursor-interaction" data-action="review">Revisar configuración</button><span class="setup-help">La batalla aún no ha empezado.</span></div>
@@ -116,7 +136,7 @@
   const contentKeys = contents.map(item => item[0]);
   const exchanges = [[4,'4×4','Intercambios cortos.'],[8,'8×8','Dos patrones en cada intervención.'],[12,'12×12','30 segundos en cada intervención.'],[16,'16×16','Un minuto, con ida y vuelta.']];
   const blank = () => ({content:'libre',exchange:4,entries:4});
-  const state = {view:'count',active:0,rounds:[blank(),{content:'concepto',exchange:12,entries:2}],saved:[],vote:'secret',delivery:'all',replicas:1,rules:false,fromLobby:false};
+  const state = {view:'count',active:0,rounds:[blank(),{content:'concepto',exchange:12,entries:2}],saved:[],vote:'secret',delivery:'all',replicas:1,tie:blank(),method:"majority",margin:0,rules:false,fromLobby:false};
   state.saved = clone(state.rounds);
   const design = {help:true};
   function valid(r) { return contentKeys.includes(r.content) && [4,8,12,16].includes(r.exchange) && Number.isInteger(r.entries) && r.entries>=1 && r.entries<=5 && (r.exchange!==4 || r.entries>=3) && (r.exchange!==16 || r.entries===1) && (r.content!=='deluxe' || r.exchange===4); }
@@ -127,6 +147,48 @@
   }
   function button(data,label,description,selected,disabled) {
     return '<button type="button" class="setup-button cursor-interaction" '+data+' aria-pressed="'+selected+'"'+(disabled?' disabled':'')+'><strong>'+label+'</strong>'+(description?'<small>'+description+'</small>':'')+'</button>';
+  }
+
+  function options(id,items) {
+    for(const [value,label] of items) find(id).add(new Option(label,value));
+  }
+  options('tie-content',contents);
+  options('tie-exchange',exchanges);
+  options('tie-count',[1,2,3,4,5].map(n=>[n,n]));
+  options('tie-margin',Array.from({length:101},(_,i)=>[i,i]));
+  find('tie-editor').addEventListener('change',event=>{
+    const t=state.tie, value=event.target.value;
+    switch(event.target.id){
+      case 'tie-content': t.content=value; break;
+      case 'tie-exchange': t.exchange=Number(value); break;
+      case 'tie-count': t.entries=Number(value); break;
+      case 'tie-method': state.method=value; break;
+      case 'tie-margin': state.margin=Number(value); break;
+    }
+    render();
+    persist();
+  });
+  function renderTie(){
+    const t=state.tie, points=state.method==='points';
+    find('tie-editor').hidden=!state.replicas;
+    find('tie-content').value=t.content;
+    find('tie-exchange').value=t.exchange;
+    find('tie-count').value=t.entries;
+    find('tie-method').value=state.method;
+    find('tie-margin-label').hidden=!points;
+    find('tie-margin').value=state.margin;
+    for(const option of find('tie-exchange').options)
+      option.disabled=t.content==='deluxe' && option.value!=='4';
+    find('tie-count').options[0].text=t.exchange===16?'1 bloque de ida y vuelta':'1';
+    const rule=points?'Diferencia de puntos menor o igual a '+state.margin+'.':'Hay réplica si ningún MC supera la mitad de los votos.';
+    find('tie-rule').textContent=rule;
+    const help=t.content==='deluxe'?'Deluxe requiere 4×4 y de 3 a 5 entradas. Las dos primeras son a capella y las demás con base.':
+      t.exchange===16?'Elige 1 bloque. A → B → corte → B → A, un minuto por turno.':
+      t.exchange===4?'Elige entre 3 y 5 entradas por MC.':'Elige de 1 a 5 entradas alternadas por MC.';
+    find('tie-help').textContent=(valid(t)?'':'Revisa la combinación. ')+help;
+    if(!state.replicas)return 'Sin réplicas. Los jueces deben elegir a un MC.';
+    if(!valid(t))return 'Completa el formato de réplica para continuar.';
+    return (state.replicas===1?'Una réplica':'Hasta '+state.replicas+' réplicas')+' · '+labels[t.content]+' · '+detail(t)+' · '+rule;
   }
   function render() {
     const r = state.rounds[state.active];
@@ -160,7 +222,10 @@
     root.querySelectorAll('[data-replicas]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.replicas)===state.replicas));
     const vote=state.vote==='secret'?'Voto secreto':'Votación en vivo';
     const delivery=state.delivery==='all'?'Ganador automático para todos':'Anuncio del host u organizador';
-    find('setup-battle-summary').textContent=vote+' · '+delivery+' · '+(state.replicas===0?'Sin réplicas':'Hasta '+state.replicas+' réplicas');
+    const tieSummary=renderTie();
+    find('setup-battle-summary').textContent=vote+' · '+delivery+' · '+tieSummary;
+    find('tie-lobby').textContent=tieSummary;
+    if(state.replicas && !valid(state.tie))root.querySelector('[data-action="lobby"]').disabled=true;
     find('setup-lobby-vote').textContent=vote; find('setup-lobby-delivery').textContent=delivery;
     root.querySelectorAll('.help-extra').forEach(el=>el.hidden=!design.help);
   }
@@ -171,7 +236,10 @@
     const saved=snapshot && snapshot.privateContent && snapshot.privateContent.state;
     if(!saved || !Array.isArray(saved.rounds) || saved.rounds.length<1 || saved.rounds.length>5 || !saved.rounds.every(item=>item && contentKeys.includes(item.content) && [null,4,8,12,16].includes(item.exchange) && (item.entries===null || Number.isInteger(item.entries) && item.entries>=1 && item.entries<=5)))return;
     state.rounds=clone(saved.rounds); state.active=Math.max(0,Math.min(Math.trunc(Number(saved.active)||0),state.rounds.length-1)); state.view=['count','edit','review','lobby'].includes(saved.view)?saved.view:'count';
-    state.vote=saved.vote==='live'?'live':'secret'; state.delivery=saved.delivery==='manual'?'manual':'all'; state.replicas=[0,1,2,3].includes(saved.replicas)?saved.replicas:1; state.rules=!!saved.rules; state.fromLobby=!!saved.fromLobby;
+    state.vote=saved.vote==='live'?'live':'secret'; state.delivery=saved.delivery==='manual'?'manual':'all'; state.replicas=[0,1,2,3,4,5].includes(saved.replicas)?saved.replicas:1; state.rules=!!saved.rules; state.fromLobby=!!saved.fromLobby;
+    if(saved.tie && valid(saved.tie)) state.tie=clone(saved.tie);
+    state.method=saved.method==="points"?"points":"majority";
+    state.margin=Number.isInteger(saved.margin)&&saved.margin>=0&&saved.margin<=100?saved.margin:0;
     state.saved=Array.isArray(saved.saved)?clone(saved.saved):clone(state.rounds);
   }
   root.addEventListener('click',event=>{

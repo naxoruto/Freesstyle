@@ -2,6 +2,8 @@
 
 ## Revisión de implementación posterior
 
+La [maqueta 1vs1](propuestas/configurar-rondas.html) propone una ronda común para cada réplica, editable en Revisión. Permite desactivarlas o elegir de una a cinco. La mayoría absoluta es la opción inicial. Solo la simulación del sistema anterior por puntos ofrece margen. Son opciones de la maqueta pendientes de aprobación e integración.
+
 Verificación final de T12/T13: se levantó PostgreSQL descartable, se ejecutaron las migraciones y se recorrieron por HTTP torneos de 4 y 8 con inscripción inicial, sustitución, confirmación, sorteo, reorden, inicio, resultado parcial, reinicio del servidor, recuperación y campeón. En navegador se comprobó la vista pública, el refresco del cuadro sin recargar, el recorrido del organizador hasta iniciar, la recarga y la apertura de sala con retorno al torneo. En móvil a 390 px no hubo desbordamiento horizontal. Lighthouse del cuadro público: accesibilidad 100 tras corregir el contraste de la navegación global; esta puntuación corresponde a esa pantalla, no a toda la plataforma. El comprobador reproducible está en `scripts/verify-tournament-http.cjs`.
 
 Verificación posterior del torneo: pruebas aisladas del flujo del organizador con 4 y 8 participantes en verde (inscripción, sustitución, confirmación, sorteo, reorden, rondas y campeón). Se corrigió la creación con lista inicial: ahora la primera escritura se encola después de asignar titulares y suplentes. Typecheck de web y servidor en verde. El recorrido HTTP/navegador y la recuperación contra PostgreSQL descartable siguen pendientes: Docker Desktop está instalado, pero su motor no respondió en este entorno.
