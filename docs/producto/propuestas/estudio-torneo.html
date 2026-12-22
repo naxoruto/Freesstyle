@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudio de torneos · Freestyle Arena</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101012;color:#f6f4ee;font:15px/1.45 "Segoe UI",Arial,sans-serif;--lime:#d1fc59;--purple:#b69bff;--line:#39383f;--muted:#b3b1bd;color-scheme:dark}
+main,header>div{max-width:1220px;margin:auto;padding:0 30px}header{border-bottom:1px solid var(--line);background:#141416}header>div{min-height:70px}
+.row,.split,.brand,button,.tag{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.split{justify-content:space-between}
+.brand,h1,h2,.big{font:italic 400 24px/1.04 Impact,"Arial Black",sans-serif;letter-spacing:.5px;text-transform:uppercase;overflow-wrap:anywhere}
+.brand{font-size:21px;gap:4px}.brand:before{content:"";width:26px;height:24px;background:repeating-linear-gradient(90deg,var(--lime) 0 6px,transparent 6px 9px);transform:skew(-19deg);margin-right:7px}
+em,.accent{color:var(--lime)}small,.tag,.k{font:700 11px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted)}
+.tag{display:inline-flex;background:#2d2939;color:#d1baff;padding:6px 10px;border-radius:5px;letter-spacing:.7px}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid #45444c;background:#19191e;min-height:44px;border-radius:9px;padding:10px 14px;max-width:100%}
+button{justify-content:center;font-size:14px;font-weight:650;cursor:pointer}button:hover{border-color:var(--lime);background:#292930}button:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid var(--purple);outline-offset:2px}
+button.primary{background:var(--lime);border-color:transparent;color:#171a0d;font-weight:800}button.primary:hover{background:#e3ff96}
+button[aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:#24291c}
+input,select,textarea{width:100%;margin-top:6px;background:#121215}textarea{resize:vertical;min-height:92px}
+label{font-size:14px;font-weight:600;display:block;min-width:0}label input,label select,label textarea{font-weight:400}
+nav{display:flex;gap:8px;margin:24px 0 32px}nav button{flex:1;background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;justify-content:start;padding:12px 6px;color:var(--muted)}
+nav button b{font:13px Consolas,monospace}nav button[aria-pressed=true]{background:transparent}
+h1{font-size:clamp(35px,4vw,54px);margin:8px 0 12px}h2{font-size:26px;margin:0 0 14px}h3{margin:0 0 8px;font-size:18px}p{margin:6px 0;color:var(--muted)}.intro{margin-bottom:24px}
+.grid,.cols,.fields,.templates,.bracket{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols{grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:24px;align-items:start}
+.templates{gap:12px}.template{display:block;text-align:left;padding:18px;position:relative;background:#1c1c21;overflow:hidden}
+.template:last-child{grid-column:1/-1}.template strong{display:block;font-size:20px;margin:8px 0 4px;color:#fafafa}.template span{font-size:13px;color:#c5c4ce}.template svg{width:43px;height:43px;color:var(--purple)}
+.template[aria-pressed=true] svg{color:var(--lime)}.radio{position:absolute;right:18px;top:18px;border-radius:50%;width:18px;height:18px;border:1px solid #64646d}
+[aria-pressed=true] .radio{background:var(--lime);box-shadow:inset 0 0 0 4px #24291c;border-color:var(--lime)}
+.box{padding:22px;background:#1b1b20;border:1px solid #33333a;border-radius:16px;min-width:0;overflow-wrap:anywhere}
+.stack>*+*{margin-top:16px}
+.poster{position:relative;isolation:isolate;background:#b59aff;color:#141218;overflow:hidden;min-height:215px;padding:23px;border-radius:14px 14px 0 0;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.poster svg{position:absolute;right:-7%;top:-8%;height:120%;width:70%;z-index:-1}
+.poster .big{font-size:clamp(38px,4.4vw,64px);max-width:72%;text-shadow:2px 2px #c7afff;line-height:.94}
+.poster small{color:#171421;display:block;letter-spacing:2px}.ticket{background:#222227;border-radius:0 0 14px 14px;padding:20px;border-top:2px dashed #57555e}
+.stat{flex:1;min-width:68px}.stat b{display:block;font-size:26px}.stat small{font-size:10px}.line{padding:9px 0;border-bottom:1px solid var(--line);gap:6px}.line:last-child{border:0;padding-bottom:0}.line span{color:var(--muted)}
+footer{margin:26px 0;padding:18px 0 30px;border-top:1px solid var(--line)}footer button{min-width:122px}
+.wide{grid-column:1/-1}.note{border-left:3px solid var(--purple);padding:10px 14px;background:#252130;color:#d9d0ec;font-size:14px;border-radius:0 8px 8px 0}
+.chips{margin-bottom:16px}.chips button{flex:1}.badge{color:var(--lime);font-weight:700}
+.bracket{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));align-items:start}
+.match{padding:10px 12px;margin:9px 0;background:#111115;border:1px solid var(--line);border-radius:9px;break-inside:avoid}.match .split{gap:4px}.match small{letter-spacing:0}
+.center{text-align:center}.center .row{justify-content:center}
+.stage{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at top,#463365,transparent 72%),#1b1922;border:1px solid #514466;padding:34px 20px;border-radius:18px}
+.stage h1{font-size:clamp(42px,7vw,89px);color:var(--lime)}
+.stage .big{font-size:clamp(28px,4vw,56px)}.vs{font:italic bold 23px Impact,sans-serif;color:var(--purple)}
+.trophy{width:124px;height:124px;color:var(--lime);filter:drop-shadow(0 6px 20px #d1fc5940)}
+.podium{display:flex;align-items:end;justify-content:center;gap:6px;margin:25px auto 0;max-width:600px}
+.podium div{flex:1;background:#383444;padding:16px 5px;border-radius:9px 9px 0 0;overflow-wrap:anywhere}.podium div:first-child{order:1;background:var(--lime);color:#151517;padding-bottom:42px}.podium div:nth-child(3){order:2;padding-bottom:10px}.podium b{display:block;font-size:20px}
+.spark{position:absolute;top:0;width:6px;height:14px;z-index:-1;animation:fall 3.8s linear both}
+@keyframes fall{from{transform:translateY(-30px) rotate(0)}to{transform:translateY(650px) rotate(560deg)}}
+@media(prefers-reduced-motion:reduce){.spark{display:none}}
+#error{color:#ffacac;font-weight:600}dialog{background:#202026;color:#fff;padding:24px;max-width:min(90vw,410px);border:1px solid #52525d;border-radius:14px}dialog::backdrop{background:#000a}
+@media(max-width:840px){.cols{grid-template-columns:1fr}main,header>div{padding:0 16px}nav{flex-wrap:wrap;gap:5px;margin:15px 0 22px}nav button{flex:1 1 28%;font-size:13px;padding:9px 4px;gap:5px}.poster{min-height:185px}}
+@media(max-width:550px){.fields,.grid{grid-template-columns:1fr}.box{padding:16px}.template{padding:12px}.template strong{font-size:16px}.template svg{width:34px;height:34px}.template span{font-size:12px}.templates{gap:8px}.brand{font-size:16px}.brand:before{width:18px;height:18px}.radio{top:12px;right:12px}.wideHide{display:none}header>div{min-height:58px}footer button{min-width:0}.stage{padding:23px 11px}.podium b{font-size:16px}.chips button{flex:1 1 40%}}
+@media print{header,nav,footer,button,.spark,.chips{display:none!important}body{background:white;color:black}*{color:black!important;background:white!important;border-color:#999!important}.stage{padding:0}.box{break-inside:avoid}}
+</style>
+<body>
+<header><div class="split"><div class="brand">Freestyle <em>Arena</em></div><div class="row"><span class="tag">Maqueta <span class="wideHide">· Datos locales</span></span><button id="reset" title="Reiniciar maqueta">↺ <span class="wideHide">Reiniciar</span></button></div></div></header>
+<main><nav aria-label="Etapas"></nav><div id="error" role="alert"></div><div id="view"></div><footer class="split"></footer></main>
+<dialog><h2 id="question"></h2><p id="why"></p><br><div class="row"><button id="cancel">Cancelar</button><button class="primary" id="yes">Confirmar</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const poster=`<svg viewBox="0 0 280 280" aria-hidden="true">
+<defs><pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#201926"/></pattern><pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0L7 7M7 0L0 7" stroke="#141319" stroke-width="1.6"/></pattern></defs>
+<circle cx="175" cy="141" r="120" fill="url(#dots)"/>
+<path fill="#d1fc59" d="M160 5l13 80 54-66-18 71 65-29-47 61 58 9-51 26 45 49-76-14 12 75-46-55-30 66-2-79-67 33 40-56-81-6 77-31-50-49 76 23-14-83 42 63z"/>
+<g transform="rotate(32 170 137)" stroke="#131218" stroke-width="5"><path d="M152 116l10 133h19l11-133" fill="#18151f"/><path d="M161 139l8 99" stroke="#b59aff" stroke-width="3"/><rect x="128" y="24" width="87" height="108" rx="43" fill="#faf8ee"/><rect x="128" y="24" width="87" height="108" rx="43" fill="url(#mesh)"/><path d="M126 74h91v10h-91z" fill="#151419"/><path d="M171 249q-5 38 47 21" fill="none"/></g></svg>`
+const glyphs=[
+'<path d="M31 2L5 29h15L14 48l31-32H28z"/>',
+'<path d="M4 23h5v6H4zm9-13h5v29h-5zm9-7h5v43h-5zm9 12h5v20h-5zm9 6h5v8h-5z"/>',
+'<path fill-rule="evenodd" d="M11 4h28v5h9q0 19-14 19l-6 5v6h9v6H12v-6h10v-6l-6-5Q1 28 1 9h10zm0 10H6q1 7 6 9zm28 0-1 9q5-2 5-9z"/>',
+'<path d="M2 10l12 12L24 3l10 19 13-12-5 26H7zm6 30h33v5H8z"/>',
+'<path d="M4 9h42v4H4zm0 14h42v4H4zm0 14h42v4H4z"/><circle cx="15" cy="11" r="6"/><circle cx="34" cy="25" r="6"/><circle cx="19" cy="39" r="6"/>']
+const icon=(i,cls='')=>`<svg class="${cls}" viewBox="0 0 50 50" fill="currentColor" aria-hidden="true">${glyphs[i]}</svg>`
+const presets=[['Torneo rápido',4,1,1,1],['Plaza',8,3,2,1],['Competitivo',8,5,3,2],['Gran evento',16,5,3,2],['Personalizado',8,3,3,1]]
+const names=['Norte','Kairo','Rima','Delta','Faro','Luna','Sur','Nexo','Ámbar','Nilo','Marea','Zen','Neo','Tempo','Senda','Rayo']
+const people=['Alba','Bruno','Cata','Dante','Eva']
+const steps=['Plantilla','Evento','Batallas','Jurado','Fases','Resumen']
+const formats=['Eliminación directa','Con tercer puesto','Doble eliminación','Rey de la pista']
+const methods=['Individual','FMS','Rondas ganadas','Puntaje acumulado','Voto libre']
+const types=['Libre','Palabras','Temática','Personajes','4×4','8×8']
+let s,page,phase,results,publicView,tab,action,announced,final,replicas,edited=false
+function preset(i){
+ const [label,size,j,r,max]=presets[i]
+ edited=false;s={i,size,name:'Copa Distrito',org:'Colectivo Central',format:formats[0],mc:[...names],people:[...people],rules:{j,r,max,seconds:60,method:methods[0],privacy:'Secreto',announce:'Manual',tie:'4×4',entries:3,open:'Sorteo',order:'Ida y vuelta',rounds:['Libre','Palabras','4×4','Temática','Libre']},over:{}}
+ if(i===3)s.over={'Octavos':{r:2,j:3,max:1},Final:{r:5,max:3,seconds:90,method:'FMS'}}
+ phase=0
+}
+function reset(){preset(2);page=0;publicView=false;results=[];render()}
+const king=()=>s.format===formats[3],double=()=>s.format===formats[2],third=()=>s.format===formats[1]
+function phases(){
+ if(king())return ['Pista']
+ const n=Math.log2(s.size),p=['Octavos','Cuartos','Semifinal','Final'].slice(4-n)
+ if(third())p.splice(-1,0,'Tercer puesto')
+ if(double())p.push(...Array.from({length:2*n-2},(_,i)=>'Repesca '+(i+1)),'Gran final','Reinicio')
+ return p
+}
+const rule=p=>({...s.rules,...s.over[p]})
+const count=p=>p==='Pista'?s.size-1:p.startsWith('Repesca')?s.size/2**(2+Math.floor((+p.split(' ')[1]-1)/2)):({Octavos:8,Cuartos:4,Semifinal:2}[p]||1)
+const matches=()=>phases().reduce((n,p)=>n+count(p),0)
+const duration=()=>Math.ceil(phases().reduce((n,p)=>{const r=rule(p);return n+count(p)*r.r*r.seconds*(r.order==='Ida y vuelta'?4:2)},0)/60)
+const btn=(label,a,on=false,cls='')=>`<button data-act="${a}" ${on?'aria-pressed="true"':''} class="${cls}">${label}</button>`
+const field=(label,key,val,list)=>`<label>${label}${list?`<select data-key="${key}">${list.map(v=>`<option ${v===val?'selected':''}>${v}</option>`).join('')}</select>`:`<input maxlength="36" data-key="${key}" value="${esc(val)}">`}</label>`
+const line=(a,b)=>`<div class="split line"><span>${a}</span><strong>${esc(b)}</strong></div>`
+const stat=(a,b)=>`<div class="stat"><b>${b}</b><small>${a}</small></div>`
+const intro=(a,b)=>`<div class="intro"><small class="accent">Estudio de torneos &nbsp; / &nbsp; 0${page+1}</small><h1>${a}</h1><p>${b}</p></div>`
+function ticket(){
+ return `<aside><div class="poster">${poster}<small>FA &nbsp; / &nbsp; ${s.size} MC</small><div class="big">${esc(s.name)}</div></div>
+ <div class="ticket"><div class="row">${stat('Cruces',(double()?'≤ ':'')+matches())}${stat('Jueces',king()?0:s.rules.j)}${stat('Min en pista',duration())}</div>
+ ${line('Formato',s.format)}${line('Rondas base',s.rules.r)}${line('Réplicas máx.',s.rules.max)}${line('Fases especiales',Object.keys(s.over).length)}
+ <p>Solo tiempo de actuación. Excluye réplicas, pausas y anuncios.${double()?' Incluye un posible reinicio.':''}</p></div></aside>`
+}
+function config(){
+ const r=s.rules, f=(l,k,opts)=>field(l,'rules.'+k,r[k],opts)
+ if(page===0)return `<div class="templates">${presets.map(([name,n,j,r,max],i)=>btn(icon(i)+'<i class="radio"></i><strong>'+name+'</strong><span>'+(i===4?'Ajusta cada regla desde una base editable':n+' MC · '+j+(j===1?' juez · ':' jueces · ')+(i===3?'Rondas por fase':r+' ronda'+(r===1?'':'s')))+'</span>','template:'+i,s.i===i,'template')).join('')}</div>`
+ if(page===1)return `<div class="box stack"><div class="fields">${field('Nombre del torneo','name',s.name)}${field('Organización','org',s.org)}${field('Participantes','size',s.size,[4,8,16])}${field('Competición','format',s.format,formats)}</div>
+ <div class="note">${king()?'El ganador sigue en pista. Decide el público de la sala.':double()?'Dos derrotas eliminan. Si gana la repesca en la gran final, hay reinicio.':third()?'Los perdedores de semifinales disputan el tercer puesto.':'Cada derrota elimina al MC.'}<br>${phases().map(p=>p+' ('+count(p)+')').join(' → ')}</div>
+ <div class="split"><h3>Orden de entrada</h3>${btn('Mezclar','shuffle')}</div><div class="fields">${s.mc.slice(0,s.size).map((m,i)=>field('MC '+(i+1),'mc.'+i,m)).join('')}</div></div>`
+ if(page===2)return `<div class="box stack"><h2>Estructura base</h2><div class="fields">${f('Rondas','r',[1,2,3,4,5])}${f('Segundos por turno','seconds',[30,45,60,90,120])}${f('Intercambio','order',['Solo ida','Ida y vuelta'])}${f('Abre la batalla','open',['Sorteo','Primer MC','Segundo MC'])}</div>
+ <div class="fields">${r.rounds.slice(0,r.r).map((v,i)=>field('Ronda '+(i+1),'rules.rounds.'+i,v,types)).join('')}</div>
+ <h2>Desempate</h2><div class="fields">${f('Máximo de réplicas · 0 desactiva','max',[0,1,2,3])}${r.max?f('Formato','tie',['4×4','8×8','Libre'])+f('Entradas por MC','entries',[1,2,3,4,6]):''}</div>
+ <p class="note">${r.max?'Cada réplica usa voto libre. ':''}Al alcanzar el límite, la simulación pide un ganador directo. La regla definitiva sigue abierta.</p></div>`
+ if(page===3)return king()?'<div class="box"><h2>Voto de sala</h2><p>El público decide quién permanece en pista. La mesa de jueces queda desactivada para este formato.</p></div>':
+ `<div class="box stack"><h2>Mesa titular</h2><div class="fields">${f('Jueces','j',[1,3,5])}${f('Evaluación','method',methods)}</div>
+ <div class="fields">${s.people.map((n,i)=>field(i<r.j?'Juez '+(i+1):'Reserva '+(i+1),'people.'+i,n)).join('')}</div>
+ <p>Las reservas pueden entrar en fases personalizadas. Cada juez conserva su diseño de planilla.</p>
+ <h2>Veredicto</h2><div class="fields">${f('Voto','privacy',['Secreto','En vivo'])}${f('Anuncio','announce',['Manual','Automático'])}</div>
+ <div class="note">Mayoría de jueces. El voto se bloquea al confirmar. ${r.privacy==='Secreto'?'El público espera el anuncio.':'El público puede seguir el recuento.'} ${r.announce==='Manual'?'Anuncia el host o, en su ausencia, el organizador.':'El resultado se publica al completar la mesa.'}</div></div>`
+ const p=phases()[phase],v=rule(p),o=s.over[p]||{}
+ function override(l,k,opts){
+  return field(l,'override.'+k,o[k]??'Heredar · '+r[k],['Heredar · '+r[k],...opts])
+ }
+ return `<div class="box stack"><div class="row chips">${phases().map((x,i)=>btn(x+(s.over[x]?' •':''),'phase:'+i,i===phase)).join('')}</div>
+ <div class="split"><h2>${p}</h2><span class="tag">${s.over[p]?'Personalizada':'Reglas generales'}</span></div>
+ <p>Modifica solo las excepciones. Los demás valores seguirán los cambios de la configuración general.</p>
+ <div class="fields">${override('Rondas','r',[1,2,3,4,5])}${override('Segundos','seconds',[30,45,60,90,120])}${override('Máximo de réplicas','max',[0,1,2,3])}${king()?'':override('Jueces','j',[1,3,5])+override('Evaluación','method',methods)+override('Anuncio','announce',['Manual','Automático'])+override('Voto','privacy',['Secreto','En vivo'])}</div>
+ ${king()?'':`<h3>Integrantes · ${v.j} plazas</h3><div class="fields">${Array.from({length:v.j},(_,i)=>field('Plaza '+(i+1),'seat.'+i,s.people[v.ids?.[i]??i].trim(),s.people.map(x=>x.trim()))).join('')}</div>`}
+ <p class="note">${summary(p)}</p>${btn('Restaurar reglas generales','inherit')}</div>`
+}
+function members(r){return Array.from({length:r.j},(_,i)=>s.people[r.ids?.[i]??i].trim())}
+function summary(p){
+ const r=rule(p)
+ return esc([r.rounds.slice(0,r.r).join(' / '),r.seconds+' s',r.max?'Hasta '+r.max+' réplica(s) de '+r.tie+' · '+r.entries+' entradas':'Sin réplica',king()?'Voto de sala':members(r).join(', ')+' · '+r.method+' · '+r.privacy+' · '+r.announce].join(' · '))
+}
+function check(){
+ const valid=arr=>arr.every(x=>x.trim())&&new Set(arr.map(x=>x.trim().toLowerCase())).size===arr.length
+ if(!s.name.trim()||!s.org.trim()||!valid(s.mc.slice(0,s.size)))return 'Evento · Completa los nombres y evita MC repetidos.'
+ if(!king()&&!valid(s.people))return 'Jurado · Completa titulares y reservas con nombres distintos.'
+ if(!king())for(const p of phases())if(!valid(members(rule(p))))return p+' · Hay plazas repetidas. Elige jueces diferentes.'
+ return ''
+}
+function review(){
+ return `<div class="cols"><div class="stack"><section class="box"><div class="split"><h2>Reglas por fase</h2>${btn('Editar','go:4')}</div>
+ <p>${s.rules.order} · Apertura por ${s.rules.open.toLowerCase()}</p>
+ ${phases().map(p=>`<div class="line"><b>${p} · ${count(p)} cruce(s)</b> ${s.over[p]?'<span class="tag">Excepción</span>':''}<p>${summary(p)}</p></div>`).join('')}</section>
+ <section class="box"><div class="split"><h2>${king()?'Fila de entrada':'Primeros cruces'}</h2>${btn('Editar','go:1')}</div>
+ ${king()?esc(s.mc.slice(0,s.size).join(' → ')):Array.from({length:s.size/2},(_,i)=>line('Cruce '+(i+1),s.mc[2*i]+' vs '+s.mc[2*i+1])).join('')}</section></div>
+ <div class="stack">${ticket()}<div class="box"><h3>${esc(s.org)}</h3><p class="accent">✓ Configuración válida</p><p>Se simularán los cruces previos con marcadores ficticios. Tú controlarás la última batalla. No se enviarán invitaciones.</p></div></div></div>`
+}
+function play(a,b,p,chosen,rep=0){
+ const r=rule(p),w=chosen??(Math.random()<.5?a:b),loser=w===a?b:a
+ const n=king()?null:r.j,score=n?Math.ceil(n/2)+'–'+Math.floor(n/2):'Voto de sala'
+ results.push({a,b,p,w,loser,score,rep})
+ return w
+}
+function simulate(){
+ results=[];publicView=false;tab=0;announced=false;replicas=0
+ let pool=s.mc.slice(0,s.size).map(x=>x.trim()),lower=[],round=0,rr=0
+ function pairs(arr,p){
+  const win=[],lost=[]
+  for(let i=0;i<arr.length;i+=2){
+   win.push(play(arr[i],arr[i+1],p,undefined,results.length===1&&rule(p).max?1:0))
+   lost.push(results.at(-1).loser)
+  }
+  return [win,lost]
+ }
+ if(king()){
+  while(pool.length>2)pool.unshift(play(pool.shift(),pool.shift(),'Pista'))
+  final={a:pool[0],b:pool[1],p:'Pista'}
+ }else{
+  while(pool.length>2||double()){
+   const [win,lost]=pairs(pool,phases()[round++])
+   if(third()&&lost.length===2)play(...lost,'Tercer puesto')
+   if(double()){
+    if(!lower.length)lower=lost
+    else lower=pairs(lower.flatMap((x,i)=>[x,lost[lost.length-1-i]]),'Repesca '+(++rr))[0]
+    if(lower.length>1)lower=pairs(lower,'Repesca '+(++rr))[0]
+   }
+   pool=win
+   if(pool.length===1)break
+  }
+  final={a:pool[0],b:double()?lower[0]:pool[1],p:double()?'Gran final':'Final'}
+ }
+ go(6)
+}
+function board(){
+ return '<div class="bracket">'+[...new Set(results.map(m=>m.p))].map(p=>`<div><h3>${p}</h3>${results.filter(m=>m.p===p).map(m=>`<div class="match"><div class="badge">✓ ${esc(m.w)}</div><div>${esc(m.loser)}</div><small>${m.score}${m.rep?' · '+m.rep+' réplica(s)':''}</small></div>`).join('')}</div>`).join('')+'</div>'
+}
+function verdict(){
+ const {a,b,p}=final,r=rule(p),auto=!king()&&r.announce==='Automático'
+ return `<div class="stage center stack"><small>${esc(s.name)} · ${p} ${replicas?' · Réplica '+replicas:''}</small>
+ <div class="row"><div class="big">${esc(a)}</div><span class="vs">VS</span><div class="big">${esc(b)}</div></div>
+ <p>${king()?'Voto de sala':r.j+' de '+r.j+' votos · '+r.privacy+' · '+r.announce}</p>
+ ${publicView?'<h2>Esperando el veredicto</h2>':`<p>${auto?'El resultado se publicará al elegir.':'Simula el veredicto del jurado y confirma el anuncio.'}</p>
+ <div class="row">${btn('Gana '+esc(a),'win:a',announced==='a')}${btn('Gana '+esc(b),'win:b',announced==='b')}${replicas<r.max?btn('Réplica','win:tie',announced==='tie'):''}</div>
+ ${announced&&!auto?btn('Anunciar veredicto','publish',false,'primary'):''}`}
+ </div><br><div class="box stack">${!publicView?'<p>'+summary(p)+'</p>':''}<h2>Camino a la final</h2>${board()}</div>`
+}
+function publish(){
+ const {a,b,p}=final
+ if(announced==='tie'){replicas++;announced=false;render();return}
+ const w=play(a,b,p,final[announced],replicas)
+ if(p==='Gran final'&&w===b){final={a,b,p:'Reinicio'};replicas=0;announced=false;render();return}
+ go(7)
+}
+function finish(){
+ const m=results.at(-1),pod=[m.w,m.loser],bronze=results.find(x=>x.p==='Tercer puesto')
+ if(bronze)pod.push(bronze.w)
+ const stats=s.mc.slice(0,s.size).map(n=>n.trim()).map(n=>({n,w:results.filter(x=>x.w===n).length,l:results.filter(x=>x.loser===n).length})).sort((a,b)=>b.w-a.w)
+ const sections=['Recorrido','Cuadro','Estadísticas',...publicView?[]:['Reglas']]
+ return `<div class="stage center"><div aria-hidden="true">${Array.from({length:38},(_,i)=>'<i class="spark" style="left:'+((i*37)%100)+'%;background:'+(i%2?'#d1fc59':'#b69bff')+';animation-delay:'+((i*7)%11)/10+'s"></i>').join('')}</div>
+ <small>${esc(s.org)} &nbsp; / &nbsp; ${esc(s.name)}</small><div>${icon(2,'trophy')}</div>
+ <small class="accent">Campeón del torneo</small><h1>${esc(m.w)}</h1>
+ <p>${m.p} · ${esc(m.w)} &nbsp; ${m.score} &nbsp; ${esc(m.loser)} ${m.rep?' · '+m.rep+' réplica(s)':''}</p>
+ <div class="podium">${pod.map((x,i)=>'<div>'+(i+1)+'º<b>'+esc(x)+'</b></div>').join('')}</div></div><br>
+ <section class="box"><div class="row chips">${sections.map((x,i)=>btn(x,'tab:'+i,i===tab)).join('')}</div>
+ ${tab===0?results.filter(x=>[x.a,x.b].includes(m.w)).map(x=>line(x.p+' · '+(x.w===m.w?'Victoria':'Derrota'),'vs '+(x.w===m.w?x.loser:x.w)+' · '+x.score+(x.rep?' · Réplica':''))).join(''):tab===1?board():tab===2?
+ '<div class="row">'+stat('MC',s.size)+stat('Cruces',results.length)+stat('Réplicas',results.reduce((sum,x)=>sum+x.rep,0))+'</div>'+stats.map(x=>line(esc(x.n),x.w+' G · '+x.l+' P')).join(''):
+ phases().filter(p=>results.some(x=>x.p===p)).map(p=>'<div class="line"><b>'+p+'</b><p>'+summary(p)+'</p></div>').join('')}
+ </section>`
+}
+function go(n){
+ if(n===5&&check()){$('#error').textContent=check();window.scrollTo(0,0);return}
+ page=n;render();window.scrollTo(0,0)
+}
+function render(){
+ $('#error').textContent=''
+ $('nav').innerHTML=page<6?steps.map((x,i)=>btn('<b>0'+(i+1)+'</b>'+x,'go:'+i,page===i)).join(''):btn('Organización','org',!publicView)+btn('Público','public',publicView)
+ const titles=[['Elige tu punto de partida','Todas las plantillas son editables. La tarjeta refleja tus cambios.'],['Tu competición','Define el formato y ordena los MC presenciales.'],['Reglas de batalla','Cada fase parte de esta configuración.'],['Voto y veredicto','Elige la mesa, el método y la publicación del resultado.'],['Excepciones por fase','El punto indica una fase con reglas propias.'],['Todo listo','Revisa el cuadro y las reglas antes de simular.']]
+ $('#view').innerHTML=page<5?intro(...titles[page])+`<div class="cols"><div>${config()}</div>${ticket()}</div>`:page===5?intro(...titles[5])+review():page===6?verdict():finish()
+ $('footer').innerHTML=page<6?(page?btn('← Atrás','go:'+(page-1)):'<small>01 / 06</small>')+btn(page===5?'Simular torneo →':'Continuar →',page===5?'simulate':'go:'+(page+1),false,'primary'):
+ (publicView?'<small>Vista pública · Simulación</small>':btn('← Editar torneo','go:5')+ (page===7?btn('Imprimir vista','print')+btn('Volver a simular','simulate',false,'primary'):''))
+}
+function ask(title,why,fn){action=fn;$('#question').textContent=title;$('#why').textContent=why;$('dialog').showModal()}
+$('#reset').onclick=()=>ask('¿Reiniciar?','Se descartarán los cambios de la maqueta.',reset)
+$('#yes').onclick=()=>{$('dialog').close();action()}
+$('#cancel').onclick=()=>$('dialog').close()
+function write(el){
+ edited=true
+ const keys=el.dataset.key.split('.'),key=keys.pop(),v=el.value
+ const value=/^\d+$/.test(v)&&el.tagName==='SELECT'?Number(v):v
+ if(keys[0]==='override'||keys[0]==='seat'){
+  const p=phases()[phase],o=s.over[p]??={}
+  if(keys[0]==='seat'){
+   o.ids??=[0,1,2,3,4];o.ids[key]=s.people.findIndex(x=>x.trim()===v)
+   if(o.ids.every((x,i)=>i===x))delete o.ids
+  }else{
+   if(v.startsWith('Heredar'))delete o[key];else o[key]=value
+   if(key==='j')delete o.ids
+  }
+  if(!Object.keys(o).length)delete s.over[p]
+ }else keys.reduce((a,k)=>a[k],s)[key]=value
+}
+document.oninput=e=>{
+ const el=e.target
+ if(el.tagName==='INPUT'){write(el);$('aside').outerHTML=ticket()}
+}
+document.onchange=e=>{
+ const el=e.target
+ if(el.tagName!=='SELECT')return
+ const apply=()=>{write(el);if(['format','size'].includes(el.dataset.key)){phase=0;s.over={}}render();document.querySelector('[data-key="'+el.dataset.key+'"]')?.focus()}
+ if(['format','size'].includes(el.dataset.key)&&Object.keys(s.over).length){
+  ask('¿Rehacer el cuadro?','Cambiar el tamaño o el formato elimina las excepciones por fase.',apply)
+  $('dialog').addEventListener('close',()=>render(),{once:true})
+ }else apply()
+}
+document.onclick=e=>{
+ const el=e.target.closest('[data-act]');if(!el)return
+ const [a,v]=el.dataset.act.split(':')
+ if(a==='go')return go(+v)
+ if(a==='template'&&!edited){preset(+v);render();return}
+ if(a==='template')return ask('¿Aplicar '+presets[v][0]+'?','Se reemplazarán las reglas, la lista de MC y los jueces.',()=>{preset(+v);render()})
+ if(a==='simulate')return simulate()
+ if(a==='print')return window.print()
+ if(a==='phase')phase=+v
+ if(a==='inherit')delete s.over[phases()[phase]]
+ if(a==='shuffle')edited=true
+ if(a==='shuffle')for(let i=s.size-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[s.mc[i],s.mc[j]]=[s.mc[j],s.mc[i]]}
+ if(a==='win'){announced=v;if(!king()&&rule(final.p).announce==='Automático')return publish()}
+ if(a==='publish')return publish()
+ if(a==='tab')tab=+v
+ if(a==='public'||a==='org'){publicView=a==='public';tab=0}
+ render()
+}
+reset()
+</script>
+</body></html>
