@@ -42,6 +42,7 @@ Las pruebas están junto al código, en archivos `*.test.ts`. Las pruebas de int
 | Ideas previas de experiencia y perfiles | [Brainstorming previo](docs/producto/brainstorming/README.md) |
 | Diseño de juegos diarios | [Plan de juegos](docs/producto/GAMES_PLAN.md) — backlog especializado, no prioridad actual |
 | Configuración guiada de rondas | [Propuesta visual](docs/producto/propuestas/configurar-rondas.html) — maqueta parcial; decisiones y trabajo pendiente consolidados en el plan §10.1, revisión integrada pendiente |
+| Planillas durante la batalla | [Compacta, táctil y profesional](docs/producto/propuestas/planillas-juez.html) — comparación interactiva FMS |
 | Recorrido completo del jurado | [Maqueta interactiva](docs/producto/propuestas/recorrido-jurado.html) — preparación, métodos, planilla, voto, réplica y anuncio simulados |
 | Plantillas y formatos FMS | [Investigación de formatos FMS](docs/producto/referencias/formatos-fms.md) — antiguo/moderno y formatos personales; composiciones base confirmadas, integración pendiente |
 | Política de fuentes del catálogo | [Fuentes](docs/datos/DATA_SOURCES.md) |

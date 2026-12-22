@@ -1,5 +1,9 @@
 # Cambios y prioridades
 
+## Comparación de planillas FMS
+
+La [maqueta de tres vistas](propuestas/planillas-juez.html) comparte notas y turnos entre los diseños compacto, táctil y profesional. Es una propuesta local con datos simulados, pendiente de selección.
+
 ## Jurado individual en 1vs1
 
 Casos extremos comprobados con Chrome y PostgreSQL descartable. Ejecutar el mismo script con `--solo` para empate FMS sin réplica y con `--mixed` para tres jueces, cinco rondas, reconexión de dos jueces, dos réplicas y publicación automática. El host acelera fases por socket. Se revisaron capturas FMS en móvil emulado y por rondas en escritorio. Se corrigió la resolución de estilos desde la raíz y se añadieron controles de 48 px y retorno a la ronda actual.
