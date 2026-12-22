@@ -1,0 +1,3 @@
+RGBA (1280, 720)
+alpha_min 0 alpha_max 255 zero_pixels 777198 total 921600 transparent_pct 84.33
+corner_alpha [0, 0, 0, 0]

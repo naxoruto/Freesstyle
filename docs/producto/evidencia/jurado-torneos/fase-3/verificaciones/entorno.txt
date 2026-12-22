@@ -1,0 +1,30 @@
+Misión 03 · entorno de validación final (22/12/2026, America/Santiago)
+Node: v22.22.2
+pnpm: 9.12.0
+Chrome: 159.0.8154.113
+playwright-core: 1.66.1
+PostgreSQL: docker container freestyle-audit-postgres, 127.0.0.1:55433, base/usuario freestyle_test (descartable); nunca se usó puerto 5433
+PostgreSQL versión: 16.14
+Migraciones aplicadas: 20
+Servicios propios: API 3911 (PIDs de recovery en summary), web 3910; ambos detenidos al cierre; puertos 3910/3911 libres
+Ramas/SHA:
+* codex/mision-03-integracion     b08466e test(e2e): ajusta R5 y R6 a la salida explícita tras reinicio
++ codex/pantalla-publica          907df45 (C:/Users/mvergara/Documents/Nacho/freestyle/.turbo/arena-publico) [origin/codex/pantalla-publica] Integra consola de emisión y salidas públicas para proyección y streaming
+  codex/t10-tournament-enrollment 345f750 [origin/codex/t10-tournament-enrollment] Define la Misión 03 de consolidación y validación del MVP desde la interfaz
+HEAD: b08466e7c2637d51960dc886acadd419236d1768
+Log de integración:
+b08466e (HEAD -> codex/mision-03-integracion) test(e2e): ajusta R5 y R6 a la salida explícita tras reinicio
+1cd9d13 test(e2e): estabiliza la observación pública del voto en vivo
+c1a5598 test(e2e): adjunta evidencia del panel para cinco y tres jueces
+93e92f5 test(e2e): incorpora recorrido ui-public y reanudación de salidas
+3ef98fa fix(server): inicia rondas por entradas con apertura fija
+ee83d3a Integra consola de emisión y salidas públicas en la rama de Misión 03
+345f750 (origin/codex/t10-tournament-enrollment, codex/t10-tournament-enrollment) Define la Misión 03 de consolidación y validación del MVP desde la interfaz
+d2911a9 Documenta y adjunta evidencia de la Fase 2 del jurado en torneos
+Worktrees:
+C:/Users/mvergara/Documents/Nacho/freestyle                          b08466e [codex/mision-03-integracion]
+C:/Users/mvergara/Documents/Nacho/freestyle/.turbo/arena-publico     907df45 [codex/pantalla-publica]
+C:/Users/mvergara/Documents/Nacho/freestyle/.turbo/organizer-panel   b8d2f9e [codex/panel-organizador]
+C:/Users/mvergara/Documents/Nacho/freestyle/.turbo/torneo-estudio    90211cf [codex/estudio-torneo]
+C:/Users/mvergara/Documents/Nacho/freestyle/.turbo/torneo-integrado  afe17b5 [codex/torneo-integrado]
+Base probada de main/UI/edges: 1cd9d13; recovery-f3-final03 usó el ajuste de guion consolidado en b08466e (sin cambio de producto) y su summary autorreporta gitCommit=1cd9d13.

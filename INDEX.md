@@ -1,6 +1,6 @@
 # Índice del proyecto — Freestyle Arena
 
-Encargo para la IA ejecutora · [Misión 03 · Consolidación y validación del MVP desde la interfaz](docs/producto/MISION-03-CONSOLIDACION-MVP.md). Pendiente de ejecución.
+Encargo para la IA ejecutora · [Misión 03 · Consolidación y validación del MVP desde la interfaz](docs/producto/MISION-03-CONSOLIDACION-MVP.md). Ejecutada en `codex/mision-03-integracion`: [informe](docs/producto/mision-03/INFORME.md), [matriz](docs/producto/mision-03/MATRIZ.md), [progreso](docs/producto/mision-03/PROGRESO.md) y evidencia en `docs/producto/evidencia/jurado-torneos/fase-3/`. Dictamen: APTO EN EL ALCANCE VALIDADO; 83/84 filas PASA y E10 pendiente de decisión de producto.
 
 Este es el punto de entrada para personas y asistentes de IA. Leerlo antes de elegir tareas o tomar un plan antiguo como vigente.
 
@@ -16,6 +16,8 @@ Este es el punto de entrada para personas y asistentes de IA. Leerlo antes de el
 8. [Informe Fase 2 del jurado en torneos](docs/producto/INFORME-JURADO-TORNEOS-FASE-2.md): consolidación del panel, M01–M12, E01–E15, R1–R4 y verificaciones globales; [matriz de validación](docs/producto/MATRIZ-VALIDACION-JURADO.md), [decisiones pendientes](docs/producto/DECISIONES-PENDIENTES-JURADO.md) y [progreso](docs/producto/PROGRESO-VALIDACION-JURADO.md).
 
 ## Estado y prioridad actual
+
+La Misión 03 (22/12/2026) integró `codex/pantalla-publica` en `codex/mision-03-integracion` y validó el recorrido completo desde la interfaz (`ui-public`), la pantalla pública, la regresión M01–M12, E01–E15, los reinicios R1–R6 y los controles globales. Se corrigió D-02 (P1, arranque de rondas por entradas con apertura fija) con regresión. E10 continúa pendiente de decisión de producto.
 
 Las batallas activas se reconstruyen pausadas al arrancar y requieren reanudación explícita del organizador. El núcleo de torneos también se recupera al arrancar; T10/T10b cubren inscripción guiada y por enlace. T11 (sorteo revisable con auditoría), T12 (cuadro con actualización periódica) y T13 (sustitución web por suplente) están implementados y verificados en el recorrido principal. La Fase 2 (22/12/2026) consolidó el panel del organizador y validó M01–M12, E01–E15 y R1–R4 con API/PostgreSQL reales: dictamen APTO PARA LANZAMIENTO, con E10 (política de ausencia de juez) pendiente de decisión de producto.
 
