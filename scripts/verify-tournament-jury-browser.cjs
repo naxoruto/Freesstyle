@@ -6,8 +6,8 @@
  *
  * Uso (implementado):
  *   node scripts/verify-tournament-jury-browser.cjs --scenario main
- * Pendientes (opciones reservadas, terminan en error explícito):
- *   --scenario recovery   (R1–R4, reinicios reales de la API)
+ *   --scenario ui-public  (recorrido integral sólo con controles visibles)
+ *   --scenario recovery   (R1–R6, reinicios reales de la API)
  *   --scenario edges      (E01–E15)
  *
  * Opciones: --run-id <id> --evidence-dir <ruta> --keep-db --until <caso>
@@ -63,11 +63,11 @@ function parseArgs(argv) {
 
 const args = parseArgs(process.argv.slice(2));
 if (args.help) {
-  console.log("Uso: node scripts/verify-tournament-jury-browser.cjs --scenario main|recovery|edges [--run-id id] [--evidence-dir ruta] [--until caso] [--keep-db]");
+  console.log("Uso: node scripts/verify-tournament-jury-browser.cjs --scenario main|ui-public|recovery|edges [--run-id id] [--evidence-dir ruta] [--until caso] [--keep-db]");
   process.exit(0);
 }
-if (!["main", "recovery", "edges"].includes(args.scenario)) {
-  console.error("Escenario inválido. Usa main, recovery o edges.");
+if (!["main", "ui-public", "recovery", "edges"].includes(args.scenario)) {
+  console.error("Escenario inválido. Usa main, ui-public, recovery o edges.");
   process.exit(2);
 }
 
@@ -1221,9 +1221,10 @@ async function openOrganizerRoom(def, battleId) {
   expect(s.participants.every((p) => p.userId.startsWith("local:")), "los MC inscritos son presenciales (sin sesión digital)");
   expect(s.mode.table?.tournamentId === ctx.tournamentId && s.mode.table?.phase === def.phaseName, "mesa enlazada al torneo y a la fase");
   expect(s.mode.table?.seats?.join(",") === def.table.join(","), `${def.caseId}: plazas de la mesa ${def.table.join(",")}`);
-  if (def.forcedMethod) expect(s.mode.table?.method === "free", "Semifinal impone voto libre");
+  if (def.forcedMethod) expect(s.mode.table?.method === def.forcedMethod, `${def.caseId}: la fase impone ${def.forcedMethod}`);
   else expect(s.mode.table?.method === undefined, `${def.caseId}: sin método impuesto`);
-  expect(s.mode.manualAnnouncement === true && s.mode.liveVotes !== true, "anuncio manual y voto secreto efectivos en la sala");
+  if (def.allowLive) expect(s.mode.manualAnnouncement === true && s.mode.liveVotes === true, "anuncio manual y voto en vivo efectivos en la sala");
+  else expect(s.mode.manualAnnouncement === true && s.mode.liveVotes !== true, "anuncio manual y voto secreto efectivos en la sala");
   softExpect(s.replicaConfig?.enabled === true && s.replicaConfig?.maxReplicas === 1, `REPLICA-${def.caseId}`,
     `la sala ${def.caseId} no recibió la réplica configurada en el torneo (replicaConfig=${JSON.stringify(s.replicaConfig ? { enabled: s.replicaConfig.enabled, maxReplicas: s.replicaConfig.maxReplicas } : null)})`);
   log({
@@ -1431,7 +1432,7 @@ async function fillNotesForMc(actor, round, mcIdx, chosenAlias) {
   if (sheet.method === "fms") {
     const cells = await ensureFmsRoundAndMc(actor, round, mcIdx);
     const count = await cells.count();
-    expect(count === 3 || count === 8, `${actor.alias}: cantidad de casillas FMS inesperada (${count})`);
+    expect([3, 4, 8].includes(count), `${actor.alias}: cantidad de casillas FMS inesperada (${count})`);
     for (let i = 0; i < count; i++) {
       const cellId = `${round}-${mcIdx}-${i}`;
       const value = chosen ? 3 : 1;
@@ -1501,7 +1502,7 @@ async function selectFreeChoiceAndCheckSuggestion(actor, pickAlias) {
   await waitFor(async () => (await confirm.innerText()).includes(label), `veredicto sugerido de ${actor.alias}: ${label}`);
 }
 
-async function confirmVoteAndCheckProgress(def, replica, votes, confirmed) {
+async function confirmVoteAndCheckProgress(def, replica, votes, confirmed, roundNumber) {
   const table = def.table;
   for (const key of table) {
     const actor = judgeActor(key);
@@ -1525,7 +1526,8 @@ async function confirmVoteAndCheckProgress(def, replica, votes, confirmed) {
         const s = other.state;
         if (!s || s.id !== ctx.battleId) continue;
         expect(s.preview === undefined, `antes del último voto ${other.key} no debe recibir vista previa`);
-        const hasResult = s.roundResults.some((r) => r.round === (replica ? 1 : 3) && (r.replica ?? 0) === (replica ? 1 : 0));
+        const expectedRound = roundNumber ?? (replica ? 1 : 3);
+        const hasResult = s.roundResults.some((r) => r.round === expectedRound && (r.replica ?? 0) === (replica ? 1 : 0));
         expect(!hasResult, `antes del último voto ${other.key} no debe recibir el resultado`);
       }
       const t = await getTournament(ctx.tournamentId);
@@ -1570,12 +1572,12 @@ async function confirmVoteAndCheckProgress(def, replica, votes, confirmed) {
   return confirmed;
 }
 
-async function voteAndAnnounce(def, { replica = false } = {}) {
+async function voteAndAnnounce(def, { replica = false, organizerFallback = def.caseId === "C1" && !replica, roundNumber } = {}) {
   const bid = ctx.battleId;
   const host = ctx.actors.host;
   const table = def.table;
   const votes = replica ? def.replica.votes : def.votes;
-  const roundNum = replica ? 1 : 3;
+  const roundNum = roundNumber ?? (replica ? 1 : 3);
   const replicaNo = replica ? 1 : 0;
   const targetAlias = replica ? def.replica.target : def.target;
   if (!replica && ["C1", "S1"].includes(def.caseId) && ctx.monitorPage) {
@@ -1584,7 +1586,7 @@ async function voteAndAnnounce(def, { replica = false } = {}) {
     if (!ctx.m04) ctx.m04 = { C1: [], S1: [] };
     ctx.m04[def.caseId].push(`0/${table.length}`);
   }
-  const confirmed = await confirmVoteAndCheckProgress(def, replica, votes, 0);
+  const confirmed = await confirmVoteAndCheckProgress(def, replica, votes, 0, roundNum);
   expect(confirmed === table.length, "todos los jueces activos confirmaron su voto");
 
   await waitState(host, (b) => b.id === bid && b.roundPhase === "voting" && b.preview !== undefined, "host recibe vista previa", 15000);
@@ -1605,7 +1607,6 @@ async function voteAndAnnounce(def, { replica = false } = {}) {
   }, ctx.tournamentId);
   expect(publicT && !publicT.phases[def.phaseIndex].battles[def.matchIndex].winnerId, "el público no ve avance antes del anuncio");
 
-  const organizerFallback = def.caseId === "C1" && !replica;
   if (organizerFallback) await m08HostFallback(host, bid, def);
   if (!organizerFallback) {
     const announce = host.page.getByRole("button", { name: "Veredicto anunciado", exact: true });
@@ -3818,8 +3819,233 @@ async function recoveryR4() {
   recordResult("R4", "PASA", `Reinicio real del API antes de la final (PID ${prePid}→${recoveryApiProcess.pid}): se conservan los finalistas A y C, la final en lobby (sin jueces, votos ni resultados) y las preferencias personales persistidas (Alba FMS+Compacta, Bruno FMS+Profesional, Cata Rondas ganadas, Dante Puntaje acumulado, Eva Voto libre). Al abrir la final ingresan los cinco jueces con sus métodos y diseños recuperados y sin preparación, notas ni votos heredados. La final se completa con A campeón único (3–2), tres eliminados y un único resultado con cinco votos en PostgreSQL.`);
 }
 
+async function openRecoveryEmission(run, label) {
+  const org = ctx.actors.organizer;
+  await gotoActor(org, `${WEB}/tournament`);
+  await org.page.evaluate(([id, token]) => sessionStorage.setItem(`tournament_admin_${id}`, token), [run.id, run.adminToken]);
+  await gotoActor(org, `${WEB}/tournament?id=${run.id}`);
+  await org.page.getByRole("heading", { name: "Semifinal", exact: true }).first().waitFor({ timeout: 20000 });
+  const details = org.page.locator("details").filter({ has: org.page.locator("summary", { hasText: "Pantalla pública · Proyección y streaming" }) }).first();
+  await details.waitFor({ state: "visible", timeout: 15000 });
+  if (!(await details.evaluate((el) => el.open))) await details.locator("summary").click();
+  const open = details.getByRole("button", { name: "Abrir consola", exact: true });
+  if (await open.count()) await open.click();
+  await details.getByRole("link", { name: /Abrir salida limpia/ }).waitFor({ state: "visible", timeout: 10000 });
+  const link = await details.getByRole("link", { name: /Abrir salida limpia/ }).getAttribute("href");
+  const url = new URL(link, WEB);
+  const hash = new URLSearchParams(url.hash.slice(1));
+  const key = hash.get("key");
+  const scope = hash.get("scope");
+  expect(!!key && scope === `tournament/${run.id}`, `${label}: enlace de lectura generado por la consola para el torneo correcto`);
+  const context = await ctx.browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  page.setDefaultTimeout(15000);
+  await page.goto(url.href, { waitUntil: "domcontentloaded" });
+  await waitFor(async () => (await page.locator("#screen").innerText().catch(() => "")).length > 0, `${label}: salida pública carga escena`, 12000);
+  return { context, page, url: url.href, key, scope, details };
+}
+
+async function recoveryR5() {
+  currentCase = "R5";
+  const rules = {
+    rounds: [
+      { format: "4×4", entries: 1, opening: "Primer MC" },
+      { format: "4×4", entries: 2, opening: "Alternar" },
+    ],
+    tie: { format: "4×4", entries: 1, opening: "Sorteo" },
+    limit: 0, manual: true, live: false, method: "fms",
+  };
+  const body = {
+    name: `Fase3 R5 rondas UI ${RUN_ID}`.slice(0, 100), bracketMode: "manual", type: "single_elimination",
+    capacity: 4, participants: ["A", "B", "C", "D"],
+    judgeTable: { seats: ["Alba"], exceptions: {}, rules },
+  };
+  const created = await http("POST", "/api/tournaments", body);
+  expect(created.status === 201, `R5: crear torneo por entradas (HTTP ${created.status})`);
+  const run = { id: created.data.tournament.id, adminToken: created.data.adminToken, label: "R5" };
+  addExtraRun(run.id, { label: "R5" });
+  const started = await startApiTournament(run);
+  const battleId = started.phases[0].battles[0].battleId;
+  const clients = await openTableBattleClients(run, battleId, { judges: ["Alba"], host: true });
+  const admin = clients.admin, host = clients.host, judge = clients.judges.Alba;
+  try {
+    await prepareJudgeSocket(judge, "fms");
+    await startBattleSocket(clients);
+    await advanceToPhase(host, (s) => s.status === "in_progress" && s.roundPhase === "mc1_turn" && s.currentRound === 1, "R5 R1 inicio MC1");
+    const firstId = admin.state.participants[0].userId;
+    expect(host.state.currentTurn === firstId, "R5: R1 abre el primer MC por la regla Primer MC");
+    await completeEntrySocket(host, (s) => s.roundPhase === "pause", "R5 R1 entrada MC1");
+    await nextPhaseSocket(host, (s) => s.roundPhase === "mc2_turn", "R5 R1 MC2");
+    await completeEntrySocket(host, (s) => s.roundPhase === "round_result", "R5 R1 entrada MC2");
+    await nextPhaseSocket(host, (s) => s.currentRound === 2 && s.roundPhase === "countdown", "R5 R2 cuenta previa");
+    const r2 = await advanceToPhase(host, (s) => s.currentRound === 2 && (s.roundPhase === "mc1_turn" || s.roundPhase === "mc2_turn"), "R5 R2 primer turno");
+    const openerId = r2.mode.coin?.opener;
+    const openerAlias = r2.participants.find((p) => p.userId === openerId)?.alias;
+    expect(openerAlias === "B", `R5: R2 «Alternar» abre con el segundo MC (vio ${openerAlias})`);
+    await completeEntrySocket(host, (s) => s.currentRound === 2 && s.roundPhase === "pause", "R5 R2 primera entrada");
+    const preState = admin.state;
+    const pid = (alias) => preState.participants.find((p) => p.alias === alias).userId;
+    expect(preState.currentRound === 2 && preState.roundPhase === "pause", "R5: pausa natural de R2 antes del reinicio");
+    expect(preState.mode.plan.rounds[1].entry.format === "4×4" && preState.mode.plan.rounds[1].entry.entries === 2 && preState.mode.plan.rounds[1].entry.opening === "Alternar",
+      "R5: ronda 2 conserva formato 4×4, dos entradas y apertura Alternar");
+    expect(preState.entriesRemaining[pid("A")] === 2 && preState.entriesRemaining[pid("B")] === 1, "R5: tras una entrada de B quedan A=2 y B=1");
+    expect(preState.mode.coin.opener === pid("B") && preState.judges[0]?.alias === "Alba", "R5: apertura R2 y juez Alba en la sala");
+    const judgeId = memberId(judge);
+    await markNotesSocket(judge, 1, 0, 2, 3);
+    await markNotesSocket(judge, 1, 1, 1, 1);
+    await waitFor(() => {
+      const saved = dbJurySaved(battleId);
+      return saved?.sheets?.[judgeId]?.notes?.["1-0-0"] === 3 && saved?.sheets?.[judgeId]?.notes?.["1-0-1"] === 3 && saved?.sheets?.[judgeId]?.notes?.["1-1-0"] === 1;
+    }, "R5: notas parciales FMS guardadas antes del reinicio", 6000);
+    const oldShot = await openRecoveryEmission(run, "R5 antigua");
+    const oldKey = oldShot.key, oldScope = oldShot.scope;
+    const preSession = { admin: admin.sessionId, host: host.sessionId, judge: judge.sessionId };
+    expect(!!preSession.admin && !!preSession.host && !!preSession.judge, "R5: sesiones capturadas");
+    const prePid = recoveryApiProcess.pid;
+    await restartRecoveryApi("R5-segunda-ronda");
+    expect((await http("POST", `/api/screen/${oldScope}`, { action: "read", key: oldKey })).status === 403, "R5: la salida anterior caduca al reiniciar el API");
+    const admin2 = await reconnectClient(battleId, preSession.admin, "Organizador");
+    const host2 = await reconnectClient(battleId, preSession.host, "Voz");
+    const judge2 = await reconnectClient(battleId, preSession.judge, "Alba");
+    await admin2.waitState((s) => s.recovery?.paused === true && s.currentRound === 2 && s.roundPhase === "pause", "R5: recuperada en pausa en R2", 9000);
+    expect(admin2.state.entriesRemaining[pid("A")] === 2 && admin2.state.entriesRemaining[pid("B")] === 1, "R5: entradas restantes conservadas tras reiniciar");
+    expect(admin2.state.mode.plan.rounds[1].entry.format === "4×4" && admin2.state.mode.coin.opener === pid("B"), "R5: ronda, formato y apertura conservados");
+    expect(judge2.state.judges?.[0]?.alias === "Alba" && judgeSheet(judge2)?.method === "fms", "R5: juez Alba y método FMS conservados");
+    expect(judgeSheet(judge2)?.notes?.["1-0-0"] === 3 && judgeSheet(judge2)?.notes?.["1-0-1"] === 3 && judgeSheet(judge2)?.notes?.["1-1-0"] === 1, "R5: notas parciales de la planilla conservadas");
+    await oldShot.context.close();
+    const newShot = await openRecoveryEmission(run, "R5 nueva");
+    expect(newShot.url !== oldShot.url, "R5: la consola reabierta desde la interfaz genera una salida nueva");
+    const newHash = new URLSearchParams(new URL(newShot.url).hash.slice(1));
+    expect(newHash.get("key") !== oldKey, "R5: la nueva salida usa una clave distinta");
+    const readNew = await http("POST", `/api/screen/${newShot.scope}`, { action: "read", key: newShot.key });
+    expect(readNew.status === 200 && readNew.data.scene === "break", "R5: nueva salida muestra la pausa de recuperación sin datos privados");
+    await resumeRecoveredBattle(admin2, "R5");
+    await admin2.waitState((s) => s.recovery?.paused !== true && s.roundPhase === "pause", "R5: reanudada por organizador", 6000);
+    await nextPhaseSocket(host2, (s) => ["mc1_turn", "mc2_turn"].includes(s.roundPhase), "R5: turno siguiente tras reanudar");
+    await waitFor(async () => /Ronda 2 \/ 2/i.test(await newShot.page.locator("#screen").innerText().catch(() => "")), "R5: nueva salida refleja R2 tras reanudar", 12000);
+    const headA = admin2.state.participants.find((p) => p.alias === "A").userId;
+    const headB = admin2.state.participants.find((p) => p.alias === "B").userId;
+    // Completar las celdas FMS restantes: 3 para A y 1 para B (rondas 1 y 2).
+    for (let r = 0; r <= 1; r++) for (let m = 0; m < 2; m++) {
+      const count = r === 0 ? 3 : 4;
+      for (let i = 0; i < count; i++) {
+        const cell = `${r}-${m}-${i}`;
+        const value = m === 0 ? 3 : 1;
+        if (judgeSheet(judge2)?.notes?.[cell] !== value) {
+          await answerJury(judge2, { action: "mark", cell, value }, {
+            waitState: (s) => judgeSheet(judge2)?.notes?.[cell] === value,
+            label: `R5 mark ${cell}`,
+          });
+        }
+      }
+    }
+    // Avanzar las tres entradas restantes hasta la votación.
+    for (let n = 0; n < 10 && host2.state.roundPhase !== "voting"; n++) {
+      if (host2.state.roundPhase === "pause") {
+        await nextPhaseSocket(host2, (s) => s.roundPhase !== "pause", "R5: siguiente turno");
+        if (host2.state.roundPhase === "voting") break;
+      }
+      await waitFor(() => host2.state?.roundPhase === "mc1_turn" || host2.state?.roundPhase === "mc2_turn", "R5: entrada activa", 9000);
+      const token = host2.state.phaseToken;
+      host2.emit("battle:complete_entry", {});
+      await waitFor(() => host2.state?.phaseToken !== token, "R5: entrada completada", 8000);
+    }
+    await host2.waitState((s) => s.roundPhase === "voting", "R5: votación tras completar R2", 9000);
+    await waitFor(() => {
+      const own = judgeSheet(judge2);
+      return own?.notes?.["0-0-0"] !== undefined && own?.notes?.["0-1-0"] !== undefined && own?.notes?.["1-0-3"] !== undefined && own?.notes?.["1-1-3"] !== undefined;
+    }, "R5: planilla FMS completa tras reanudar", 8000);
+    await answerJury(judge2, { action: "confirm", choice: headA }, { waitState: (s) => judgeSheet(judge2)?.vote === headA, label: "R5 voto" });
+    await host2.waitState((s) => s.preview === headA, "R5: vista previa del host");
+    await answerJury(host2, { action: "announce" }, { waitState: (s) => s.roundPhase === "round_result" && s.roundResults.length === 1, label: "R5 anuncio" });
+    await nextPhaseSocket(host2, (s) => s.status === "finished", "R5 fin");
+    await waitFor(async () => {
+      const tt = await getTournament(run.id);
+      return tt.phases[0].battles[0].winnerId === tt.participants.find((p) => p.alias === "A").userId;
+    }, "R5: ganador en el cuadro", 9000);
+    await waitFor(async () => /Resultado/i.test(await newShot.page.locator("#screen").innerText().catch(() => "")), "R5: salida nueva refleja el cierre", 12000);
+    await newShot.context.close();
+    closeClients({ admin: admin2, host: host2, judges: { Alba: judge2 } });
+    closeClients(clients);
+    log({ event: "R5", summary: `reinicio en R2 con una entrada confirmada y salida abierta: pid=${prePid}→${recoveryApiProcess.pid}; R2/4×4/2/A/Alternar y restos A=2,B=1, Alba/FMS y notas 3,3,1 conservados; enlace anterior 403 y nueva salida actualizada tras reanudar` });
+    recordResult("R5", "PASA", `Reinicio real del API en una copa adicional de rondas por entradas (PID ${prePid}→${recoveryApiProcess.pid}) durante la pausa posterior a una entrada confirmada de R2 y con salida pública abierta: se conservaron ronda 2, formato 4×4, dos entradas, apertura Alternar con B abriendo, entradas restantes A=2/B=1, juez Alba, método FMS y notas parciales 3,3,1. El enlace anterior quedó revocado (403); la consola reabierta desde la interfaz generó una clave nueva, mostró la pausa y tras reanudar el organizador reflejó R2; se completaron las entradas, la planilla, el voto, el anuncio y el cruce avanzó una sola vez.`);
+  } catch (error) {
+    closeClients(clients);
+    throw error;
+  }
+}
+
+async function recoveryR6() {
+  currentCase = "R6";
+  const run = await createApiTournament("R6", { capacity: 4, aliases: ["A", "B", "C", "D"], modeConfig: baseMode({ rounds: 1 }) });
+  const started = await startApiTournament(run, { table: { seats: ["Alba"], exceptions: {} } });
+  const battleId = started.phases[0].battles[0].battleId;
+  const clients = await openTableBattleClients(run, battleId, { judges: ["Alba"], host: true });
+  const admin = clients.admin, host = clients.host, judge = clients.judges.Alba;
+  let newShot;
+  try {
+    await prepareJudgeSocket(judge, "free");
+    await startBattleSocket(clients);
+    await advanceToPhase(host, (s) => s.status === "in_progress" && s.roundPhase === "mc1_turn", "R6 mc1_turn");
+    host.emit("battle:complete_entry", {});
+    await host.waitState((s) => s.roundPhase === "pause" || s.roundPhase === "mc2_turn", "R6 fin MC1");
+    if (host.state.roundPhase === "pause") await nextPhaseSocket(host, (s) => s.roundPhase === "mc2_turn", "R6 pause→mc2_turn");
+    host.emit("battle:complete_entry", {});
+    await host.waitState((s) => s.roundPhase === "voting", "R6 votación");
+    const targetId = admin.state.participants.find((p) => p.alias === "A").userId;
+    await answerJury(judge, { action: "confirm", choice: targetId }, { waitState: (s) => judgeSheet(judge)?.vote === targetId, label: "R6 voto" });
+    await host.waitState((s) => s.preview === targetId, "R6: anuncio pendiente con vista previa del host");
+    expect(host.state.roundPhase === "voting" && host.state.roundResults.length === 0, "R6: votos completos sin anunciar, sin resultado");
+    expect(dbCount("live_battle_round_results", battleId) === 0 && savedVoteCount(battleId) === 1, "R6: PostgreSQL conserva el voto y cero resultados");
+    const session = { admin: admin.sessionId, host: host.sessionId, judge: judge.sessionId };
+    const prePid = recoveryApiProcess.pid;
+    await restartRecoveryApi("R6-anuncio-pendiente");
+    const admin2 = await reconnectClient(battleId, session.admin, "Organizador");
+    const host2 = await reconnectClient(battleId, session.host, "Voz");
+    const judge2 = await reconnectClient(battleId, session.judge, "Alba");
+    await admin2.waitState((s) => s.recovery?.paused === true && s.roundPhase === "voting", "R6: recuperada en pausa con voto completo", 9000);
+    expect(judge2.state.preview === undefined && judge2.state.progress?.[0]?.voted === true, "R6: juez sin vista previa y con su voto conservado");
+    expect(host2.state.preview === targetId, "R6: vista previa solo en host mientras sigue pendiente");
+    newShot = await openRecoveryEmission(run, "R6 nueva");
+    const readPaused = await http("POST", `/api/screen/${newShot.scope}`, { action: "read", key: newShot.key });
+    expect(readPaused.status === 200 && readPaused.data.scene === "break" && !("winner" in readPaused.data), "R6: salida nueva en pausa sin vencedor ni resultado");
+    await resumeRecoveredBattle(admin2, "R6");
+    await host2.waitState((s) => s.recovery?.paused !== true && s.roundPhase === "voting" && s.preview === targetId, "R6: reanudada con anuncio pendiente", 7000);
+    const readResumed = await http("POST", `/api/screen/${newShot.scope}`, { action: "read", key: newShot.key });
+    expect(readResumed.status === 200 && !("winner" in readResumed.data) && readResumed.data.scene !== "result" && readResumed.data.scene !== "champion",
+      "R6: tras reanudar, la salida pública no tiene vencedor antes del anuncio");
+    expect(readResumed.data.scene === "waiting" && readResumed.data.votes === 1 && readResumed.data.total === 1, "R6: salida pública muestra espera 1/1 sin voto individual");
+    await answerJury(host2, { action: "announce" }, { label: "R6 announce", waitState: (s) => s.roundPhase === "round_result" && s.roundResults.length === 1 });
+    const readAnnounced = await http("POST", `/api/screen/${newShot.scope}`, { action: "read", key: newShot.key });
+    expect(readAnnounced.status === 200 && readAnnounced.data.scene !== "result" && !("winner" in readAnnounced.data), "R6: durante la cuadratura posterior al anuncio aún no se expone vencedor antes de cerrar el cruce");
+    await nextPhaseSocket(host2, (s) => s.status === "finished", "R6 fin");
+    await waitFor(async () => {
+      const tt = await getTournament(run.id);
+      return tt.status === "finished" && tt.winnerId === tt.participants.find((p) => p.alias === "A").userId;
+    }, "R6: cuadro con un único campeón", 9000);
+    await waitFor(async () => {
+      const res = await http("POST", `/api/screen/${newShot.scope}`, { action: "read", key: newShot.key });
+      return res.status === 200 && res.data.scene === "result" && res.data.winner === "A";
+    }, "R6: salida pública muestra vencedor A después del anuncio y cierre", 10000);
+    const finalRead = await http("POST", `/api/screen/${newShot.scope}`, { action: "read", key: newShot.key });
+    expect(finalRead.data.scene === "result" && finalRead.data.winner === "A" && Array.isArray(finalRead.data.scores), "R6: resultado público único A y marcador");
+    const tt = await getTournament(run.id);
+    expect(tt.winnerId === tt.participants.find((p) => p.alias === "A").userId && tt.phases.flatMap((p) => p.battles).filter((m) => m.winnerId).length === 1, "R6: una única clasificación en el cuadro");
+    expect(dbCount("live_battle_round_results", battleId) === 1 && savedVoteCount(battleId) === 1, "R6: PostgreSQL con un resultado y un voto");
+    await newShot.context.close();
+    closeClients({ admin: admin2, host: host2, judges: { Alba: judge2 } });
+    closeClients(clients);
+    log({ event: "R6", summary: `reinicio con todos los votos y anuncio pendiente: pid=${prePid}→${recoveryApiProcess.pid}; salida nueva en pausa y al reanudar sin vencedor; sólo después de anunciar/cerrar mostró A con un único resultado` });
+    recordResult("R6", "PASA", `Reinicio real del API con todos los votos confirmados y anuncio manual pendiente (PID ${prePid}→${recoveryApiProcess.pid}): el voto de Alba se conservó, el juez no recibió vista previa y el host sí. La emisión nueva se abrió desde la interfaz después del reinicio: durante la pausa mostró sólo «Pausa técnica»; al reanudar mostró espera 1/1 sin vencedor ni voto individual. Sólo tras el anuncio y el cierre del cruce apareció el vencedor público A con marcador, una única clasificación en el cuadro y un solo resultado/voto en PostgreSQL.`);
+  } catch (error) {
+    try { await newShot?.context.close(); } catch {}
+    closeClients(clients);
+    throw error;
+  }
+}
+
 async function runRecoveryScenario() {
-  const cases = [["R1", recoveryR1], ["R2", recoveryR2], ["R3", recoveryR3], ["R4", recoveryR4]];
+  const cases = [["R1", recoveryR1], ["R2", recoveryR2], ["R3", recoveryR3], ["R4", recoveryR4], ["R5", recoveryR5], ["R6", recoveryR6]];
   for (const [id, fn] of cases) {
     currentCase = id;
     try {
@@ -4075,6 +4301,20 @@ async function main() {
     }
     await launchAndPrepare();
     if (args.scenario === "main") await runMainScenario();
+    else if (args.scenario === "ui-public") {
+      const { runUiPublic } = require("./mission03-ui-public.cjs");
+      await runUiPublic({
+        ctx, args, WEB, API, ROOT, RUN_ID, EVIDENCE_DIR, SHOTS_DIR,
+        sleep, waitFor, expect, http, apiOk, getTournament, gotoActor, waitHydrated, fillField,
+        waitState, recordResult, log, screenshot, checkOverflow, beat,
+        openOrganizerRoom, ensureBattleExists, matchCard, joinJudgeViaCard, judgeActor,
+        assignMemberRole, chooseMethodAndCheckPreferences, markReady, ownSheet, juryPanel,
+        fillNotesForMc, voteAndAnnounce, assertPostMatch, participantIdOf, aliasOf,
+        layoutPressed, assertNoPrivacyViolations, softExpect, psql, validateId,
+        setCurrentCase: (value) => { currentCase = value; },
+        extraRun: (tournamentId, extra) => { ctx.extraRuns.push({ tournamentId, ...extra }); },
+      });
+    }
     else if (args.scenario === "recovery") await runRecoveryScenario();
     else await runEdgesScenario();
     if (ctx.softFailures.length) {
