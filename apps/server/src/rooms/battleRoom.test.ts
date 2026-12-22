@@ -1528,3 +1528,67 @@ it("aplica el margen solo a la batalla inicial y respeta el corte de 16×16", as
   expect(b.totalScores).toEqual({});
   expect(b.mode).toMatchObject({timePerTurn:30,entriesPerParticipant:2,votingSystem:"free_vote"});
 });
+
+it("mesa mixta: bloquea el inicio, aísla borradores y espera el anuncio",async()=>{
+  const manager=new BattleRoomManager();
+  const b=manager.createBattle({individual:true,rounds:1,manualAnnouncement:true,firstTurnParticipantId:"a",timePerTurn:30});
+  join(manager,b.id,"admin","admin","admin",manager.getAdminToken(b.id));
+  for(const id of ["a","b"]) join(manager,b.id,id,id,"participant");
+  for(const id of ["fms","free","wins","sum","j"]) join(manager,b.id,id,id,"judge");
+  const send=(id:string,data:Omit<import("@freestyle/shared").JuryAction,"type"|"revision">)=>
+    manager.juryAction(id,{type:"jury",revision:b.jury!.revision,...data});
+  expect(manager.startBattle("admin")).toHaveProperty("error");
+  for(const method of ["fms","free","wins","sum","free"] as const){
+    const id=method==="free"&&b.jury!.sheets.free?"j":method;
+    for(const ready of [false,true]) expect(await send(id,{action:"prepare",method,ready})).toBeUndefined();
+  }
+  expect(manager.startBattle("admin")).toHaveProperty("battle");
+  for(let i=0;i<4;i++) manager.nextPhase(b.id);
+  expect(b.roundPhase).toBe("voting");
+  expect(await send("fms",{action:"confirm",choice:"b"})).toBeTruthy();
+  for(const id of ["fms","sum","wins"]){
+    for(let i=0;i<(id==="fms"?5:1);i++) for(const mc of [0,1]){
+      expect(await send(id,{action:"mark",cell:[0,mc,i].join("-"),value:mc?0:1})).toBeUndefined();
+    }
+    expect(await send(id,{action:"confirm",choice:"b"})).toBeUndefined();
+  }
+  for(const id of ["free","j"]) await send(id,{action:"confirm",choice:"b"});
+  expect(await send("free",{action:"confirm",choice:"a"})).toBeTruthy();
+  expect(manager.nextPhase(b.id)).toHaveProperty("error");
+  expect(manager.stateFor(b,"admin").preview).toBe("a");
+  expect(manager.stateFor(b,"a").preview).toBeUndefined();
+  expect(JSON.stringify(manager.stateFor(b,"admin"))).not.toContain('"notes"');
+  expect(await send("a",{action:"announce"})).toBeTruthy();
+  expect(await send("admin",{action:"announce"})).toBeUndefined();
+  await manager.nextPhaseDurably(b.id);
+  expect(b.roundResults[0]).toMatchObject({winnerId:"a",scores:{a:3,b:2}});
+});
+
+it("muestra notas provisionales al público y exige voto libre al agotar réplicas",async()=>{
+  const manager=new BattleRoomManager();
+  const b=manager.createBattle({individual:true,liveVotes:true,rounds:1,firstTurnParticipantId:"a"});
+  join(manager,b.id,"admin","admin","admin",manager.getAdminToken(b.id));
+  for(const id of ["a","b"]) join(manager,b.id,id,id,"participant");
+  join(manager,b.id,"viewer","viewer","spectator");
+  join(manager,b.id,"judge","judge","judge");
+  manager.setReplicaConfig("admin",{enabled:true,maxReplicas:1,tieRange:0,mode:{...b.mode}});
+  const base={type:"jury",revision:b.jury!.revision} as const;
+  for(const ready of [false,true]) await manager.juryAction("judge",{...base,action:"prepare",method:"sum",ready});
+  manager.startBattle("admin");
+  for(let i=0;i<4;i++) manager.nextPhase(b.id);
+  for(const mc of [0,1]) await manager.juryAction("judge",{...base,action:"mark",cell:[0,mc,0].join("-"),value:8});
+  expect(manager.stateFor(b,"viewer").jury?.sheets.judge.notes["0-0-0"]).toBe(8);
+  expect(manager.stateFor(b,"a").jury?.sheets).toEqual({});
+  await manager.juryAction("judge",{...base,action:"confirm"});
+  expect(manager.isVotingComplete(b.id)).toBe(true);
+  manager.nextPhase(b.id);
+  expect(b.roundResults[0].judgeVotes[0].votedForId).toBe("@replica");
+  manager.nextPhase(b.id);
+  expect(b.jury?.sheets.judge).toEqual({method:"free",notes:{},ready:true});
+  for(let i=0;i<4;i++) manager.nextPhase(b.id);
+  const confirm={...base,revision:b.jury!.revision,action:"confirm"} as const;
+  expect(await manager.juryAction("judge",{...confirm,choice:"@replica"})).toBeTruthy();
+  expect(await manager.juryAction("judge",{...confirm,choice:"b"})).toBeUndefined();
+  manager.nextPhase(b.id);
+  expect(b.roundResults[1].winnerId).toBe("b");
+});

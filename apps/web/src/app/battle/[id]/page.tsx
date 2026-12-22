@@ -9,6 +9,7 @@ import { WordDisplay } from "@/components/WordDisplay";
 import { Timer } from "@/components/Timer";
 import { ScoreBoard } from "@/components/ScoreBoard";
 import { RubricPanel } from "@/components/RubricPanel";
+import { Jury } from "@/components/Jury";
 import { BattleLobby } from "@/components/BattleLobby";
 import { BattlePosterDialog } from "@/components/BattlePosterDialog";
 import { Alert, Button, ButtonLink, Panel, TextField } from "@/components/ui";
@@ -459,6 +460,8 @@ export default function BattlePage({ params }: { params: { id: string } }) {
         </a>
       )}
 
+      {battle?.jury && isLobby && <Jury key={battle.jury.revision} b={battle} id={currentUserId} config={handleConfigChange}
+        send={data=>socket?.emit("jury",{...data,revision:battle.jury?.revision})}/>}
       {/* LOBBY */}
       {isLobby && battle && (
         <BattleLobby
@@ -585,6 +588,8 @@ export default function BattlePage({ params }: { params: { id: string } }) {
             </Panel>
           )}
 
+          {battle?.jury && <Jury key={battle.jury.revision} b={battle} id={currentUserId} config={handleConfigChange}
+            send={data=>socket?.emit("jury",{...data,revision:battle.jury?.revision})}/>}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div className="lg:col-span-2">
               <ScoreBoard participants={participants} currentTurn={activeMcId} userId={currentUserId} showScores={showScores && !battle?.mode.plan} />
@@ -663,7 +668,7 @@ export default function BattlePage({ params }: { params: { id: string } }) {
                 </Panel>
               )}
 
-              {isJudge && battle?.mode.votingSystem === "free_vote" && phase === "voting" && !judgeVoted && mc1 && mc2 && (
+              {isJudge && !battle?.jury && battle?.mode.votingSystem === "free_vote" && phase === "voting" && !judgeVoted && mc1 && mc2 && (
                 <Panel className="space-y-3">
                   <p className="text-xs uppercase tracking-[0.2em] text-white/30">Voto libre — Elegí al ganador</p>
                   {canRequestTie(battle) && <Button variant="secondary" fullWidth onClick={()=>{
@@ -736,7 +741,7 @@ export default function BattlePage({ params }: { params: { id: string } }) {
               )}
 
               {/* ROUND RESULT */}
-              {phase === "round_result" && showScores && !(battle?.mode.plan && battle.mode.votingSystem==="free_vote" && battle.currentRound<battle.mode.rounds) && (
+              {phase === "round_result" && !battle?.jury && showScores && !(battle?.mode.plan && battle.mode.votingSystem==="free_vote" && battle.currentRound<battle.mode.rounds) && (
                 <div className="border border-white/8 animate-fade-in" style={{ background: "rgba(255,255,255,0.02)" }}>
                   <div className="px-4 py-3 border-b border-white/5">
                     <p className="text-xs font-semibold tracking-[0.25em] uppercase text-white/30">
@@ -810,6 +815,7 @@ export default function BattlePage({ params }: { params: { id: string } }) {
         </div>
       )}
 
+      {battle?.jury && battle.status==="finished" && <Jury b={battle} id={currentUserId} config={handleConfigChange} send={()=>{}}/>}
       {/* FINISHED */}
       {battle?.status === "finished" && (
         <div className="text-center py-20 space-y-8 animate-fade-in">
@@ -830,9 +836,9 @@ export default function BattlePage({ params }: { params: { id: string } }) {
                     className="font-battle font-black italic block mt-2"
                     style={{ fontSize: 80, color: "#f59e0b", lineHeight: 1 }}
                   >
-                    {battle.mode.plan ? battle.totalScores[p.userId] ?? 0 : p.roundsWon}
+                    {battle.mode.plan || battle.jury ? battle.totalScores[p.userId] ?? 0 : p.roundsWon}
                   </span>}
-                  {showScores && <span className="text-xs text-white/20 tracking-widest uppercase">{battle.mode.plan ? battle.mode.votingSystem==="free_vote"?"votos":"puntos" : "rondas"}</span>}
+                  {showScores && <span className="text-xs text-white/20 tracking-widest uppercase">{battle.mode.plan || battle.jury ? battle.mode.votingSystem==="free_vote"?"votos":"puntos" : "rondas"}</span>}
                 </div>
               ))}
             </div>

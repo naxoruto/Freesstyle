@@ -32,7 +32,7 @@ function RoundFields({r, change}: {r:RoundSpec; change:(r:RoundSpec)=>void}) {
 export function DuelSummary({plan,exhibition}:{plan:DuelPlan;exhibition?:boolean}) {
   return <div className="space-y-2 text-sm text-slate-200">
     {plan.rounds.map((r,i)=><p key={i}><b>R{i+1}</b> · {describeRound(r)}</p>)}
-    {!exhibition && <><p>{plan.criterion==="majority"?"Voto libre final · Mayoría absoluta":"Rúbrica por ronda · Puntos acumulados"}</p>
+    {!exhibition && <><p>{plan.criterion==="majority"?"Método por juez · Mayoría absoluta":"Rúbrica por ronda · Puntos acumulados"}</p>
     <p>{plan.limit ? "Réplicas · Máximo "+plan.limit+" · "+describeRound(plan.tie)+(plan.criterion==="points"?" · Diferencia ≤ "+plan.margin+" pts":""):"Sin réplicas"}</p></>}
   </div>;
 }
@@ -52,7 +52,7 @@ export function DuelEditor({value,onApply,exhibition}:{value:DuelPlan;onApply:(p
     {!exhibition && <div className="space-y-4 border-t border-white/20 pt-4">
       <h3 className="font-battle text-2xl uppercase">Veredicto y réplicas</h3>
       <div className="grid gap-2 sm:grid-cols-2">
-        <Button variant="option" aria-pressed={p.criterion==="majority"} onClick={()=>update({criterion:"majority"})}>Mayoría absoluta · voto libre al final</Button>
+        <Button variant="option" aria-pressed={p.criterion==="majority"} onClick={()=>update({criterion:"majority"})}>Mayoría absoluta · método por juez</Button>
         <Button variant="option" aria-pressed={p.criterion==="points"} onClick={()=>update({criterion:"points"})}>Por puntos · rúbrica por ronda</Button>
       </div>
       <label className="block">Máximo de réplicas

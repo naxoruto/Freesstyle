@@ -281,3 +281,33 @@ describe("active battle recovery preparation", () => {
     expect(await restored.submitRoomVoteDurably("admin-new", room.id, "mc1-active")).toHaveProperty("error");
   });
 });
+
+it("recupera el voto y la planilla sin publicar el veredicto manual",async()=>{
+  const manager=new BattleRoomManager();
+  const b=await manager.createBattleDurably({individual:true,manualAnnouncement:true,rounds:1,firstTurnParticipantId:"a"});
+  roomIds.push(b.id);
+  const roles={admin:"admin",a:"participant",b:"participant",judge:"judge"} as const;
+  for(const [id,role] of Object.entries(roles)){
+    manager.joinBattle(b.id,id,{id,name:id,alias:id,role},manager.getAdminToken(b.id));
+    await manager.persistSessionForSocket(id);
+  }
+  await manager.persistMemberRoles(b.id);
+  const base={type:"jury",revision:b.jury!.revision} as const;
+  for(const ready of [false,true]) await manager.juryAction("judge",{...base,action:"prepare",method:"sum",ready});
+  await manager.startBattleDurably("admin");
+  for(let i=0;i<4;i++) await manager.nextPhaseDurably(b.id);
+  for(const mc of [0,1]) await manager.juryAction("judge",{...base,action:"mark",cell:[0,mc,0].join("-"),value:mc});
+  expect(await manager.juryAction("judge",{...base,action:"confirm"})).toBeUndefined();
+  const restored=new BattleRoomManager();
+  await restored.loadActiveBattlesFromDb();
+  const room=restored.listBattles().find(x=>x.id===b.id)!;
+  for(const id of Object.keys(roles)) await restored.reconnectPersisted(b.id,manager.getSessionId(id)!,id);
+  expect(restored.stateFor(room,"judge").jury?.sheets.judge).toMatchObject({notes:{"0-0-0":0,"0-1-0":1},vote:"b"});
+  expect(restored.stateFor(room,"a").jury?.sheets).toEqual({});
+  expect(room.roundResults).toEqual([]);
+  expect(await restored.resumeBattleDurably("admin","restart_clock")).toHaveProperty("battle");
+  expect(restored.isVotingComplete(b.id)).toBe(false);
+  expect(await restored.juryAction("admin",{...base,action:"announce"})).toBeUndefined();
+  await restored.nextPhaseDurably(b.id);
+  expect(room.roundResults[0].winnerId).toBe("b");
+});

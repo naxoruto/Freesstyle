@@ -1,5 +1,9 @@
 # Cambios y prioridades
 
+## Jurado individual en 1vs1
+
+Las salas nuevas de la web con decisión por mayoría permiten preparar métodos individuales, editar y guardar planillas FMS o por rondas, confirmar un voto y resolver réplicas por voto libre. El voto es secreto por defecto y el anuncio automático o manual. La votación en vivo es opcional. El estado se conserva en el JSON de configuración de la sala y se filtra por destinatario. Se comprobó la recuperación del anuncio pendiente con PostgreSQL descartable. La rúbrica por puntos sigue como opción clásica independiente.
+
 ## Maqueta del recorrido del jurado
 
 Se añadió la [maqueta interactiva del jurado](propuestas/recorrido-jurado.html). Permite probar selección individual del método, preparación, planillas FMS y por rondas, voto libre, confirmación, espera, réplica y anuncio automático o manual. Usa datos simulados y guarda las notas localmente en el navegador. Es una propuesta de experiencia y no modifica las reglas ni la privacidad de la aplicación.

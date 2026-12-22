@@ -44,6 +44,9 @@ export interface DuelPlan {
 }
 
 export interface BattleModeConfig {
+  individual?: boolean;
+  liveVotes?: boolean;
+  manualAnnouncement?: boolean;
   plan?: DuelPlan;
   coin?: { winner?: string; opener?: string };
   mode: BattleMode;
@@ -82,7 +85,16 @@ export interface BattleRoundResult {
   judgeVotes: { judgeId: string; judgeName: string; votedForId?: string }[];
 }
 
+export type Method = "free" | "fms" | "wins" | "sum";
+export interface Sheet {
+  method: Method; ready: boolean; notes: Record<string,number>; vote?: string;
+}
+export type JuryAction = { type:"jury"; action:"prepare"|"mark"|"confirm"|"announce";
+  method?:Method; ready?:boolean; cell?:string; value?:number|null; choice?:string; revision:string };
 export interface Battle {
+  jury?: { sheets:Record<string,Sheet>; revision:string; released?:boolean };
+  progress?: { id:string; ready:boolean; voted:boolean }[];
+  preview?: string;
   recovery?: { paused: true; issue?: string };
   id: string; mode: BattleModeConfig; status: BattleStatus; participants: Participant[];
   judges: { id: string; alias: string }[]; spectators: { id: string; alias: string }[]; members: RoomMember[]; currentRound: number; roundPhase: RoundPhase; currentTurn: string;
@@ -185,6 +197,7 @@ export type ServerEvent =
   | { type: "room:left"; userId: string };
 
 export type ClientEvent =
+  | JuryAction
   | { type: "battle:join"; battleId: string; user: { id: string; name: string; alias: string; role?: UserRole }; adminToken?: string; inviteToken?: string }
   | { type: "battle:leave" }
   | { type: "battle:start" }

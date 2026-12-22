@@ -9,7 +9,7 @@ import { prisma } from "../db/prisma";
 function serializeBattle(battle: Battle): Prisma.LiveBattleCreateInput {
   return {
     id: battle.id,
-    modeConfig: battle.mode as unknown as Prisma.JsonObject,
+    modeConfig: { ...battle.mode, savedJury:battle.jury } as unknown as Prisma.JsonObject,
     status: battle.status,
     currentRound: battle.currentRound,
     roundPhase: battle.roundPhase,
@@ -34,7 +34,7 @@ function serializeBattleUpdate(snapshot: Battle): Prisma.LiveBattleUpdateInput {
   return {
     phaseToken: snapshot.phaseToken ?? null,
     phaseDeadline: snapshot.phaseDeadline ? new Date(snapshot.phaseDeadline) : null,
-    modeConfig: snapshot.mode as unknown as Prisma.JsonObject,
+    modeConfig: { ...snapshot.mode, savedJury:snapshot.jury } as unknown as Prisma.JsonObject,
     status: snapshot.status,
     currentRound: snapshot.currentRound,
     roundPhase: snapshot.roundPhase,
@@ -100,9 +100,11 @@ function deserializeBattle(
     memberMap.set(adminId, member);
   }
 
+  const {savedJury, ...mode}=row.modeConfig as BattleModeConfig & {savedJury?:Battle["jury"]};
   return {
     id: row.id,
-    mode: row.modeConfig as BattleModeConfig,
+    jury:savedJury,
+    mode,
     status: row.status as Battle["status"],
     currentRound: row.currentRound,
     roundPhase: row.roundPhase as Battle["roundPhase"],

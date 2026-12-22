@@ -37,7 +37,7 @@ export function duelMode(base: BattleModeConfig, plan: DuelPlan, index = 0, tie 
 }
 
 export function canRequestTie(b: Battle) {
-  return !!b.mode.plan && !b.mode.exhibition && b.currentRound === b.mode.rounds &&
+  return (!!b.mode.plan || !!b.jury) && !b.mode.exhibition && b.currentRound === b.mode.rounds &&
     !!b.replicaConfig?.enabled && b.replicaCount < b.replicaConfig.maxReplicas;
 }
 
@@ -46,4 +46,35 @@ export function needsTie(b: Battle) {
   const [a,c] = b.participants.map(p=>b.totalScores[p.userId] ?? 0);
   return b.mode.votingSystem === "free_vote" ? Math.max(a,c) <= b.judges.length / 2
     : Math.abs(a-c) <= b.replicaConfig!.tieRange;
+}
+
+import type { Sheet } from "./types";
+
+export function width(b:Battle, round:number, method:Sheet["method"]) {
+  if (method !== "fms") return 1;
+  const m=b.mode, r=m.plan?.rounds[round];
+  if (r) return 2+(r.exchange===16 ? 12 : r.entries*r.exchange/4);
+  return 2+(m.timerMode==="manual" ? m.entriesPerParticipant*(m.format==="8x8"?2:1)
+    : Math.ceil(m.timePerTurn/10)*(m.turnStructure==="round_trip"?2:1));
+}
+
+export function evaluate(b:Battle, sheet:Sheet) {
+  const totals=[0,0];
+  let missing=0;
+  const rounds=Array.from({length:b.mode.rounds},(_,r)=>{
+    const scores=[0,1].map(mc=>{
+      let sum=0;
+      for(let i=0;i<width(b,r,sheet.method);i++){
+        const n=sheet.notes[[r,mc,i].join("-")];
+        if(n===undefined) missing++;
+        else sum+=n;
+      }
+      return sum;
+    });
+    scores.forEach((n,i)=>totals[i]+=sheet.method==="wins"?Number(n>scores[1-i]):n);
+    return scores;
+  });
+  const choice=totals[0]===totals[1]? (canRequestTie(b)?"@replica":undefined)
+    : b.participants[Number(totals[1]>totals[0])]?.userId;
+  return {rounds,totals,missing,choice:missing?undefined:choice};
 }

@@ -20,6 +20,10 @@ export function isSocketPayloadValid(event: string, payload: unknown): boolean {
   if (payload !== undefined && !plain(payload)) return false;
   const value = plain(payload) ? payload : {};
   switch (event) {
+    case "jury": return text(value.revision) && (
+      (value.action==="prepare" && text(value.method) && ["free","fms","wins","sum"].includes(value.method) && typeof value.ready==="boolean") ||
+      (value.action==="mark" && text(value.cell) && (value.value===null || typeof value.value==="number")) ||
+      (value.action==="confirm" && optionalText(value.choice)) || value.action==="announce");
     case "battle:leave": case "battle:start": case "battle:complete_entry": return true;
     case "battle:join": return text(value.battleId) && plain(value.user) && text(value.user.id) && text(value.user.alias) && text(value.user.name)
       && (value.user.role === undefined || roles.has(String(value.user.role))) && optionalText(value.adminToken) && optionalText(value.inviteToken);

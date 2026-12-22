@@ -1,3 +1,4 @@
+import { act, view, resetJury, tally } from "./jury";
 import { validPlan, duelMode, canRequestTie, needsTie } from "@freestyle/shared";
 import { v4 as uuid } from "uuid";
 import { randomBytes } from "node:crypto";
@@ -98,6 +99,7 @@ export class BattleRoomManager {
       createdAt: new Date().toISOString(),
     };
     if (battleMode.plan) this.applyPlan(battle, battleMode);
+    resetJury(battle);
     this.battles.set(id, battle);
     this.adminTokens.set(id, uuid());
     this.battleAdmins.set(id, new Set());
@@ -523,6 +525,7 @@ export class BattleRoomManager {
       }
     }
 
+    if(battle.jury && battle.judges.some(j=>!battle.jury!.sheets[j.id]?.ready)) return {error:"Faltan jueces por confirmar"};
     const adminCount = this.battleAdmins.get(battle.id)?.size ?? 0;
     const hasController = adminCount > 0 || Boolean(battle.hostId);
     if (battle.mode.liveControlEnabled && battle.mode.timerMode === "manual" && !hasController) {
@@ -705,7 +708,7 @@ export class BattleRoomManager {
     if (!battle || (battle.status !== "in_progress" && battle.status !== "replica")) return { error: "Batalla no encontrada" };
     if (this.isRecoveryPaused(battleId)) return { error: "La batalla está pausada para recuperación" };
 
-    if (!isAuto && !battle.mode.liveControlEnabled && expectedToken) {
+    if (!isAuto && !battle.mode.liveControlEnabled && expectedToken && !(battle.jury && battle.roundPhase==="round_result")) {
       return { error: "El control en vivo está desactivado. La batalla avanza automáticamente." };
     }
 
@@ -748,8 +751,8 @@ export class BattleRoomManager {
       case "mc2_turn": {
         const sequence = this.getTurnSequence(battle);
         if (battle.turnSequenceIndex >= sequence.length - 1) {
-          if (battle.mode.exhibition || (battle.mode.plan?.criterion === "majority" && battle.currentRound < battle.mode.rounds)) {
-            if (battle.mode.plan) this.recordRoundResult(battle, {}, undefined, []);
+          if (battle.mode.exhibition || (!!battle.jury && battle.currentRound < battle.mode.rounds) || (battle.mode.plan?.criterion === "majority" && battle.currentRound < battle.mode.rounds)) {
+            if (battle.mode.plan || battle.jury) this.recordRoundResult(battle, {}, undefined, []);
             battle.roundPhase = "round_result";
             battle.currentTurn = "";
             return { battle, phase: "round_result", phaseToken: newToken };
@@ -776,6 +779,16 @@ export class BattleRoomManager {
         return { battle, phase: battle.roundPhase, participantId, timeRemaining: battle.timeRemaining, phaseToken: newToken };
       }
       case "voting": {
+        if(battle.jury){
+          if(!battle.jury.released) return {error:"Esperando el veredicto"};
+          const {scores,winnerId,judgeVotes}=tally(battle);
+          battle.totalScores=scores;
+          this.recordRoundResult(battle,scores,winnerId,judgeVotes);
+          const winner=battle.participants.find(p=>p.userId===winnerId);
+          if(winner) winner.roundsWon++;
+          battle.roundPhase="round_result";
+          return {battle,phase:"round_result",phaseToken:newToken,scores,rubricVotes:[]};
+        }
         if (battle.mode.votingSystem === "room_vote") {
           const voteKey = this.roomVoteKey(battle);
           const roundVotes = this.roomVotes.get(voteKey) ?? [];
@@ -865,7 +878,13 @@ export class BattleRoomManager {
           if (this.shouldStartReplica(battle)) {
             battle.replicaCount++;
             if (battle.mode.plan) battle.totalScores = {};
+            const previous=battle.mode;
             battle.mode = { ...battle.replicaConfig!.mode };
+            if(battle.jury){
+              battle.totalScores={};
+              battle.mode={...battle.mode, rounds:1, votingSystem:"free_vote", liveVotes:previous.liveVotes, manualAnnouncement:previous.manualAnnouncement,liveControlEnabled:true};
+              battle.jury={revision:uuid(),sheets:Object.fromEntries(battle.judges.map(j=>[j.id,{method:"free",ready:true,notes:{}}]))};
+            }
             if (battle.mode.plan) battle.mode.coin = {};
             battle.status = "replica";
             battle.currentRound = 1;
@@ -957,9 +976,11 @@ export class BattleRoomManager {
   setMode(socketId: string, mode: BattleModeConfig): Battle | null {
     const battle = this.findBattleBySocket(socketId);
     if (!battle || battle.status !== "lobby" || !this.isAdmin(socketId, battle)) return null;
+    mode.individual=battle.mode.individual;
     if (mode.plan) {
       if (!validPlan(mode.plan)) return null;
       this.applyPlan(battle, mode);
+      resetJury(battle);
       this.syncBattleToDb(battle);
       return battle;
     }
@@ -975,6 +996,7 @@ export class BattleRoomManager {
       liveControlEnabled: mode.liveControlEnabled ?? true,
       format: mode.format ?? battle.mode.format,
     };
+    resetJury(battle);
     this.syncBattleToDb(battle);
     return battle;
   }
@@ -983,6 +1005,7 @@ export class BattleRoomManager {
     const battle = this.findBattleBySocket(socketId);
     if (!battle || battle.status !== "lobby" || !this.isAdmin(socketId, battle)) return null;
     if (battle.mode.plan || config.maxReplicas < 1 || config.maxReplicas > 5 || config.tieRange < 0 || config.tieRange > 100) return null;
+    resetJury(battle);
     battle.replicaConfig = { ...config, mode: { ...config.mode } };
     this.syncBattleToDb(battle);
     return battle;
@@ -1286,7 +1309,7 @@ export class BattleRoomManager {
   submitFreeVote(battleId: string, judgeId: string, votedForId: string): { battle: Battle; allVoted: boolean } | { error: string } {
     if (this.isRecoveryPaused(battleId)) return { error: "La batalla está pausada para recuperación" };
     const battle = this.battles.get(battleId.toLowerCase());
-    if (!battle || battle.mode.votingSystem !== "free_vote" || battle.roundPhase !== "voting") {
+    if (!battle || battle.jury || battle.mode.votingSystem !== "free_vote" || battle.roundPhase !== "voting") {
       return { error: "No corresponde votar con voto libre" };
     }
     if (!battle.judges.some(judge => judge.id === judgeId)) return { error: "No eres juez" };
@@ -1381,9 +1404,23 @@ export class BattleRoomManager {
     return connectedVoters.length > 0 && connectedVoters.every(userId => votes.some(vote => vote.voterId === userId));
   }
 
+  stateFor(b:Battle,socketId:string){
+    const user=this.sockets.get(socketId);
+    return view(b,user?.battleId===b.id?user.identity.userId:undefined);
+  }
+
+  async juryAction(socketId:string,event:import("@freestyle/shared").JuryAction){
+    const b=this.findBattleBySocket(socketId);
+    if(!b) return "Sala no encontrada";
+    const error=act(b,this.sockets.get(socketId)!.identity.userId,event);
+    if(error) return error;
+    await this.persistence.update(b);
+  }
+
   isVotingComplete(battleId: string): boolean {
     const battle = this.battles.get(battleId.toLowerCase());
     if (!battle || battle.roundPhase !== "voting" || this.isRecoveryPaused(battleId)) return false;
+    if(battle.jury) return !!battle.jury.released;
     if (battle.mode.votingSystem === "room_vote") return this.isRoomVoteComplete(battleId);
     const key = this.roundVoteKey(battle);
     const votes = battle.mode.votingSystem === "rubrica" ? this.rubricVotes.get(key) : battle.mode.votingSystem === "patron" ? this.patronExtraVotes.get(key) : this.freeVotes.get(key);
@@ -1693,7 +1730,7 @@ export class BattleRoomManager {
   private shouldStartReplica(battle: Battle): boolean {
     const config = battle.replicaConfig;
     if (battle.mode.exhibition) return false;
-    if (battle.mode.plan) return needsTie(battle);
+    if (battle.mode.plan || battle.jury) return needsTie(battle);
     if (!config?.enabled || battle.replicaCount >= config.maxReplicas) return false;
     const [mc1, mc2] = battle.participants;
     if (!mc1 || !mc2) return false;

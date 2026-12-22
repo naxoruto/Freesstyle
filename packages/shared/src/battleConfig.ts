@@ -284,13 +284,13 @@ export const BATTLE_PRESETS: Record<BattlePresetId, BattlePreset> = {
   variado: {
     id: "variado",
     name: "Variado",
-    summary: "3 rondas · alterna libre y con concepto · rúbrica",
+    summary: "3 rondas · alterna libre y con concepto",
     config: normalizeConfig({ rounds: 3, timePerTurn: 60, votingSystem: "rubrica" }, "variado"),
   },
   por_entradas: {
     id: "por_entradas",
     name: "Por entradas",
-    summary: "4x4 · 4 entradas por MC · se puntúa cada entrada",
+    summary: "4x4 · 4 entradas por MC",
     config: normalizeConfig({ format: "4x4", rounds: 2, votingSystem: "patron" }, "clasico"),
   },
 };

@@ -135,14 +135,14 @@ export function BattleModeSelector({ value, onChange, disabled }: Props) {
         </div>
       </div>
 
-      <div>
+      {!value.individual && <div>
         <p className="text-xs text-gray-400 uppercase tracking-widest mb-2">Sistema de votación</p>
         <div className="grid grid-cols-3 gap-2">
           <Button variant="option" size="sm" aria-pressed={value.votingSystem !== "patron" && value.votingSystem !== "free_vote"} onClick={() => set({ votingSystem: "rubrica" })}>Rúbrica</Button>
           <Button variant="option" size="sm" aria-pressed={value.votingSystem === "patron"} onClick={() => set({ votingSystem: "patron", timerMode: "manual" })}>Por patrón</Button>
           <Button variant="option" size="sm" aria-pressed={value.votingSystem === "free_vote"} onClick={() => set({ votingSystem: "free_vote" })}>Voto libre</Button>
         </div>
-      </div>
+      </div>}
 
       {/* Tiempo por turno */}
       {timerMode === "countdown" && <div>

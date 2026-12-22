@@ -100,11 +100,17 @@ async function persistRolesOrBlock(battleId: string): Promise<boolean> {
   }
 }
 
+function broadcast(b:import("@freestyle/shared").Battle){
+  for(const id of io.sockets.adapter.rooms.get(b.id)??[]){
+    io.sockets.sockets.get(id)?.emit("battle:state",battleManager.stateFor(b,id));
+  }
+}
+
 battleManager.onSessionCleanup = (battleId) => {
   enqueueRoomTask(battleId, () => {
     if (blockedBattles.has(battleId)) return;
     const battle = battleManager.listBattles().find(b => b.id === battleId);
-    if (battle) io.to(battleId).emit("battle:state", battle);
+    if (battle) broadcast(battle);
   });
 };
 
@@ -400,7 +406,7 @@ async function advanceAndBroadcast(battleId: string, expectedToken?: string, isA
   if (blockedBattles.has(battleId.toLowerCase())) return;
   if ("error" in phase) return;
 
-  io.to(battleId).emit("battle:state", phase.battle);
+  broadcast(phase.battle);
 
   if (phase.battle.status === "finished") {
     const finalScores = Object.entries(phase.battle.totalScores).sort(([, left], [, right]) => right - left);
@@ -427,7 +433,7 @@ async function advanceAndBroadcast(battleId: string, expectedToken?: string, isA
   // Emit round_result with rubric data when available
   if (phase.phase === "round_result" && phase.rubricVotes && phase.scores) {
     const sortedScores = Object.entries(phase.scores).sort(([, left], [, right]) => right - left);
-    const winnerId = phase.battle.mode.plan ? phase.battle.roundResults.at(-1)?.winnerId : sortedScores.length >= 2 && sortedScores[0][1] !== sortedScores[1][1] ? sortedScores[0][0] : undefined;
+    const winnerId = phase.battle.mode.plan || phase.battle.jury ? phase.battle.roundResults.at(-1)?.winnerId : sortedScores.length >= 2 && sortedScores[0][1] !== sortedScores[1][1] ? sortedScores[0][0] : undefined;
     io.to(battleId).emit("battle:round_result", {
       round: phase.battle.currentRound,
       winnerId,
@@ -451,7 +457,7 @@ function scheduleCurrentPhase(battle: import("@freestyle/shared").Battle): void 
           (battle.phaseDeadline && Date.parse(battle.phaseDeadline) <= Date.now())) return;
       try { await battleManager.rotateWord(battle); }
       catch { blockBattle(battleId,"No se pudo guardar la palabra"); return; }
-      io.to(battleId).emit("battle:state",battle);
+      broadcast(battle);
       rotate();
     }), interval);
     rotate();
@@ -508,7 +514,7 @@ io.on("connection", (socket) => {
       if (result && !blockedBattles.has(result.battleId)) {
         const battle = battleManager.listBattles().find(b => b.id === result.battleId);
         if (battle) {
-          io.to(result.battleId).emit("battle:state", battle);
+          broadcast(battle);
           if (battleManager.isRoomVoteComplete(result.battleId)) await advanceAndBroadcast(result.battleId);
         }
       }
@@ -516,12 +522,26 @@ io.on("connection", (socket) => {
   });
 
   const handleEvent = async (event: ClientEvent): Promise<void> => {
+    const currentRoom=battleManager.findBattleBySocket(socket.id);
+    if(currentRoom?.jury && event.type.startsWith("judge:")) return;
     switch (event.type) {
+      case "jury": {
+        if(!currentRoom) return;
+        try {
+          const error=await battleManager.juryAction(socket.id,event);
+          if(error) { socket.emit("battle:error",{message:error}); return; }
+          if(battleManager.isVotingComplete(currentRoom.id)) await advanceAndBroadcast(currentRoom.id,currentRoom.phaseToken,true);
+          else broadcast(currentRoom);
+        } catch { blockBattle(currentRoom.id,"No se pudo guardar la votación"); }
+        break;
+      }
       case "battle:join": {
         const cookieToken = parseCookies(socket.handshake.headers.cookie)[`battle_admin_${event.battleId.toLowerCase()}`];
         const adminToken = cookieToken ?? event.adminToken;
         const requestedRole: "admin" | undefined = adminToken ? "admin" : event.user.role === "admin" ? "admin" : undefined;
-        const joiningUser = { ...event.user, role: requestedRole };
+        if(currentRoom) return;
+        const individual=battleManager.listBattles().find(b=>b.id===event.battleId.toLowerCase())?.mode.individual;
+        const joiningUser = { ...event.user, id:individual?crypto.randomUUID():event.user.id, role: requestedRole };
         const joinError = battleManager.getJoinError(event.battleId, joiningUser, adminToken, event.inviteToken);
         if (joinError) { socket.emit("battle:error", { message: joinError }); return; }
         if (battleManager.hasMember(event.battleId, joiningUser.id)) { socket.emit("battle:error", { message: "Esta identidad ya está en la sala; vuelve a conectarte con tu sesión." }); return; }
@@ -543,9 +563,9 @@ io.on("connection", (socket) => {
           socket.emit("battle:error", { message: "No se pudo guardar la sesión. Inténtalo más tarde." });
           return;
         }
-        socket.join(event.battleId);
+        socket.join(battle.id);
         startHeartbeat();
-        io.to(event.battleId).emit("battle:state", battle);
+        broadcast(battle);
         if (sessionId) socket.emit("battle:session", { sessionId });
         const member = battleManager.getSocketMember(socket.id);
         if (member) socket.emit("room:joined", member);
@@ -561,7 +581,7 @@ io.on("connection", (socket) => {
         }
         const battle = battleManager.leaveRoom(socket.id);
         stopHeartbeat();
-        if (battle && await persistRolesOrBlock(battle.id)) { socket.leave(battle.id); io.to(battle.id).emit("battle:state", battle); }
+        if (battle && await persistRolesOrBlock(battle.id)) { socket.leave(battle.id); broadcast(battle); }
         break;
       }
 
@@ -578,7 +598,7 @@ io.on("connection", (socket) => {
         if ("error" in result) { socket.emit("battle:error", { message: result.error }); return; }
 
         const battle = result.battle;
-        io.to(battle.id).emit("battle:state", battle);
+        broadcast(battle);
         console.log(`🚀 Batalla ${battle.id} iniciada`);
 
         if (battle.mode.plan) break;
@@ -602,7 +622,7 @@ io.on("connection", (socket) => {
         try {
           const b = await battleManager.coin(socket.id,event.action,event.phaseToken);
           if (!b) return;
-          io.to(b.id).emit("battle:state",b);
+          broadcast(b);
           if (b.mode.coin?.opener) {
             io.to(b.id).emit("battle:phase",{ phase:"countdown", phaseToken:b.phaseToken, timeRemaining:4 });
             scheduleCurrentPhase(b);
@@ -627,7 +647,7 @@ io.on("connection", (socket) => {
           const result = await battleManager.resumeBattleDurably(socket.id, event.action);
           if ("error" in result) { socket.emit("battle:error", { message: result.error }); return; }
           if (blockedBattles.has(room.id)) return;
-          io.to(room.id).emit("battle:state", result.battle);
+          broadcast(result.battle);
           io.to(room.id).emit("battle:phase", { phase: room.roundPhase, participantId: room.currentTurn, timeRemaining: room.timeRemaining, phaseToken: room.phaseToken });
           scheduleCurrentPhase(room);
           if (battleManager.isVotingComplete(room.id)) await advanceAndBroadcast(room.id, room.phaseToken, true);
@@ -641,7 +661,7 @@ io.on("connection", (socket) => {
       case "battle:set_mode": {
         const battle = battleManager.setMode(socket.id, event.mode);
         if (!battle) { socket.emit("battle:error", { message: "No se pudo actualizar la configuración" }); return; }
-        io.to(battle.id).emit("battle:state", battle);
+        broadcast(battle);
         break;
       }
 
@@ -649,7 +669,7 @@ io.on("connection", (socket) => {
         const battle = battleManager.transferHost(socket.id, event.targetUserId);
         if (!battle) { socket.emit("battle:error", { message: "No se pudo transferir el rol de host" }); return; }
         if (!await persistRolesOrBlock(battle.id)) return;
-        io.to(battle.id).emit("battle:state", battle);
+        broadcast(battle);
         break;
       }
 
@@ -657,14 +677,14 @@ io.on("connection", (socket) => {
         const result = battleManager.changeRole(socket.id, event.targetUserId, event.newRole);
         if ("error" in result) { socket.emit("battle:error", { message: result.error }); return; }
         if (!await persistRolesOrBlock(result.id)) return;
-        io.to(result.id).emit("battle:state", result);
+        broadcast(result);
         break;
       }
 
       case "battle:set_replica": {
         const battle = battleManager.setReplicaConfig(socket.id, event.config);
         if (!battle) { socket.emit("battle:error", { message: "No se pudo configurar la réplica" }); return; }
-        io.to(battle.id).emit("battle:state", battle);
+        broadcast(battle);
         break;
       }
 
@@ -678,7 +698,7 @@ io.on("connection", (socket) => {
         socket.emit("battle:session", { sessionId: result.sessionId });
         const member = battleManager.getSocketMember(socket.id);
         if (member) socket.emit("room:joined", member);
-        io.to(result.battle.id).emit("battle:state", result.battle);
+        broadcast(result.battle);
         break;
       }
 
@@ -687,7 +707,7 @@ io.on("connection", (socket) => {
         try {
           const result = await battleManager.setLocalParticipant(socket.id, event.slot, event.alias, event.expectedUserId);
           if ("error" in result) { socket.emit("battle:error", { message: result.error }); return; }
-          io.to(result.battle.id).emit("battle:state", result.battle);
+          broadcast(result.battle);
         } catch (error) {
           console.error("No se pudo guardar el MC presencial", error);
           if (room) blockBattle(room.id, "No se pudo guardar el MC presencial. Vuelve a entrar cuando se restablezca el servicio.");
@@ -707,7 +727,7 @@ io.on("connection", (socket) => {
         if (room && blockedBattles.has(room.id)) return;
         if ("error" in result) { socket.emit("battle:error", { message: result.error }); return; }
         if (result.shouldAdvance) await advanceAndBroadcast(result.battle.id);
-        else io.to(result.battle.id).emit("battle:state", result.battle);
+        else broadcast(result.battle);
         break;
       }
 
@@ -715,7 +735,7 @@ io.on("connection", (socket) => {
         const result = battleManager.revokeRole(socket.id, event.targetUserId, event.role);
         if ("error" in result) { socket.emit("battle:error", { message: result.error }); return; }
         if (!await persistRolesOrBlock(result.id)) return;
-        io.to(result.id).emit("battle:state", result);
+        broadcast(result);
         break;
       }
 
@@ -723,7 +743,7 @@ io.on("connection", (socket) => {
         const result = battleManager.grantAdmin(socket.id, event.targetUserId);
         if ("error" in result) { socket.emit("battle:error", { message: result.error }); return; }
         if (!await persistRolesOrBlock(result.id)) return;
-        io.to(result.id).emit("battle:state", result);
+        broadcast(result);
         break;
       }
 
@@ -731,7 +751,7 @@ io.on("connection", (socket) => {
         const result = battleManager.transferAdmin(socket.id, event.targetUserId);
         if ("error" in result) { socket.emit("battle:error", { message: result.error }); return; }
         if (!await persistRolesOrBlock(result.id)) return;
-        io.to(result.id).emit("battle:state", result);
+        broadcast(result);
         break;
       }
 
@@ -739,7 +759,7 @@ io.on("connection", (socket) => {
         const result = battleManager.revokeAdmin(socket.id, event.targetUserId);
         if ("error" in result) { socket.emit("battle:error", { message: result.error }); return; }
         if (!await persistRolesOrBlock(result.id)) return;
-        io.to(result.id).emit("battle:state", result);
+        broadcast(result);
         break;
       }
 
@@ -762,7 +782,7 @@ io.on("connection", (socket) => {
         }
         if (blockedBattles.has(event.battleId.toLowerCase())) return;
         if ("error" in result) { socket.emit("battle:error", { message: result.error }); return; }
-        io.to(result.battle.id).emit("battle:state", result.battle);
+        broadcast(result.battle);
         if (result.allVoted) {
           io.to(result.battle.id).emit("battle:phase", { phase: result.battle.roundPhase, phaseToken: result.battle.phaseToken, timeRemaining: result.battle.timeRemaining });
           if (result.battle.roundPhase === "pause") {
@@ -786,7 +806,7 @@ io.on("connection", (socket) => {
         if (blockedBattles.has(event.battleId.toLowerCase())) return;
         if ("error" in result) { socket.emit("battle:error", { message: result.error }); return; }
         if (result.allVoted) await advanceAndBroadcast(result.battle.id);
-        else io.to(result.battle.id).emit("battle:state", result.battle);
+        else broadcast(result.battle);
         break;
       }
 
@@ -803,7 +823,7 @@ io.on("connection", (socket) => {
         if (blockedBattles.has(event.battleId.toLowerCase())) return;
         if ("error" in result) { socket.emit("battle:error", { message: result.error }); return; }
         if (result.allVoted) await advanceAndBroadcast(result.battle.id);
-        else io.to(result.battle.id).emit("battle:state", result.battle);
+        else broadcast(result.battle);
         break;
       }
 
@@ -818,7 +838,7 @@ io.on("connection", (socket) => {
         if (blockedBattles.has(event.battleId.toLowerCase())) return;
         if ("error" in result) { socket.emit("battle:error", { message: result.error }); return; }
         if (result.allVoted) await advanceAndBroadcast(result.battle.id);
-        else io.to(result.battle.id).emit("battle:state", result.battle);
+        else broadcast(result.battle);
         break;
       }
 
@@ -838,7 +858,7 @@ io.on("connection", (socket) => {
 
         // Emitir estado actualizado
         const updatedBattle = battleManager.listBattles().find(b => b.id === ev.battleId.toLowerCase());
-        if (updatedBattle) io.to(ev.battleId).emit("battle:state", updatedBattle);
+        if (updatedBattle) broadcast(updatedBattle);
 
         if (result.allVoted) {
           // Auto-avanzar a round_result

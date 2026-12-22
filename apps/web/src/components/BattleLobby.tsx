@@ -69,7 +69,8 @@ export function BattleLobby({
   const exhibition = lobbyConfig.exhibition ?? false;
   const judgeCount = battle.judges.length;
   const validJudgeCount = [1, 3, 5].includes(judgeCount);
-  const canStart = missingParticipants === 0 && (exhibition || validJudgeCount);
+  const pending=battle.jury && battle.judges.some(j=>!battle.progress?.find(p=>p.id===j.id)?.ready);
+  const canStart = !pending && missingParticipants === 0 && (exhibition || validJudgeCount);
   const judgeHint = (() => {
     if (exhibition) return "";
     if (judgeCount === 0) return "1, 3 o 5 jueces";
@@ -79,7 +80,7 @@ export function BattleLobby({
   })();
   const missing = [
     missingParticipants ? `${missingParticipants} MC${missingParticipants > 1 ? "s" : ""}` : "",
-    judgeHint,
+    judgeHint, pending?"confirmación del jurado":"",
   ].filter(Boolean).join(" y ");
 
   const inviteLink = invitationToken && typeof window !== "undefined" ? `${window.location.origin}/unirse_batalla/${roomId}?invite=${invitationToken}` : "";
@@ -173,7 +174,7 @@ export function BattleLobby({
             {battle.mode.plan ? <DuelSummary plan={battle.mode.plan} exhibition={exhibition}/> : <dl className="lobby-rules">
               <div><dt>Extensión</dt><dd>{battle.mode.rounds} {battle.mode.rounds === 1 ? "ronda" : "rondas"}</dd></div>
               <div><dt>Turnos</dt><dd>{battle.mode.timerMode === "manual" ? `${battle.mode.entriesPerParticipant} entradas` : `${battle.mode.timePerTurn / 60} min · ${battle.mode.turnStructure === "round_trip" ? "ida y vuelta" : "solo ida"}`}</dd></div>
-              <div><dt>Votación</dt><dd>{exhibition ? "Sin jueces (exhibición)" : battle.mode.votingSystem === "patron" ? "Por patrón" : "Por rúbrica"}</dd></div>
+              <div><dt>Votación</dt><dd>{exhibition ? "Sin jueces (exhibición)" : battle.jury ? "Método por juez" : battle.mode.votingSystem === "patron" ? "Por patrón" : "Por rúbrica"}</dd></div>
               <div><dt>Conceptos</dt><dd>{battle.mode.mode === "libre" ? "Tema libre" : battle.mode.category ?? "Aleatorios"}</dd></div>
             </dl>}
 

@@ -30,7 +30,7 @@ export default function HomePage() {
     if (!alias.trim()) { showToast("Escribe tu alias primero", "error"); return; }
     setLoading(true);
     try {
-      const battle = await createBattle(config);
+      const battle = await createBattle({...config,individual:true});
       sessionStorage.setItem(`battle_pending_${battle.id}`, JSON.stringify({ alias: alias.trim(), role: "admin" }));
       router.push(`/battle/${battle.id}`);
     } catch {
@@ -111,7 +111,7 @@ export default function HomePage() {
           {customOpen && (
             <Panel className="mb-6">
               {!config.plan && <details className="mb-4"><summary className="cursor-pointer">Ajustar formato clásico</summary>
-                <BattleModeSelector value={config} onChange={changes=>setConfig({...config,...changes})}/>
+                <BattleModeSelector value={{...config,individual:true}} onChange={changes=>setConfig({...config,...changes})}/>
                 <Button onClick={()=>setCustomOpen(false)}>Usar formato clásico</Button>
               </details>}
               <DuelEditor value={config.plan ?? initialPlan()} onApply={plan=>{setConfig(duelMode(config,plan)); setCustomOpen(false);}} />
