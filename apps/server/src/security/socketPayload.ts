@@ -24,6 +24,7 @@ export function isSocketPayloadValid(event: string, payload: unknown): boolean {
     case "battle:join": return text(value.battleId) && plain(value.user) && text(value.user.id) && text(value.user.alias) && text(value.user.name)
       && (value.user.role === undefined || roles.has(String(value.user.role))) && optionalText(value.adminToken) && optionalText(value.inviteToken);
     case "battle:reconnect": return text(value.battleId) && text(value.sessionId);
+    case "battle:coin": return text(value.phaseToken) && (value.action === "toss" || value.action === "open" || value.action === "reply");
     case "battle:next_phase": return optionalText(value.phaseToken);
     case "battle:resume": return value.action === "continue" || value.action === "restart_clock";
     case "battle:set_mode": return mode(value.mode);

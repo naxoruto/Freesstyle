@@ -2,7 +2,7 @@
 
 ## Revisión de implementación posterior
 
-La [maqueta 1vs1](propuestas/configurar-rondas.html) propone una ronda común para cada réplica, editable en Revisión. Permite desactivarlas o elegir de una a cinco. La mayoría absoluta es la opción inicial. Solo la simulación del sistema anterior por puntos ofrece margen. Son opciones de la maqueta pendientes de aprobación e integración.
+En 1vs1, «Diseñar rondas y réplicas» permite editar hasta cinco rondas y entre cero y cinco réplicas de formato común. El lobby permite revisar y aplicar cambios. El servidor gestiona la moneda inicial y de cada réplica, la alternancia, las entradas y el corte de 16×16. La mayoría usa voto libre al final de la batalla. La alternativa por puntos usa rúbrica por ronda y margen para el primer desempate. Cada réplica reinicia los totales y usa voto libre. Quedan pendientes el método individual por juez, la privacidad y el anuncio manual del veredicto. La [maqueta](propuestas/configurar-rondas.html) queda como referencia.
 
 Verificación final de T12/T13: se levantó PostgreSQL descartable, se ejecutaron las migraciones y se recorrieron por HTTP torneos de 4 y 8 con inscripción inicial, sustitución, confirmación, sorteo, reorden, inicio, resultado parcial, reinicio del servidor, recuperación y campeón. En navegador se comprobó la vista pública, el refresco del cuadro sin recargar, el recorrido del organizador hasta iniciar, la recarga y la apertura de sala con retorno al torneo. En móvil a 390 px no hubo desbordamiento horizontal. Lighthouse del cuadro público: accesibilidad 100 tras corregir el contraste de la navegación global; esta puntuación corresponde a esa pantalla, no a toda la plataforma. El comprobador reproducible está en `scripts/verify-tournament-http.cjs`.
 

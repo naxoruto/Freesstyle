@@ -7,6 +7,8 @@ import { BATTLE_PRESETS, matchPreset, type BattlePresetId, type BattleModeConfig
 import { createBattle } from "@/lib/api";
 import HeroSection from "@/components/HeroSection";
 import { BattleModeSelector } from "@/components/BattleModeSelector";
+import { DuelEditor, DuelSummary, initialPlan } from "@/components/DuelEditor";
+import { duelMode } from "@freestyle/shared";
 import { Button, Panel, TextField } from "@/components/ui";
 
 type Step = "menu" | "choose" | "create" | "join";
@@ -22,7 +24,7 @@ export default function HomePage() {
   const [config, setConfig] = useState<BattleModeConfig>(BATTLE_PRESETS.rapida.config);
   const [customOpen, setCustomOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const matchedPreset = matchPreset(config);
+  const matchedPreset = config.plan ? null : matchPreset(config);
 
   const handleCreate = async () => {
     if (!alias.trim()) { showToast("Escribe tu alias primero", "error"); return; }
@@ -45,12 +47,11 @@ export default function HomePage() {
   };
 
   const handlePresetSelect = (id: BattlePresetId) => {
+    setCustomOpen(false);
     setConfig(BATTLE_PRESETS[id].config);
   };
 
-  const handleConfigChange = (partial: Partial<BattleModeConfig>) => {
-    setConfig(prev => ({ ...prev, ...partial }));
-  };
+
 
   return (
     <div className="min-h-[calc(100vh-57px)] flex flex-col">
@@ -82,7 +83,7 @@ export default function HomePage() {
       )}
 
       {step === "create" && (
-        <div className="max-w-lg mx-auto w-full px-4 py-12 animate-slide-up">
+        <div className="max-w-2xl mx-auto w-full px-4 py-12 animate-slide-up">
           <Button variant="ghost" size="sm" onClick={() => setStep("choose")} className="mb-8"><span aria-hidden="true">←</span> Volver</Button>
           <h2 className="text-3xl font-battle text-white mb-8">Nueva batalla 1vs1</h2>
 
@@ -93,7 +94,7 @@ export default function HomePage() {
           <div className="mb-6">
             <div className="flex items-center justify-between mb-3">
               <p className="text-sm text-gray-400">Formato</p>
-              <Button type="button" variant="ghost" size="sm" onClick={() => setCustomOpen(open => !open)}>{customOpen ? "Cerrar" : "Cambiar formato"}</Button>
+              <Button type="button" variant="ghost" size="sm" onClick={() => setCustomOpen(open => !open)}>{customOpen ? "Cerrar" : "Diseñar rondas y réplicas"}</Button>
             </div>
             <div className="grid grid-cols-3 gap-2">
               {PRESET_IDS.map((id) => {
@@ -109,16 +110,20 @@ export default function HomePage() {
 
           {customOpen && (
             <Panel className="mb-6">
-              <BattleModeSelector value={config} onChange={handleConfigChange} />
+              {!config.plan && <details className="mb-4"><summary className="cursor-pointer">Ajustar formato clásico</summary>
+                <BattleModeSelector value={config} onChange={changes=>setConfig({...config,...changes})}/>
+                <Button onClick={()=>setCustomOpen(false)}>Usar formato clásico</Button>
+              </details>}
+              <DuelEditor value={config.plan ?? initialPlan()} onApply={plan=>{setConfig(duelMode(config,plan)); setCustomOpen(false);}} />
             </Panel>
           )}
 
-          <Panel className="mb-8">
+          {!customOpen && <Panel className="mb-8">
             <p className="text-xs text-gray-400 uppercase tracking-widest mb-1">{matchedPreset ? "Resumen" : "Formato personalizado"}</p>
-            <p className="text-sm text-white">{matchedPreset ? BATTLE_PRESETS[matchedPreset].summary : "Ajustaste las reglas a tu medida."}</p>
-          </Panel>
+            {config.plan ? <DuelSummary plan={config.plan}/> : <p className="text-sm text-white">{matchedPreset ? BATTLE_PRESETS[matchedPreset].summary : "Ajustaste las reglas a tu medida."}</p>}
+          </Panel>}
 
-          <Button onClick={handleCreate} disabled={loading || !alias.trim()} fullWidth size="lg">
+          <Button onClick={handleCreate} disabled={customOpen || loading || !alias.trim()} fullWidth size="lg">
             {loading ? (<span className="flex items-center justify-center gap-2"><span className="animate-spin">⏳</span> Creando sala...</span>) : "🎤 Crear Sala de Batalla"}
           </Button>
         </div>

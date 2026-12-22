@@ -1456,3 +1456,75 @@ describe("BattleRoomManager", () => {
     manager.leaveRoom("socket-viewer-reconnected");
   });
 });
+
+it("alterna rondas, exige moneda y resuelve la última réplica sin arrastrar votos", async () => {
+  const {manager,battle:b} = setupBattle();
+  const round = {content:"libre", exchange:8, entries:1} as const;
+  const plan = {rounds:[round,round],tie:round,limit:1,criterion:"majority",margin:0} as const;
+  const mode = {...b.mode,plan:{...plan,rounds:[round,round]}};
+  expect(manager.setMode("socket-admin",mode)).toBe(b);
+  manager.startBattle("socket-admin");
+  async function open(){
+    expect(await manager.coin("socket-judge","toss",b.phaseToken!)).toBeNull();
+    await manager.coin("socket-admin","toss",b.phaseToken!);
+    const winner = b.mode.coin!.winner;
+    expect(await manager.coin("socket-admin","toss",b.phaseToken!)).toBeNull();
+    expect(await manager.coin("socket-"+winner,"open",b.phaseToken!)).toBe(b);
+    manager.nextPhase(b.id);
+    expect(b.currentTurn).toBe(winner);
+  }
+  function finishRound(){
+    for(let i=0;i<2;i++){
+      expect(manager.completeEntry("socket-admin")).toMatchObject({shouldAdvance:true});
+      manager.nextPhase(b.id);
+      if(!i) manager.nextPhase(b.id);
+    }
+  }
+  await open();
+  const first = b.currentTurn;
+  finishRound();
+  expect(b.roundPhase).toBe("round_result");
+  manager.nextPhase(b.id);
+  manager.nextPhase(b.id);
+  expect(b.currentTurn).not.toBe(first);
+  finishRound();
+  expect(manager.submitFreeVote(b.id,"judge1","@replica")).toMatchObject({allVoted:true});
+  manager.nextPhase(b.id);
+  manager.nextPhase(b.id);
+  expect(b.replicaCount).toBe(1);
+  await open();
+  finishRound();
+  expect(manager.submitFreeVote(b.id,"judge1","@replica")).toHaveProperty("error");
+  manager.submitFreeVote(b.id,"judge1","mc2");
+  manager.nextPhase(b.id);
+  manager.nextPhase(b.id);
+  expect(b.status).toBe("finished");
+  expect(b.totalScores).toEqual({mc1:0,mc2:1});
+});
+
+it("aplica el margen solo a la batalla inicial y respeta el corte de 16×16", async () => {
+  const {manager,battle:b} = setupBattle();
+  const plan = {
+    rounds:[{content:"concepto" as const,exchange:16 as const,entries:1}],
+    tie:{content:"libre" as const,exchange:12 as const,entries:2},
+    criterion:"points" as const, limit:2, margin:5,
+  };
+  expect(manager.setMode("socket-admin",{...b.mode,plan:{...plan,limit:6}})).toBeNull();
+  manager.setMode("socket-admin",{...b.mode,plan});
+  manager.startBattle("socket-admin");
+  await manager.coin("socket-admin","toss",b.phaseToken!);
+  const winner = b.mode.coin!.winner;
+  await manager.coin("socket-"+winner,"reply",b.phaseToken!);
+  for(let i=0;i<4;i++){
+    manager.nextPhase(b.id);
+    expect(b.currentTurn===winner).toBe(i===1 || i===2);
+    manager.nextPhase(b.id);
+    if(i===1) expect(b.phaseDeadline).toBeUndefined();
+  }
+  manager.submitRubricVote(b.id,"judge1",1,"mc1","mc2",scores(6),scores(5));
+  manager.nextPhase(b.id);
+  manager.nextPhase(b.id);
+  expect(b.status).toBe("replica");
+  expect(b.totalScores).toEqual({});
+  expect(b.mode).toMatchObject({timePerTurn:30,entriesPerParticipant:2,votingSystem:"free_vote"});
+});

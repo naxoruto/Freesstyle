@@ -30,7 +30,22 @@ export type BattleFormat = "1x1" | "4x4" | "8x8";
 
 export type VotingSystem = "rubrica" | "patron" | "free_vote" | "room_vote";
 
+export interface RoundSpec {
+  content: "libre" | "concepto" | "easy" | "hard" | "deluxe";
+  exchange: 4 | 8 | 12 | 16;
+  entries: number;
+}
+export interface DuelPlan {
+  rounds: RoundSpec[];
+  tie: RoundSpec;
+  limit: number;
+  criterion: "majority" | "points";
+  margin: number;
+}
+
 export interface BattleModeConfig {
+  plan?: DuelPlan;
+  coin?: { winner?: string; opener?: string };
   mode: BattleMode;
   format: BattleFormat;
   rounds: number;
@@ -174,6 +189,7 @@ export type ClientEvent =
   | { type: "battle:leave" }
   | { type: "battle:start" }
   | { type: "battle:resume"; action: "continue" | "restart_clock" }
+  | { type: "battle:coin"; action: "toss" | "open" | "reply"; phaseToken: string }
   | { type: "battle:next_phase"; phaseToken?: string }
   | { type: "judge:vote_rubric"; battleId: string; round: number; mc1Id: string; mc2Id: string; mc1Scores: ScoreRubric; mc2Scores: ScoreRubric }
   | { type: "battle:set_mode"; mode: BattleModeConfig }

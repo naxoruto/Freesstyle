@@ -1,3 +1,4 @@
+import { validPlan, duelMode, canRequestTie, needsTie } from "@freestyle/shared";
 import { v4 as uuid } from "uuid";
 import { randomBytes } from "node:crypto";
 import type { Battle, BattleModeConfig, Participant, ReplicaConfig, UserRole, RoomMember, JudgeRubricVote, PatronEntryVote, PatronExtraVote, FreeVote, RoomVote, Word, RoundPhase } from "@freestyle/shared";
@@ -96,6 +97,7 @@ export class BattleRoomManager {
       replicaCount: 0,
       createdAt: new Date().toISOString(),
     };
+    if (battleMode.plan) this.applyPlan(battle, battleMode);
     this.battles.set(id, battle);
     this.adminTokens.set(id, uuid());
     this.battleAdmins.set(id, new Set());
@@ -543,7 +545,9 @@ export class BattleRoomManager {
 
     // Reorder participants so the chosen first MC is at index 0
     const firstId = battle.mode.firstTurnParticipantId;
-    if (firstId && battle.participants[1]?.userId === firstId) {
+    if (battle.mode.plan) {
+      battle.mode.coin = {};
+    } else if (firstId && battle.participants[1]?.userId === firstId) {
       [battle.participants[0], battle.participants[1]] = [battle.participants[1], battle.participants[0]];
     } else if (!firstId) {
       // Random: 50% chance to swap
@@ -571,8 +575,40 @@ export class BattleRoomManager {
     return this.phaseTokens.get(battleId.toLowerCase());
   }
 
+  wordInterval(b: Battle) {
+    const p = b.mode.plan;
+    const content = (b.replicaCount ? p?.tie : p?.rounds[b.currentRound - 1])?.content;
+    return content === "easy" ? 10000 : content === "hard" ? 5000 : 0;
+  }
+
+  async rotateWord(b: Battle) {
+    b.currentWord = generateWord(b.mode.category,b.mode.difficulty);
+    await this.persistence.update(b);
+  }
+
+  async coin(socketId: string, action: "toss" | "open" | "reply", token: string) {
+    const b = this.findBattleBySocket(socketId);
+    if (!b || !b.mode.plan || b.roundPhase !== "countdown" || b.status === "lobby" ||
+        this.isRecoveryPaused(b.id) || token !== b.phaseToken) return null;
+    const coin = b.mode.coin;
+    if (!coin || coin.opener) return null;
+    if (action === "toss") {
+      if (coin.winner || !this.canControlBattle(socketId,b)) return null;
+      coin.winner = b.participants[randomBytes(1)[0] % 2].userId;
+    } else {
+      if (!coin.winner || (isLocalParticipantId(coin.winner) ? !this.canControlBattle(socketId,b)
+          : this.sockets.get(socketId)?.identities.get("participant")?.userId !== coin.winner)) return null;
+      coin.opener = action === "open" ? coin.winner : b.participants.find(p=>p.userId !== coin.winner)!.userId;
+    }
+    this.refreshPhaseClock(b);
+    await this.persistence.update(b);
+    return b;
+  }
+
   private phaseDurationMs(battle: Battle): number | undefined {
     if (battle.status !== "in_progress" && battle.status !== "replica") return undefined;
+    if (battle.mode.plan && ((battle.roundPhase === "countdown" && !battle.mode.coin?.opener) ||
+        (battle.roundPhase === "pause" && battle.mode.turnStructure === "round_trip" && battle.turnSequenceIndex === 1))) return undefined;
     if (battle.roundPhase === "countdown" || battle.roundPhase === "pause") return 4000;
     if ((battle.roundPhase === "mc1_turn" || battle.roundPhase === "mc2_turn") && battle.mode.timerMode === "countdown" && battle.mode.timePerTurn > 0) return battle.mode.timePerTurn * 1000;
     if (battle.roundPhase === "voting" && battle.judges.length === 0 && battle.mode.votingSystem !== "room_vote") return 3000;
@@ -680,6 +716,7 @@ export class BattleRoomManager {
       return { error: "Transición duplicada, ignorada" };
     }
 
+    if (battle.mode.plan && battle.roundPhase === "countdown" && !battle.mode.coin?.opener) return { error: "Falta elegir la apertura" };
     // Cancel any pending timer since we're advancing manually
     this.cancelPhaseTimer(battle.id);
 
@@ -711,7 +748,8 @@ export class BattleRoomManager {
       case "mc2_turn": {
         const sequence = this.getTurnSequence(battle);
         if (battle.turnSequenceIndex >= sequence.length - 1) {
-          if (battle.mode.exhibition) {
+          if (battle.mode.exhibition || (battle.mode.plan?.criterion === "majority" && battle.currentRound < battle.mode.rounds)) {
+            if (battle.mode.plan) this.recordRoundResult(battle, {}, undefined, []);
             battle.roundPhase = "round_result";
             battle.currentTurn = "";
             return { battle, phase: "round_result", phaseToken: newToken };
@@ -728,6 +766,9 @@ export class BattleRoomManager {
       case "pause": {
         const sequence = this.getTurnSequence(battle);
         battle.turnSequenceIndex++;
+        if (battle.mode.plan && battle.mode.mode === "clasico" && (battle.mode.turnStructure === "round_trip" && battle.turnSequenceIndex === 2 || this.wordInterval(battle))) {
+          battle.currentWord = generateWord(battle.mode.category, battle.mode.difficulty);
+        }
         const participantId = sequence[battle.turnSequenceIndex];
         battle.roundPhase = participantId === mc1.userId ? "mc1_turn" : "mc2_turn";
         battle.currentTurn = participantId;
@@ -778,7 +819,9 @@ export class BattleRoomManager {
           const allJudged = battle.judges.length === 0 || roundVotes.length >= battle.judges.length;
 
           if (allJudged && roundVotes.length > 0) {
-            const { scores, winnerId } = calculateFreeVoteResult(roundVotes);
+            const result = calculateFreeVoteResult(roundVotes);
+            const scores = battle.mode.plan ? Object.fromEntries(battle.participants.map(p => [p.userId, result.scores[p.userId] ?? 0])) : result.scores;
+            const winnerId = battle.mode.plan ? Object.keys(scores).find(id => scores[id] > battle.judges.length / 2) : result.winnerId;
             this.addToTotalScores(battle, scores);
             const judgeVotes = roundVotes.map(v => ({
               judgeId: v.judgeId,
@@ -821,7 +864,9 @@ export class BattleRoomManager {
         if (battle.currentRound >= battle.mode.rounds) {
           if (this.shouldStartReplica(battle)) {
             battle.replicaCount++;
+            if (battle.mode.plan) battle.totalScores = {};
             battle.mode = { ...battle.replicaConfig!.mode };
+            if (battle.mode.plan) battle.mode.coin = {};
             battle.status = "replica";
             battle.currentRound = 1;
             battle.roundPhase = "countdown";
@@ -837,6 +882,7 @@ export class BattleRoomManager {
           return { battle, phase: "round_result", phaseToken: newToken };
         }
         battle.currentRound++;
+        if (battle.mode.plan) battle.mode = duelMode(battle.mode, battle.mode.plan, battle.currentRound - 1);
         battle.roundPhase = "countdown";
         battle.turnSequenceIndex = 0;
         battle.entriesRemaining = Object.fromEntries(
@@ -897,9 +943,27 @@ export class BattleRoomManager {
     return result;
   }
 
+  private applyPlan(battle: Battle, mode: BattleModeConfig) {
+    const plan = mode.plan!;
+    if (!validPlan(plan)) throw new Error("Configuración de rondas inválida");
+    battle.mode = duelMode({...mode, coin:undefined}, plan);
+    battle.replicaConfig = {
+      enabled: plan.limit > 0 && !mode.exhibition, maxReplicas: plan.limit,
+      tieRange: plan.criterion === "points" ? plan.margin : 0,
+      mode: duelMode(mode, plan, 0, true),
+    };
+  }
+
   setMode(socketId: string, mode: BattleModeConfig): Battle | null {
     const battle = this.findBattleBySocket(socketId);
     if (!battle || battle.status !== "lobby" || !this.isAdmin(socketId, battle)) return null;
+    if (mode.plan) {
+      if (!validPlan(mode.plan)) return null;
+      this.applyPlan(battle, mode);
+      this.syncBattleToDb(battle);
+      return battle;
+    }
+    if (battle.mode.plan) return null;
     if (mode.rounds < 1 || mode.rounds > 5) return null;
     if (mode.timerMode === "manual" && (mode.entriesPerParticipant < 2 || mode.entriesPerParticipant > 6)) return null;
     if (mode.timerMode === "countdown" && ![30, 45, 60, 90, 120].includes(mode.timePerTurn)) return null;
@@ -918,7 +982,7 @@ export class BattleRoomManager {
   setReplicaConfig(socketId: string, config: ReplicaConfig): Battle | null {
     const battle = this.findBattleBySocket(socketId);
     if (!battle || battle.status !== "lobby" || !this.isAdmin(socketId, battle)) return null;
-    if (config.maxReplicas < 1 || config.tieRange < 0) return null;
+    if (battle.mode.plan || config.maxReplicas < 1 || config.maxReplicas > 5 || config.tieRange < 0 || config.tieRange > 100) return null;
     battle.replicaConfig = { ...config, mode: { ...config.mode } };
     this.syncBattleToDb(battle);
     return battle;
@@ -1115,7 +1179,7 @@ export class BattleRoomManager {
       return { battle, shouldAdvance: false };
     }
     if (persist) this.syncBattleToDb(battle);
-    return { battle, shouldAdvance: battle.entriesRemaining[participantId] === 0 };
+    return { battle, shouldAdvance: !!battle.mode.plan || battle.entriesRemaining[participantId] === 0 };
   }
 
   async completeEntryDurably(socketId: string): Promise<ReturnType<BattleRoomManager["completeEntry"]>> {
@@ -1229,7 +1293,7 @@ export class BattleRoomManager {
 
     const [mc1, mc2] = battle.participants;
     if (!mc1 || !mc2) return { error: "Faltan participantes" };
-    if (votedForId !== mc1.userId && votedForId !== mc2.userId) return { error: "El voto debe ser para uno de los participantes" };
+    if (votedForId !== mc1.userId && votedForId !== mc2.userId && !(votedForId === "@replica" && canRequestTie(battle))) return { error: "El voto debe ser para uno de los participantes" };
 
     const voteKey = this.roundVoteKey(battle);
     const votes = this.freeVotes.get(voteKey) ?? [];
@@ -1343,7 +1407,7 @@ export class BattleRoomManager {
     if (battle.roundPhase === "entry_voting" && (!battle.pendingEntry || !ids.has(battle.pendingEntry.mcId))) return "La entrada pendiente está incompleta.";
     if (battle.roundPhase === "round_result" && !battle.roundResults.some(result => result.round === battle.currentRound && (result.replica ?? 0) === battle.replicaCount)) return "Falta el resultado guardado de esta ronda.";
     if ((this.rubricVotes.get(key) ?? []).some(vote => !judges.has(vote.judgeId) || vote.mc1Id !== mc1.userId || vote.mc2Id !== mc2.userId || !isValidRubric(vote.mc1Scores) || !isValidRubric(vote.mc2Scores))) return "Los votos guardados no coinciden con esta partida.";
-    if ((this.freeVotes.get(key) ?? []).some(vote => !judges.has(vote.judgeId) || vote.mc1Id !== mc1.userId || vote.mc2Id !== mc2.userId || !ids.has(vote.votedForId))) return "Los votos libres guardados son inconsistentes.";
+    if ((this.freeVotes.get(key) ?? []).some(vote => !judges.has(vote.judgeId) || vote.mc1Id !== mc1.userId || vote.mc2Id !== mc2.userId || (!ids.has(vote.votedForId) && !(vote.votedForId === "@replica" && canRequestTie(battle))))) return "Los votos libres guardados son inconsistentes.";
     if ((this.patronExtraVotes.get(key) ?? []).some(vote => !judges.has(vote.judgeId) || vote.mc1Id !== mc1.userId || vote.mc2Id !== mc2.userId || ![vote.mc1Extra, vote.mc2Extra].every(points => Number.isInteger(points) && points >= 0 && points <= 4))) return "Los votos extra guardados son inconsistentes.";
     for (const [entryKey, votes] of this.patronEntryVotes) {
       if (entryKey.startsWith(`${key}:`) && votes.some(vote => !judges.has(vote.judgeId) || !ids.has(vote.mcId) || !Number.isInteger(vote.points) || vote.points < 0 || vote.points > 4)) return "Los votos de entrada guardados son inconsistentes.";
@@ -1585,6 +1649,12 @@ export class BattleRoomManager {
   private getTurnSequence(battle: Battle): string[] {
     const [mc1, mc2] = battle.participants;
     if (!mc1 || !mc2) return [];
+    const plan = battle.mode.plan;
+    if (plan) {
+      const r = battle.replicaCount ? plan.tie : plan.rounds[battle.currentRound - 1];
+      const [a,b] = (battle.currentRound % 2 === 1) === (battle.mode.coin?.opener === mc1.userId) ? [mc1.userId, mc2.userId] : [mc2.userId, mc1.userId];
+      return r.exchange === 16 ? [a,b,b,a] : Array.from({length:r.entries},()=>[a,b]).flat();
+    }
     if (battle.mode.timerMode === "countdown" && battle.mode.turnStructure === "round_trip") {
       return [mc1.userId, mc2.userId, mc2.userId, mc1.userId];
     }
@@ -1622,6 +1692,8 @@ export class BattleRoomManager {
 
   private shouldStartReplica(battle: Battle): boolean {
     const config = battle.replicaConfig;
+    if (battle.mode.exhibition) return false;
+    if (battle.mode.plan) return needsTie(battle);
     if (!config?.enabled || battle.replicaCount >= config.maxReplicas) return false;
     const [mc1, mc2] = battle.participants;
     if (!mc1 || !mc2) return false;

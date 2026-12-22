@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
+import { isLocalParticipantId, canRequestTie, needsTie, describeRound } from "@freestyle/shared";
 import { createBattle } from "@/lib/api";
 import { io, Socket } from "socket.io-client";
 import { WordDisplay } from "@/components/WordDisplay";
@@ -118,7 +119,10 @@ export default function BattlePage({ params }: { params: { id: string } }) {
     && !isActiveParticipant;
   const showScores = true;
   const isHost = currentRoles.includes("host") || battle?.hostId === currentUserId;
+  const spec = battle?.mode.plan && (battle.replicaCount ? battle.mode.plan.tie : battle.mode.plan.rounds[battle.currentRound-1]);
   const canControl = isAdmin || isHost;
+  const coin = battle?.mode.plan && battle.mode.coin;
+  const choose = (action:"toss"|"open"|"reply")=>socket?.emit("battle:coin",{action,phaseToken:battle?.phaseToken});
   const hostCandidates = (battle?.members ?? []).filter(member => member.connected).map(member => ({ id: member.userId, alias: member.alias }));
   const pendingEntryKey = battle?.pendingEntry ? `${battle.currentRound}:${battle.pendingEntry.mcId}:${battle.pendingEntry.entryIndex}` : "";
   const roleLabel = currentRoles.length === 0 ? "En espera" : currentRoles.map(role => role === "participant" ? "MC" : role === "judge" ? "Juez" : role === "spectator" ? "Público" : role === "host" ? "Host" : "Admin").join(" + ");
@@ -242,7 +246,7 @@ export default function BattlePage({ params }: { params: { id: string } }) {
       }
 
       // FIX Bug 1: Use ref instead of stale closure for comparison
-      if (!data.recovery && data.status === "in_progress" && data.roundPhase === "countdown" && prevBattle?.status !== "in_progress") {
+      if (!data.mode.plan && !data.recovery && data.status === "in_progress" && data.roundPhase === "countdown" && prevBattle?.status !== "in_progress") {
         setCountdown(3);
       }
       });
@@ -279,7 +283,7 @@ export default function BattlePage({ params }: { params: { id: string } }) {
 
       // Start visual countdown for pauses and new rounds
       // FIX Bug 7: Only start if we're not already counting down
-      if (data.phase === "pause" || data.phase === "countdown") {
+      if ((data.phase === "pause" || data.phase === "countdown") && data.timeRemaining !== 0) {
         const remaining = data.timeRemaining ?? 4;
         setCountdown(remaining > 3 ? 3 : remaining > 2 ? 2 : remaining > 1 ? 1 : "go");
       } else {
@@ -553,6 +557,21 @@ export default function BattlePage({ params }: { params: { id: string } }) {
             )}
           </div>
 
+          {coin && phase==="countdown" && !coin.opener && <Panel className="space-y-3 text-center">
+            <h2 className="font-battle text-3xl">Sorteo de apertura</h2>
+            {!coin.winner ? canControl ? <Button onClick={()=>choose("toss")}>Lanzar moneda</Button> : <p>Esperando el lanzamiento</p> :
+              <><p>{participants.find(p=>p.userId===coin.winner)?.alias} ganó la moneda y elige quién abre.</p>
+              {(isLocalParticipantId(coin.winner) ? canControl : currentUserId===coin.winner) && <div className="flex justify-center gap-2">
+                <Button onClick={()=>choose("open")}>Empezar</Button><Button variant="secondary" onClick={()=>choose("reply")}>Contestar</Button>
+              </div>}</>}
+          </Panel>}
+          {spec?.exchange===16 && phase==="pause" && battle?.turnSequenceIndex===1 && <Panel>
+            Cambio de base para la vuelta. {canControl && <Button onClick={handleNextRound}>Iniciar vuelta</Button>}
+          </Panel>}
+          {spec && battle && <p className="text-center text-slate-200">{describeRound(spec)} {spec.content==="deluxe" && (battle.turnSequenceIndex<4?"· A capela":"· Con base")}</p>}
+          {canControl && battle && phase==="round_result" && <Button fullWidth onClick={handleNextRound}>
+            {battle.currentRound<battle.mode.rounds?"Siguiente ronda":needsTie(battle)?"Preparar réplica":"Continuar al resultado"}
+          </Button>}
           {/* Word + Timer */}
           <WordDisplay word={battle?.mode.mode === "libre" ? "Tema libre" : currentWord?.text || null} category={currentWord?.category || ""} isActive={phase === "mc1_turn" || phase === "mc2_turn"} />
           {battle && battle.mode.timerMode === "countdown" && battle.mode.timePerTurn > 0 && (phase === "mc1_turn" || phase === "mc2_turn") && (
@@ -568,7 +587,7 @@ export default function BattlePage({ params }: { params: { id: string } }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div className="lg:col-span-2">
-              <ScoreBoard participants={participants} currentTurn={activeMcId} userId={currentUserId} showScores={showScores} />
+              <ScoreBoard participants={participants} currentTurn={activeMcId} userId={currentUserId} showScores={showScores && !battle?.mode.plan} />
             </div>
 
             {/* SIDEBAR */}
@@ -647,6 +666,10 @@ export default function BattlePage({ params }: { params: { id: string } }) {
               {isJudge && battle?.mode.votingSystem === "free_vote" && phase === "voting" && !judgeVoted && mc1 && mc2 && (
                 <Panel className="space-y-3">
                   <p className="text-xs uppercase tracking-[0.2em] text-white/30">Voto libre — Elegí al ganador</p>
+                  {canRequestTie(battle) && <Button variant="secondary" fullWidth onClick={()=>{
+                    socket?.emit("judge:vote_free",{type:"judge:vote_free",battleId:params.id,votedForId:"@replica"});
+                    setJudgeVoted(true);
+                  }}>Pedir réplica</Button>}
                   <div className="grid grid-cols-2 gap-3">
                     <Button
                       variant="option"
@@ -713,7 +736,7 @@ export default function BattlePage({ params }: { params: { id: string } }) {
               )}
 
               {/* ROUND RESULT */}
-              {phase === "round_result" && showScores && (
+              {phase === "round_result" && showScores && !(battle?.mode.plan && battle.mode.votingSystem==="free_vote" && battle.currentRound<battle.mode.rounds) && (
                 <div className="border border-white/8 animate-fade-in" style={{ background: "rgba(255,255,255,0.02)" }}>
                   <div className="px-4 py-3 border-b border-white/5">
                     <p className="text-xs font-semibold tracking-[0.25em] uppercase text-white/30">
@@ -773,20 +796,14 @@ export default function BattlePage({ params }: { params: { id: string } }) {
                     </details>
                   )}
 
-                  {canControl && battle && battle.currentRound < battle.mode.rounds && (
-                    <div className="p-3 border-t border-white/5">
-                      <Button onClick={handleNextRound} fullWidth>
-                        Siguiente Ronda
-                      </Button>
-                    </div>
-                  )}
+
                 </div>
               )}
 
               {/* Battle info */}
               <div className="px-3 py-2 border border-white/5 text-xs text-white/20 space-y-1" style={{ fontFamily: "monospace" }}>
                 <p>modo · {battle?.mode.mode}</p>
-                <p>tiempo · {battle?.mode.timePerTurn}s por MC</p>
+                {battle?.mode.timerMode==="manual" ? <p>Avance por entradas</p> : <p>Tiempo · {battle?.mode.timePerTurn}s por turno</p>}
               </div>
             </div>
           </div>
@@ -813,9 +830,9 @@ export default function BattlePage({ params }: { params: { id: string } }) {
                     className="font-battle font-black italic block mt-2"
                     style={{ fontSize: 80, color: "#f59e0b", lineHeight: 1 }}
                   >
-                    {p.roundsWon}
+                    {battle.mode.plan ? battle.totalScores[p.userId] ?? 0 : p.roundsWon}
                   </span>}
-                  {showScores && <span className="text-xs text-white/20 tracking-widest uppercase">rondas</span>}
+                  {showScores && <span className="text-xs text-white/20 tracking-widest uppercase">{battle.mode.plan ? battle.mode.votingSystem==="free_vote"?"votos":"puntos" : "rondas"}</span>}
                 </div>
               ))}
             </div>

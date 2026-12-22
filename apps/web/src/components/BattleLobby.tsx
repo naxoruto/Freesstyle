@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Battle, BattleModeConfig, Participant, ReplicaConfig, UserRole } from "@freestyle/shared";
 import { isLocalParticipantId } from "@freestyle/shared";
 import { useClipboard } from "@/lib/utils";
+import { DuelEditor, DuelSummary, initialPlan } from "./DuelEditor";
 import { BattleModeSelector } from "./BattleModeSelector";
 import { BattlePosterDialog } from "./BattlePosterDialog";
 import { Alert, Button, Dialog, TextField } from "./ui";
@@ -150,7 +151,7 @@ export function BattleLobby({
             <div className="lobby-audience"><strong>{battle.spectators.length}</strong><span>en el público</span></div>
           </div>
 
-          {isAdmin && participants.length >= 2 && (
+          {isAdmin && !battle.mode.plan && participants.length >= 2 && (
             <fieldset className="lobby-fieldset">
               <legend>Primer turno</legend>
               <div className="lobby-segments">
@@ -166,15 +167,15 @@ export function BattleLobby({
         <div className="space-y-4">
           <div className="lobby-card lobby-format">
               <div className="lobby-card-heading">
-                <div><span className="lobby-kicker">Formato acordado</span><h2>{battle.mode.format === "4x4" ? "4x4" : battle.mode.format === "8x8" ? "8x8" : battle.mode.mode === "libre" ? "Freestyle libre" : "Clásico con concepto"}</h2></div>
+                <div><span className="lobby-kicker">Formato acordado</span><h2>{battle.mode.plan ? "Rondas personalizadas" : battle.mode.format === "4x4" ? "4x4" : battle.mode.format === "8x8" ? "8x8" : battle.mode.mode === "libre" ? "Freestyle libre" : "Clásico con concepto"}</h2></div>
               {isAdmin && <Button type="button" variant="ghost" size="sm" className="lobby-edit" onClick={() => setConfigOpen(true)} aria-haspopup="dialog">Editar formato</Button>}
             </div>
-            <dl className="lobby-rules">
+            {battle.mode.plan ? <DuelSummary plan={battle.mode.plan} exhibition={exhibition}/> : <dl className="lobby-rules">
               <div><dt>Extensión</dt><dd>{battle.mode.rounds} {battle.mode.rounds === 1 ? "ronda" : "rondas"}</dd></div>
               <div><dt>Turnos</dt><dd>{battle.mode.timerMode === "manual" ? `${battle.mode.entriesPerParticipant} entradas` : `${battle.mode.timePerTurn / 60} min · ${battle.mode.turnStructure === "round_trip" ? "ida y vuelta" : "solo ida"}`}</dd></div>
               <div><dt>Votación</dt><dd>{exhibition ? "Sin jueces (exhibición)" : battle.mode.votingSystem === "patron" ? "Por patrón" : "Por rúbrica"}</dd></div>
               <div><dt>Conceptos</dt><dd>{battle.mode.mode === "libre" ? "Tema libre" : battle.mode.category ?? "Aleatorios"}</dd></div>
-            </dl>
+            </dl>}
 
             {isAdmin && (
               <div className="lobby-modality mt-4">
@@ -190,6 +191,7 @@ export function BattleLobby({
 
             {isAdmin && configOpen && (
               <Dialog open={configOpen} onClose={() => setConfigOpen(false)} title="Editar formato">
+                {!battle.mode.plan && <>
                 <p className="mb-4 text-sm text-white/60">Los cambios se guardan al elegir cada opción.</p>
                 <BattleModeSelector value={lobbyConfig} onChange={config => onConfigChange({ ...config, ...((config.timerMode ?? lobbyConfig.timerMode) === "manual" ? { liveControlEnabled: true } : {}) })} />
                 <label className="lobby-toggle">
@@ -205,6 +207,8 @@ export function BattleLobby({
                     onChange={() => onConfigChange({ ...lobbyConfig, liveControlEnabled: !(lobbyConfig.liveControlEnabled ?? true) })}
                   />
                 </label>
+                </>}
+                <DuelEditor value={battle.mode.plan ?? initialPlan()} exhibition={exhibition} onApply={plan=>{onConfigChange({plan});setConfigOpen(false);}}/>
               </Dialog>
             )}
           </div>

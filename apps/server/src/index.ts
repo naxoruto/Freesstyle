@@ -1,3 +1,4 @@
+import { validPlan } from "@freestyle/shared";
 import express from "express";
 import { createServer } from "http";
 import { Server } from "socket.io";
@@ -236,6 +237,7 @@ app.post("/api/games/freestyler/today/give-up", async (req, res) => {
 // --- REST: Crear batalla ---
 app.post("/api/battles", async (req, res) => {
   const { mode } = req.body;
+  if (mode?.plan !== undefined && !validPlan(mode.plan)) { res.status(400).json({ error: "Revisa las rondas y réplicas" }); return; }
   try {
     const battle = await battleManager.createBattleDurably(mode);
     const adminToken = battleManager.getAdminToken(battle.id);
@@ -425,7 +427,7 @@ async function advanceAndBroadcast(battleId: string, expectedToken?: string, isA
   // Emit round_result with rubric data when available
   if (phase.phase === "round_result" && phase.rubricVotes && phase.scores) {
     const sortedScores = Object.entries(phase.scores).sort(([, left], [, right]) => right - left);
-    const winnerId = sortedScores.length >= 2 && sortedScores[0][1] !== sortedScores[1][1] ? sortedScores[0][0] : undefined;
+    const winnerId = phase.battle.mode.plan ? phase.battle.roundResults.at(-1)?.winnerId : sortedScores.length >= 2 && sortedScores[0][1] !== sortedScores[1][1] ? sortedScores[0][0] : undefined;
     io.to(battleId).emit("battle:round_result", {
       round: phase.battle.currentRound,
       winnerId,
@@ -441,6 +443,19 @@ async function advanceAndBroadcast(battleId: string, expectedToken?: string, isA
 function scheduleCurrentPhase(battle: import("@freestyle/shared").Battle): void {
   const battleId = battle.id;
   const token = battle.phaseToken;
+  if (battle.mode.plan && !battle.phaseDeadline && ["pause","countdown"].includes(battle.roundPhase)) return;
+  const interval = battleManager.wordInterval(battle);
+  if (interval && (battle.roundPhase === "mc1_turn" || battle.roundPhase === "mc2_turn")) {
+    const rotate = () => setTimeout(() => enqueueRoomTask(battleId, async () => {
+      if (battle.phaseToken !== token || blockedBattles.has(battleId) || battle.recovery ||
+          (battle.phaseDeadline && Date.parse(battle.phaseDeadline) <= Date.now())) return;
+      try { await battleManager.rotateWord(battle); }
+      catch { blockBattle(battleId,"No se pudo guardar la palabra"); return; }
+      io.to(battleId).emit("battle:state",battle);
+      rotate();
+    }), interval);
+    rotate();
+  }
   // Countdown phases: wait 4 seconds (3-2-1-GO) then advance to mc turn
   if (battle.roundPhase === "countdown" || battle.roundPhase === "pause") {
     battleManager.setPhaseTimer(battleId, 4000, () => {
@@ -566,6 +581,7 @@ io.on("connection", (socket) => {
         io.to(battle.id).emit("battle:state", battle);
         console.log(`🚀 Batalla ${battle.id} iniciada`);
 
+        if (battle.mode.plan) break;
         // Emit initial phase with token
         const token = battleManager.getPhaseToken(battle.id);
         io.to(battle.id).emit("battle:phase", {
@@ -577,6 +593,21 @@ io.on("connection", (socket) => {
         battleManager.setPhaseTimer(battle.id, 4000, () => {
           enqueueRoomTask(battle.id, () => advanceAndBroadcast(battle.id, token, true));
         });
+        break;
+      }
+
+      case "battle:coin": {
+        const room = battleManager.findBattleBySocket(socket.id);
+        if (!room) return;
+        try {
+          const b = await battleManager.coin(socket.id,event.action,event.phaseToken);
+          if (!b) return;
+          io.to(b.id).emit("battle:state",b);
+          if (b.mode.coin?.opener) {
+            io.to(b.id).emit("battle:phase",{ phase:"countdown", phaseToken:b.phaseToken, timeRemaining:4 });
+            scheduleCurrentPhase(b);
+          }
+        } catch { blockBattle(room.id,"No se pudo guardar el sorteo"); }
         break;
       }
 
