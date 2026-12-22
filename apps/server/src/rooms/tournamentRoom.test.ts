@@ -522,4 +522,28 @@ describe("TournamentRoomManager", () => {
       individual: true, liveVotes: false, manualAnnouncement: true,
     });
   });
+
+  it("mantiene el torneo en curso hasta resolver el tercer puesto (flujo clásico sin mesa)", () => {
+    const manager = new TournamentRoomManager(new BattleRoomManager());
+    const { tournament, adminToken } = manager.createTournament("Tercer puesto", "manual", "with_third_place", { capacity: 4 })!;
+    for (const alias of ["A", "B", "C", "D"]) manager.addParticipant(tournament.id, adminToken, alias);
+    manager.confirmParticipants(tournament.id, adminToken);
+    const started = manager.startTournament(tournament.id, adminToken, getDefaultModeConfig("clasico"))!;
+    const [semi1, semi2] = started.phases[0].battles;
+    const byAlias = (alias: string) => started.participants.find((p) => p.alias === alias)!;
+    expect(manager.recordWinner(tournament.id, adminToken, semi1.battleId!, byAlias("A").userId)).toBe(tournament);
+    expect(manager.recordWinner(tournament.id, adminToken, semi2.battleId!, byAlias("C").userId)).toBe(tournament);
+    const final = started.phases[1].battles[0];
+    expect(manager.recordWinner(tournament.id, adminToken, final.battleId!, byAlias("A").userId)).toBe(tournament);
+    // El finalista ya es campeón, pero el tercer puesto sigue pendiente y debe poder jugarse.
+    expect(tournament.thirdPlaceMatch?.mc1Id).toBe(byAlias("B").userId);
+    expect(tournament.thirdPlaceMatch?.mc2Id).toBe(byAlias("D").userId);
+    expect(tournament.thirdPlaceMatch?.battleId).toBeTruthy();
+    expect(tournament.status).toBe("in_progress");
+    expect(tournament.winnerId).toBe(byAlias("A").userId);
+    expect(manager.recordWinner(tournament.id, adminToken, tournament.thirdPlaceMatch!.battleId!, byAlias("D").userId)).toBe(tournament);
+    expect(tournament.thirdPlaceMatch?.winnerId).toBe(byAlias("D").userId);
+    expect(tournament.status).toBe("finished");
+    expect(tournament.winnerId).toBe(byAlias("A").userId);
+  });
 });

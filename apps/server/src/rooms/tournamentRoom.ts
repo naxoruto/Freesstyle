@@ -551,7 +551,7 @@ export class TournamentRoomManager {
           tournament.thirdPlaceMatch.battleId = this.room(tournament,"Tercer puesto",mode,semiLosers[0],semiLosers[1],tournament.phases[0].replicaConfig);
         }
       }
-      if(!tournament.judgeTable || !tournament.thirdPlaceMatch?.battleId || tournament.thirdPlaceMatch.winnerId)tournament.status="finished";
+      if(!tournament.thirdPlaceMatch?.battleId || tournament.thirdPlaceMatch.winnerId)tournament.status="finished";
       tournament.winnerId = winnerId;
       return tournament;
     }
