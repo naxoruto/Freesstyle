@@ -1,5 +1,7 @@
 # Índice del proyecto — Freestyle Arena
 
+[Contexto para agentes](docs/agentes/CONTEXTO.md) · [Estado actual](docs/agentes/ESTADO-ACTUAL.md) · [Prompt M04](docs/agentes/misiones/M04-PROMPT.md) · [Plantilla reutilizable](docs/agentes/misiones/PLANTILLA.md)
+
 [Misión 04 · Validación multisesión de contingencias del jurado](docs/producto/MISION-04-CONTINGENCIAS-JURADO.md) · Encargo pendiente de ejecución en escritorio y móvil.
 
 [Maqueta interactiva · Contingencias del jurado](docs/producto/propuestas/contingencia-jurado.html) · E10 implementado en la [mesa del organizador](apps/web/src/components/JuryMonitor.tsx).

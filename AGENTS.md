@@ -1,6 +1,14 @@
 # Orientación para agentes
 
-Leer primero [INDEX.md](INDEX.md) y el [registro de cambios](docs/producto/CAMBIOS.md).
+## Lectura progresiva
+
+- Misión identificada. Empieza por su ficha en `docs/agentes/misiones/`, por ejemplo [M04](docs/agentes/misiones/M04-CONTEXTO.md). Sigue el mandato por bloques. Si hay progreso, comprueba rama y SHA, lee el último bloque y recupera solo filas pendientes o afectadas por cambios.
+- Tarea abierta. Lee [contexto](docs/agentes/CONTEXTO.md) y [estado](docs/agentes/ESTADO-ACTUAL.md). Para una consulta concreta ve directamente al archivo pertinente.
+- Usa el [mapa](docs/agentes/MAPA-ARCHIVOS.md) si desconoces una ruta. Busca símbolos con rg y limita resultados y logs. Evita inventarios globales, lecturas repetidas y archivos completos por defecto. Amplía el alcance ante dependencias, contradicciones o fallos concretos.
+- [Índice](INDEX.md), [historial](docs/producto/CAMBIOS.md) e informes previos son referencias opcionales. Si un resumen está desactualizado, contrasta los cambios de las rutas afectadas con Git y la implementación actual.
+- Para nuevas misiones usa la [plantilla](docs/agentes/misiones/PLANTILLA.md). Al cerrar actualiza solo las fichas afectadas y el estado si cambió. Mantén un solo registro de progreso por misión.
+
+## Reglas del proyecto
 
 - La prioridad actual es el brainstorming de producto y la organización, no iniciar automáticamente el siguiente bloque técnico histórico.
 - Separar decisiones confirmadas, propuestas y trabajo implementado. Las propuestas abiertas no autorizan cambios de comportamiento.
