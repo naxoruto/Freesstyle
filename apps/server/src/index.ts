@@ -1,3 +1,4 @@
+import { registerScreen } from "./screenRoute";
 import { monitorRooms } from "./rooms/juryMonitor";
 import { validPlan } from "@freestyle/shared";
 import express from "express";
@@ -394,6 +395,8 @@ app.post("/api/tournaments/:id/battles/:battleId/access", (req, res) => {
   if (!battleAdminToken) { res.status(403).json({ error: "Acceso denegado" }); return; }
   res.json({ adminToken: battleAdminToken });
 });
+
+registerScreen(app, tournamentManager, battleManager, blockedBattles);
 
 app.post("/api/tournaments/:id/jury/monitor", (req, res) => {
   res.set("Cache-Control", "private, no-store");

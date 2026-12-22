@@ -1,3 +1,4 @@
+import { ScreenDesk } from "./ScreenDesk";
 import { useEffect, useState } from "react";
 import { juryGroups, type JuryMonitorRoom as Room, type Tournament } from "@freestyle/shared";
 import { Button } from "./ui";
@@ -131,6 +132,7 @@ export function JuryMonitor({ tournament: t, token, openBattle }: Props) {
         {direct && <Button variant="secondary" onClick={() => select(undefined)}>Ir al directo</Button>}
       </div>
     </div>
+    <ScreenDesk id={t.id} tournament={t} token={token}/>
     {error && <p role="alert" className="text-amber-300">{error}</p>}
     <nav aria-label="Cruces de la fase" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
       {matches.filter(m => m.phase === phase).map(m => <button key={m.index} aria-pressed={selected === m}

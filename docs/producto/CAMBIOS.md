@@ -1,6 +1,14 @@
 # Cambios y prioridades
 
-## Propuesta de pantalla pública
+## Pantalla pública para proyección y streaming
+
+Desde «Pantalla pública» en la mesa del torneo o en una batalla individual con jurado, el administrador abre la consola y elige Proyección o Streaming. «Abrir salida limpia» abre otra ventana. Un doble clic activa la pantalla completa. Para OBS, copiar el enlace de Streaming a una fuente de navegador de 1920 × 1080. La vista previa y las salidas leen la misma dirección de escena. Las pausas, el cuadro y la coronación ocupan toda la imagen. La pausa visual no detiene el torneo.
+
+La selección automática prioriza batallas activas. Si hay cruces simultáneos, seleccionar el cruce deseado y volver a «Seguir torneo» para la coronación automática. El modo directo muestra el progreso de votos, sin nombres de jueces, notas ni votos individuales. Los enlaces solo permiten lectura. Al cerrar la emisión o reiniciar el servidor hay que abrir la consola de nuevo y reemplazar los enlaces. La ruta /emision.html utiliza el proxy /api de Next hacia SERVER_INTERNAL_URL. El servidor mantiene la dirección en memoria en una sola instancia. Las salidas consultan el estado 750 ms después de cada respuesta y reintentan tras fallos de red.
+
+Validación en Chrome con la ruta HTTP real y salas en memoria. Pendiente probar en OBS y en el recorrido completo con PostgreSQL.
+
+### Maqueta independiente
 
 La [maqueta de proyección y streaming](propuestas/pantalla-publica.html) funciona localmente con datos simulados. Abre la salida limpia en una segunda ventana y haz doble clic para proyectarla. La vista de streaming deja espacio para cámara y usa transparencia en los rótulos. El cuadro y las pausas ocupan toda la pantalla. El anuncio manual revela un marcador ficticio. La maqueta no está conectada a las salas ni a OBS.
 
