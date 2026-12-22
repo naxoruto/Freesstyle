@@ -32,15 +32,16 @@ export class TournamentRoomManager {
   createTournamentWithParticipants(name: string, bracketMode: "manual" | "random", type: TournamentType, aliases: unknown, options?: TournamentCreateOptions): { tournament: Tournament; adminToken: string } | null {
     if (!Array.isArray(aliases) || aliases.length < 4 || aliases.length > 128 || (aliases.length & (aliases.length - 1)) !== 0) return null;
     if (!aliases.every(alias => typeof alias === "string" && alias.trim().length > 0 && alias.trim().length <= 40)) return null;
-    const created = this.createTournament(name, bracketMode, type, options);
+    const created = this.createTournament(name, bracketMode, type, options, false);
     if (!created) return null;
     const participants = aliases.map(alias => ({ userId: uuid(), alias: (alias as string).trim(), eliminated: false }));
     created.tournament.participants = participants.slice(0, created.tournament.capacity);
     created.tournament.suplentes = participants.slice(created.tournament.capacity);
+    this.queueCreation(created.tournament, created.adminToken);
     return created;
   }
 
-  createTournament(name: string, bracketMode: "manual" | "random", type: TournamentType = "single_elimination", options?: TournamentCreateOptions): { tournament: Tournament; adminToken: string } | null {
+  createTournament(name: string, bracketMode: "manual" | "random", type: TournamentType = "single_elimination", options?: TournamentCreateOptions, queueWrite = true): { tournament: Tournament; adminToken: string } | null {
     const capacity = options?.capacity ?? 8;
     if (![4, 8, 16].includes(capacity)) return null;
     if (type === "king_of_the_hill") return null;
@@ -68,10 +69,15 @@ export class TournamentRoomManager {
     };
     this.tournaments.set(id, tournament);
     this.adminTokens.set(id, adminToken);
+    if (queueWrite) this.queueCreation(tournament, adminToken);
+    return { tournament, adminToken };
+  }
+
+  private queueCreation(tournament: Tournament, adminToken: string): void {
     const creation = this.persistence.create(tournament, adminToken);
+    const id = tournament.id;
     this.creationWrites.set(id, creation);
     void creation.catch(error => console.error("No se pudo guardar el torneo", error));
-    return { tournament, adminToken };
   }
 
   async confirmCreation(id: string): Promise<void> {

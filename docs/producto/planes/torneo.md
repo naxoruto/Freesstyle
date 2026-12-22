@@ -27,7 +27,7 @@
 | T10b · Autoinscripción por enlace (API + página) | ✅ Implementado | Esta entrega |
 | T11 · Sorteo y auditoría (web) | ✅ Implementado | Esta entrega |
 | T12 · Cuadro en vivo (web) | Implementación inicial: vista pública, Ahora / Después y refresco cada 5 s; recorrido manual pendiente | — |
-| T13 · Repesca (web) | Implementación inicial: sustitución confirmada por suplente antes del inicio; recorrido manual pendiente | — |
+| T13 · Repesca (web) | Implementación inicial: sustitución confirmada por suplente antes del inicio; prueba aislada de flujos de 4/8 en verde; recorrido manual pendiente | — |
 
 **Evidencia:** al cerrar T10, 251 pruebas del servidor en verde, lint y typecheck limpios, compilaciones de web y servidor correctas; recorrido HTTP y de navegador con base descartable. T10b agrega el enlace público, la vista individual de inscripción y el cierre efectivo al confirmar. T11–T13 siguen pendientes.
 

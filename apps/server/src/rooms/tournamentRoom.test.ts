@@ -66,6 +66,47 @@ describe("TournamentRoomManager", () => {
     expect(result?.adminToken).toBeTruthy();
   });
 
+  it("queues the initial roster with the first tournament write", async () => {
+    const manager = new TournamentRoomManager(new BattleRoomManager());
+    const persistence = (manager as unknown as { persistence: { create: (tournament: unknown, token: string) => Promise<void> } }).persistence;
+    let rosterAtWrite: string[] = [];
+    const create = vi.spyOn(persistence, "create").mockImplementation(async tournament => {
+      rosterAtWrite = (tournament as { participants: { alias: string }[] }).participants.map(p => p.alias);
+    });
+    const result = manager.createTournamentWithParticipants("Copa", "manual", "single_elimination", ["A", "B", "C", "D"]);
+    expect(rosterAtWrite).toEqual(["A", "B", "C", "D"]);
+    await manager.confirmCreation(result!.tournament.id);
+    create.mockRestore();
+  });
+
+  it.each([4, 8])("runs the %i-player organizer flow with a substitute and final result", async capacity => {
+    const manager = new TournamentRoomManager(new BattleRoomManager());
+    const persistence = (manager as unknown as { persistence: { create: (tournament: unknown, token: string) => Promise<void>; update: (tournament: unknown) => Promise<void> } }).persistence;
+    vi.spyOn(persistence, "create").mockResolvedValue();
+    vi.spyOn(persistence, "update").mockResolvedValue();
+    const created = manager.createTournament(`Copa ${capacity}`, "random", "single_elimination", { capacity })!;
+    await manager.confirmCreation(created.tournament.id);
+    const { tournament, adminToken } = created;
+    for (let index = 0; index < capacity + 1; index++) manager.addParticipant(tournament.id, adminToken, `MC ${index + 1}`);
+    const absentId = tournament.participants[0].userId;
+    expect(manager.substituteParticipant(tournament.id, adminToken, absentId)).toBe(tournament);
+    expect(tournament.participants[0].alias).toBe(`MC ${capacity + 1}`);
+    expect(manager.confirmParticipants(tournament.id, adminToken)).toBe(tournament);
+    expect(manager.sortParticipants(tournament.id, adminToken)).toBe(tournament);
+    const order = tournament.participants.map(p => p.userId);
+    expect(manager.reorderParticipants(tournament.id, adminToken, [...order].reverse())).toBe(tournament);
+    expect(manager.startTournament(tournament.id, adminToken, getDefaultModeConfig("clasico"))).toBe(tournament);
+    for (const phase of tournament.phases) {
+      for (const match of phase.battles) {
+        expect(match.battleId).toBeTruthy();
+        expect(manager.recordWinner(tournament.id, adminToken, match.battleId!, match.mc1Id!)).toBe(tournament);
+      }
+    }
+    expect(tournament.status).toBe("finished");
+    expect(tournament.winnerId).toBeTruthy();
+    expect(tournament.auditLog.map(entry => entry.action)).toEqual(expect.arrayContaining(["substitute", "confirm", "sort", "reorder"]));
+  });
+
   it("separa la carga inicial entre titulares y suplentes según la capacidad", () => {
     const manager = new TournamentRoomManager(new BattleRoomManager());
     const result = manager.createTournamentWithParticipants("Copa", "manual", "single_elimination", ["A", "B", "C", "D", "E", "F", "G", "H"], { capacity: 4 });
