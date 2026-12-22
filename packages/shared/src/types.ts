@@ -96,6 +96,8 @@ export interface Sheet {
 export type JuryAction = { type:"jury"; layout?:JudgeLayout|null; action:"layout"|"prepare"|"mark"|"confirm"|"announce";
   method?:Method; ready?:boolean; cell?:string; value?:number|null; choice?:string; revision:string };
 export interface Battle {
+  incidents?: { at:string; message:string }[];
+  initialMode?: BattleModeConfig;
   jury?: { sheets:Record<string,Sheet>; revision:string; released?:boolean };
   progress?: { id:string; ready:boolean; voted:boolean }[];
   preview?: string;
@@ -168,6 +170,8 @@ export interface TournamentAuditEntry {
 }
 
 export interface JuryMonitorRoom {
+  revision?:string;
+  incidents?:Battle["incidents"];
   id: string;
   stage: "lobby" | "paused" | "battle" | "voting" | "announcement" | "result";
   round: number;

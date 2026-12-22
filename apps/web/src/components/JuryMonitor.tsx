@@ -84,6 +84,74 @@ function useMonitor(id: string, token: string, finished: boolean) {
   return { ...data, error: finished ? "" : error };
 }
 
+function History({id,token,battleId}:{id:string;token:string;battleId:string}){
+  const [items,setItems]=useState<Room["incidents"]>();
+  const [failed,fail]=useState(false);
+  useEffect(()=>{
+    const controller=new AbortController();
+    fetch((process.env.NEXT_PUBLIC_WS_URL||"")+"/api/tournaments/"+id+"/jury/history",{
+      method:"POST",signal:controller.signal,headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({adminToken:token,battleId})
+    }).then(res=>{if(!res.ok)throw Error();return res.json();}).then(setItems)
+      .catch(()=>{if(!controller.signal.aborted)fail(true);});
+    return ()=>controller.abort();
+  },[battleId,id,token]);
+  return <details><summary className="cursor-pointer">Registro de incidencias</summary>
+    {failed?"Registro no disponible":!items?"Consultando…":!items.length?"Sin incidencias":items.map((i,k)=>
+      <p key={k}>{new Date(i.at).toLocaleString("es-CL")} · {i.message}</p>)}</details>
+}
+
+function Contingency({room,id,token}:{room:Room;id:string;token:string}){
+  const [link,setLink]=useState("");
+  const [error,setError]=useState("");
+  const [busy,setBusy]=useState(false);
+  const repeat=room.stage!=="lobby";
+  async function send(alias:string,next?:string,reason?:string){
+    if(next&&!window.confirm("¿Sustituir a "+alias+" por "+next+" solo en este cruce? "+
+      (repeat?"Se anularán todos los votos y planillas del intento. La batalla volverá al inicio.":"Se revocará el acceso anterior.")))return;
+    setBusy(true);setError("");setLink("");
+    try{
+      const res=await fetch((process.env.NEXT_PUBLIC_WS_URL||"")+"/api/tournaments/"+id+"/jury/contingency",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({adminToken:token,battleId:room.id,alias,next,reason,repeat,revision:room.revision})
+      });
+      const data=await res.json();
+      if(!res.ok)throw Error(data.error||"Consulta el estado de la mesa.");
+      setLink(location.origin+"/tournament?id="+id+"#"+new URLSearchParams({room:room.id,judge:next??alias,pass:data.pass}));
+    }catch(err){setError(err instanceof Error&&!(err instanceof SyntaxError)?err.message:"Actualiza la mesa antes de continuar.");}
+    finally{setBusy(false);}
+  }
+  return <div className="space-y-3">
+    {room.stage!=="result"&&room.seats.filter(s=>s.connection!=="online").map(s=>
+      <section key={s.alias} className="rounded-xl border border-amber-400/30 bg-amber-400/5 p-4">
+        <strong className="text-amber-200">{s.alias} · {connections[s.connection]}</strong>
+        <p className="my-2 text-sm">{s.voted?"Voto confirmado y conservado. El host puede anunciar cuando la mesa esté completa.":
+          s.connection==="offline"?"Para recuperar su plaza, el juez debe volver a abrir la sala desde su sesión original.":"Comparte la invitación privada con este juez."}</p>
+        {s.connection==="absent"&&<Button variant="secondary" disabled={busy} onClick={()=>send(s.alias)}>Obtener invitación</Button>}
+        {!s.voted&&<details className="mt-3"><summary className="cursor-pointer">Gestionar ausencia</summary>
+          <p className="my-3 text-sm">{repeat?"El suplente deberá presenciar la batalla completa. Se anularán todas las evaluaciones de este intento.":"El cambio solo afecta a este cruce."}</p>
+          <form className="flex flex-wrap gap-3" onSubmit={event=>{
+            event.preventDefault();const form=new FormData(event.currentTarget);
+            void send(s.alias,String(form.get("alias")).trim(),String(form.get("reason")));
+          }}>
+            <input className="min-h-11 max-w-full rounded-lg bg-zinc-900 px-3" required name="alias" aria-label="Alias del suplente" placeholder="Alias del suplente" maxLength={30}/>
+            <select className="min-h-11 max-w-full rounded-lg bg-zinc-900 px-3" name="reason" aria-label="Motivo">
+              <option>Desconexión prolongada</option><option>Retiro del juez</option><option>Fallo del dispositivo</option>
+            </select>
+            <Button type="submit" disabled={busy}>{repeat?"Sustituir y repetir":"Sustituir juez"}</Button>
+          </form></details>}
+      </section>)}
+    {link&&<label className="block">Invitación privada del cruce · copia y comparte con el juez
+      <input readOnly className="block w-full rounded-lg bg-zinc-900 p-3" value={link} onFocus={e=>e.target.select()}/></label>}
+    {error&&<p role="alert">{error}</p>}
+    {!!room.incidents?.length&&<details open className="rounded-xl border border-white/15 p-4">
+      <summary className="cursor-pointer font-bold">Registro de incidencias</summary>
+      <ol className="mt-2 max-h-48 overflow-auto text-sm">{room.incidents.slice().reverse().map((i,k)=>
+        <li key={k} className="py-1"><time className="text-gray-400">{new Date(i.at).toLocaleString("es-CL")}</time> · {i.message}</li>)}</ol>
+    </details>}
+  </div>
+}
+
 type Props = { tournament: Tournament; token: string; openBattle: (id: string) => Promise<void> };
 
 export function JuryMonitor({ tournament: t, token, openBattle }: Props) {
@@ -153,6 +221,8 @@ export function JuryMonitor({ tournament: t, token, openBattle }: Props) {
         {room && (room.liveVotes ? " · Voto en vivo" : " · Voto secreto")}
         {winnerId && <strong className="text-emerald-300"> · Ganador · {alias(winnerId)}</strong>}</p>
     </div>
+    {winnerId&&battleId&&<History key={battleId} battleId={battleId} id={t.id} token={token}/>}
+    {room&&<Contingency key={room.id} room={room} id={t.id} token={token}/>}
     <div className="grid gap-4 lg:grid-cols-[1.8fr_1fr]">
       <div className="rounded-2xl border border-white/10 bg-white/5">
         <div className="flex flex-wrap items-center justify-between gap-2 p-4">

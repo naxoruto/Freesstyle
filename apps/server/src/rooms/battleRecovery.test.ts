@@ -10,6 +10,26 @@ afterAll(async () => {
 });
 
 describe("durable lobby sessions", () => {
+  it("recupera al juez y persiste su reemplazo sin reactivar la sesión anterior",async()=>{
+    const manager=new BattleRoomManager();
+    const room=await manager.createBattleDurably({individual:true,table:{phase:"Final",seats:["Alba"],tournamentId:"test"}});
+    roomIds.push(room.id);
+    expect(manager.joinBattle(room.id,"old",{id:"judge-a",alias:"Alba",name:"Alba",role:"judge"})).toBeTruthy();
+    const session=manager.getSessionId("old")!;
+    await manager.persistSessionForSocket("old");
+    manager.handleDisconnect("old");
+    expect(manager.reconnect(room.id,session,"back")).toHaveProperty("battle");
+    manager.handleDisconnect("back");
+    expect(await manager.replaceAbsent(room,"Alba","Diego",room.jury!.revision,false,"Retiro del juez")).toBeUndefined();
+    expect(manager.reconnect(room.id,session,"stale")).toHaveProperty("error");
+    const restored=new BattleRoomManager();
+    await restored.loadLobbyBattlesFromDb();
+    const saved=restored.listBattles().find(b=>b.id===room.id)!;
+    expect(saved.mode.table?.seats).toEqual(["Diego"]);
+    expect(saved.judges).toHaveLength(0);
+    expect(saved.incidents).toHaveLength(4);
+    expect(await restored.reconnectPersisted(room.id,session,"stale")).toHaveProperty("error");
+  });
   it("restores an administrator with their token after restarting the manager", async () => {
     const original = new BattleRoomManager();
     const room = await original.createBattleDurably();

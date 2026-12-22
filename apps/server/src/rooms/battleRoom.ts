@@ -105,6 +105,7 @@ export class BattleRoomManager {
     };
     if (battleMode.plan) this.applyPlan(battle, battleMode);
     if (replicaConfig) battle.replicaConfig = { ...replicaConfig, mode: { ...replicaConfig.mode } };
+    if (battle.mode.table) battle.initialMode=structuredClone(battle.mode);
     resetJury(battle);
     this.battles.set(id, battle);
     this.adminTokens.set(id, uuid());
@@ -419,6 +420,11 @@ export class BattleRoomManager {
 
     this.sessions.set(sessionId, session);
 
+    if (battle?.mode.table && battle.status!=="finished" && session.identities.has("judge")) {
+      this.syncMembers(battle);
+      this.recordIncident(battle,session.identity.alias+" perdió la conexión");
+      return {battleId};
+    }
     session.cleanupTimer = setTimeout(() => {
       this.cleanupDisconnectedSession(battleId, sessionId);
     }, windowMs);
@@ -443,7 +449,9 @@ export class BattleRoomManager {
       : Number.MAX_SAFE_INTEGER;
 
     const windowMs = battle.status === "in_progress" || battle.status === "replica" ? ACTIVE_RECONNECT_WINDOW_MS : DEFAULT_RECONNECT_WINDOW_MS;
-    if (disconnectedMs > windowMs) {
+    const reservedSeat=battle.mode.table && battle.status!=="finished" &&
+      session.identities.has("judge") && battle.judges.some(j=>j.id===session.identity.userId);
+    if (disconnectedMs > windowMs && !reservedSeat) {
       this.cleanupDisconnectedSession(normalizedId, sessionId);
       return { error: "La sesión ha expirado" };
     }
@@ -455,6 +463,7 @@ export class BattleRoomManager {
 
     session.connected = true;
     session.disconnectedAt = null;
+    if(battle.mode.table && session.identities.has("judge")) this.recordIncident(battle,session.identity.alias+" recuperó su plaza");
 
     const socketUser: SocketUser = {
       socketId: newSocketId,
@@ -1442,6 +1451,55 @@ export class BattleRoomManager {
   }
 
   async saveTableState(b:Battle){await this.persistence.update(b);}
+
+  private recordIncident(b:Battle,message:string){
+    b.incidents=[...(b.incidents??[]),{at:new Date().toISOString(),message}];
+  }
+
+  async replaceAbsent(b:Battle, alias:string, next:string, revision:string, repeat:boolean, reason:string){
+    const table=b.mode.table;
+    const judge=b.judges.find(j=>j.alias===alias);
+    if(!table || !b.jury || revision!==b.jury.revision || !table.seats.includes(alias) ||
+       b.status==="finished" || b.roundPhase==="round_result" || b.jury.released ||
+       repeat!==(b.status!=="lobby") || (judge && (b.jury.sheets[judge.id]?.vote ||
+       b.members.some(m=>m.userId===judge.id && m.connected)))) return "La plaza cambió o ya votó. Actualiza la mesa.";
+    if(!/^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,29}$/u.test(next) ||
+       [...table.seats,...b.members.map(m=>m.alias),...b.participants.map(p=>p.alias)].some(n=>n.toLowerCase()===next.toLowerCase()))
+      return "Elige un alias distinto de los participantes y la mesa.";
+    if(b.replicaCount && !b.initialMode && !b.mode.plan) return "Falta la configuración original de este cruce.";
+    const copy=structuredClone(b);
+    const seats=table.seats.map(n=>n===alias?next:n);
+    const mode={...(copy.initialMode??copy.mode),table:{...table,seats}};
+    copy.mode=mode;
+    if(mode.plan)this.applyPlan(copy,mode);
+    if(copy.replicaConfig)copy.replicaConfig.mode.table=mode.table;
+    copy.initialMode=structuredClone(copy.mode);
+    copy.judges=copy.judges.filter(j=>j.id!==judge?.id);
+    copy.members=copy.members.filter(m=>m.userId!==judge?.id);
+    for(const p of copy.participants)Object.assign(p,{currentScore:0,roundsWon:0,isActive:false});
+    Object.assign(copy,{status:"lobby",roundPhase:"countdown",currentRound:0,currentTurn:"",currentWord:undefined,
+      pendingEntry:undefined,phaseDeadline:undefined,phaseToken:uuid(),timeRemaining:0,entriesRemaining:{},
+      totalScores:{},roundResults:[],turnSequenceIndex:0,replicaCount:0,recovery:undefined});
+    resetJury(copy);
+    for(const j of copy.judges){
+      const old=b.jury.sheets[j.id];
+      if(old)copy.jury!.sheets[j.id]=repeat?{method:mode.table.method??old.method,layout:old.layout,ready:false,notes:{}}:old;
+    }
+    this.recordIncident(copy, "Organización · "+alias+" → "+next+" · "+reason+
+      (repeat?" · Intento anulado. Repetición desde el inicio.":" · Sustitución previa al inicio."));
+    await this.persistence.replaceSeat(copy,judge?.id);
+    this.cancelPhaseTimer(b.id);
+    this.phaseTokens.set(b.id,copy.phaseToken!);
+    this.recoveryPaused.delete(b.id);
+    if(judge){
+      this.offlineMembers.get(b.id)?.delete(judge.id);
+      for(const [key,s] of this.sessions)if(s.battleId===b.id && s.identity.userId===judge.id){
+        clearTimeout(s.cleanupTimer);
+        this.sessions.delete(key);
+      }
+    }
+    Object.assign(b,copy);
+  }
 
   async juryAction(socketId:string,event:import("@freestyle/shared").JuryAction){
     const b=this.findBattleBySocket(socketId);

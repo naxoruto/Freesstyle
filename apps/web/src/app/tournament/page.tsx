@@ -49,6 +49,13 @@ export default function TournamentPage() {
     if (!id) return;
     const hash=new URLSearchParams(window.location.hash.slice(1));
     const alias=hash.get("judge"),pass=hash.get("pass");
+    const room=hash.get("room");
+    if(alias && pass && room && /^[a-z0-9-]+$/i.test(room)){
+      sessionStorage.setItem("battle_pending_"+room,JSON.stringify({alias,judgePass:pass}));
+      sessionStorage.setItem("battle_return_"+room,JSON.stringify({returnTo:"tournament",tournamentId:id}));
+      window.location.replace("/battle/"+room);
+      return;
+    }
     if(alias&&pass){
       sessionStorage.setItem("seat_"+id,JSON.stringify({alias,pass}));
       window.history.replaceState(null,"",window.location.pathname+window.location.search);

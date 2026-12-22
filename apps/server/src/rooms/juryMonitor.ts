@@ -23,6 +23,7 @@ export function monitorRooms(tournament: Tournament, rooms: Battle[]): JuryMonit
       : b.status === "finished" || b.roundPhase === "round_result" ? "result"
       : b.roundPhase === "voting" ? (pending ? "announcement" : "voting") : "battle";
     result.push({
+      revision:b.jury.revision, incidents:b.incidents,
       id: b.id, stage, round: b.currentRound, replica: b.replicaCount, liveVotes: !!b.mode.liveVotes,
       host: host && { alias: host.alias, connected: host.connected }, seats,
     });

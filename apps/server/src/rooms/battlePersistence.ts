@@ -10,7 +10,7 @@ function serializeBattle(battle: Battle): Prisma.LiveBattleCreateInput {
   return {
     id: battle.id,
     ...(battle.mode.table ? {participants:{create:battle.participants}} : {}),
-    modeConfig: { ...battle.mode, savedJury:battle.jury } as unknown as Prisma.JsonObject,
+    modeConfig: { ...battle.mode, incidents:battle.incidents, initialMode:battle.initialMode, savedJury:battle.jury } as unknown as Prisma.JsonObject,
     status: battle.status,
     currentRound: battle.currentRound,
     roundPhase: battle.roundPhase,
@@ -35,7 +35,7 @@ function serializeBattleUpdate(snapshot: Battle): Prisma.LiveBattleUpdateInput {
   return {
     phaseToken: snapshot.phaseToken ?? null,
     phaseDeadline: snapshot.phaseDeadline ? new Date(snapshot.phaseDeadline) : null,
-    modeConfig: { ...snapshot.mode, savedJury:snapshot.jury } as unknown as Prisma.JsonObject,
+    modeConfig: { ...snapshot.mode, incidents:snapshot.incidents, initialMode:snapshot.initialMode, savedJury:snapshot.jury } as unknown as Prisma.JsonObject,
     status: snapshot.status,
     currentRound: snapshot.currentRound,
     roundPhase: snapshot.roundPhase,
@@ -101,10 +101,10 @@ function deserializeBattle(
     memberMap.set(adminId, member);
   }
 
-  const {savedJury, ...mode}=row.modeConfig as BattleModeConfig & {savedJury?:Battle["jury"]};
+  const {savedJury, incidents, initialMode, ...mode}=row.modeConfig as BattleModeConfig & Pick<Battle,"incidents"|"initialMode"> & {savedJury?:Battle["jury"]};
   return {
     id: row.id,
-    jury:savedJury,
+    jury:savedJury, incidents, initialMode,
     mode,
     status: row.status as Battle["status"],
     currentRound: row.currentRound,
@@ -317,6 +317,19 @@ export class BattlePersistence {
         judgeVotes: r.judgeVotes,
       })),
     });
+  }
+
+  async replaceSeat(b: Battle, userId?:string) {
+    const roomId=b.id;
+    await this.enqueueBattleWrite(roomId,()=>prisma.$transaction(async tx=>{
+      await tx.liveBattle.update({where:{id:roomId},data:serializeBattleUpdate(b)});
+      if(userId){
+        await tx.liveBattleSession.deleteMany({where:{roomId,userId}});
+        await tx.liveBattleJudge.deleteMany({where:{roomId,userId}});
+      }
+      await tx.liveBattleRoundResult.deleteMany({where:{roomId}});
+      await tx.liveBattleParticipant.updateMany({where:{roomId},data:{currentScore:0,roundsWon:0,isActive:false}});
+    }));
   }
 
   async update(battle: Battle): Promise<Battle> {

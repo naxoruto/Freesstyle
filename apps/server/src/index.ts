@@ -409,6 +409,45 @@ app.post("/api/tournaments/:id/jury/monitor", (req, res) => {
   res.json(monitorRooms(tournament, battleManager.listBattles()));
 });
 
+app.post("/api/tournaments/:id/jury/history",async(req,res)=>{
+  res.set("Cache-Control","private, no-store");
+  const {adminToken,battleId}=req.body??{};
+  if(typeof adminToken!=="string" || !tournamentManager.canMonitorJury(req.params.id,adminToken)){
+    res.sendStatus(403);return;
+  }
+  if(typeof battleId!=="string"){res.sendStatus(400);return;}
+  try{
+    const row=await prisma.liveBattle.findUnique({where:{id:battleId},select:{modeConfig:true}});
+    const config=row?.modeConfig as {table?:{tournamentId:string};incidents?:{at:string;message:string}[]}|undefined;
+    if(config?.table?.tournamentId!==req.params.id){res.sendStatus(404);return;}
+    res.json((config.incidents??[]).map(({at,message})=>({at,message})));
+  }catch{res.sendStatus(500);}
+});
+
+app.post("/api/tournaments/:id/jury/contingency",(req,res)=>{
+  res.set("Cache-Control","private, no-store");
+  const {adminToken,battleId,alias,next,revision,repeat,reason}=req.body??{};
+  const id=req.params.id;
+  if(typeof adminToken!=="string" || !tournamentManager.canMonitorJury(id,adminToken))return void res.sendStatus(403);
+  if(typeof battleId!=="string" || typeof alias!=="string")return void res.sendStatus(400);
+  enqueueRoomTask(battleId,async()=>{
+    try{
+      const t=tournamentManager.getTournament(id);
+      const b=battleManager.listBattles().find(r=>r.id===battleId);
+      if(!t || t.status!=="in_progress" || !b || blockedBattles.has(battleId) ||
+        !monitorRooms(t,[b]).some(r=>r.seats.some(s=>s.alias===alias)))return void res.sendStatus(409);
+      if(next!==undefined){
+        if(typeof next!=="string" || !["Desconexión prolongada","Retiro del juez","Fallo del dispositivo"].includes(reason))
+          return void res.sendStatus(400);
+        const error=await battleManager.replaceAbsent(b,alias,next,revision,repeat,reason);
+        if(error)return void res.status(409).json({error});
+        broadcast(b);
+      }
+      res.json({pass:tournamentManager.seatLink(t,next??alias,battleId)});
+    }catch{res.status(500).json({error:"No se pudo guardar el cambio. Revisa la mesa."});}
+  });
+});
+
 app.get("/api/tournaments/:id", (req, res) => {
   const tournament = tournamentManager.getTournament(req.params.id);
   if (!tournament) { res.status(404).json({ error: "Torneo no encontrado" }); return; }
@@ -547,6 +586,7 @@ io.on("connection", (socket) => {
       if (result && !blockedBattles.has(result.battleId)) {
         const battle = battleManager.listBattles().find(b => b.id === result.battleId);
         if (battle) {
+          if(battle.mode.table)await battleManager.saveTableState(battle);
           broadcast(battle);
           if (battleManager.isRoomVoteComplete(result.battleId)) await advanceAndBroadcast(result.battleId);
         }
@@ -737,7 +777,10 @@ io.on("connection", (socket) => {
       case "battle:reconnect": {
         const result = await battleManager.reconnectPersisted(event.battleId, event.sessionId, socket.id);
         if ("error" in result) { socket.emit("battle:error", { message: result.error }); return; }
-        try { await battleManager.persistSessionForSocket(socket.id); }
+        try {
+          await battleManager.persistSessionForSocket(socket.id);
+          if(result.battle.mode.table)await battleManager.saveTableState(result.battle);
+        }
         catch (error) { console.error("No se pudo renovar la sesión", error); blockBattle(result.battle.id, "No se pudo recuperar la sesión."); socket.emit("battle:error", { message: "No se pudo recuperar la sesión." }); socket.disconnect(true); return; }
         startHeartbeat();
         socket.join(result.battle.id);

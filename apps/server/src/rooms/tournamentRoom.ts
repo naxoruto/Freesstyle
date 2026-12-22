@@ -353,6 +353,10 @@ export class TournamentRoomManager {
     return table;
   }
 
+  seatLink(t:Tournament,alias:string,roomId:string){
+    return createHmac("sha256",this.adminTokens.get(t.id)!).update(JSON.stringify([t.id,roomId,alias])).digest("hex");
+  }
+
   private pass(t:Tournament,alias:string){
     return createHmac("sha256",this.adminTokens.get(t.id)!).update(JSON.stringify([t.id,alias])).digest("hex");
   }
@@ -370,7 +374,7 @@ export class TournamentRoomManager {
     if(!table || b?.status!=="lobby")return;
     const t=this.getTournament(table.tournamentId);
     if(!t?.judgeTable || t.status!=="in_progress")return;
-    const alias=table.seats.find(n=>this.pass(t,n)===pass);
+    const alias=table.seats.find(n=>this.pass(t,n)===pass || this.seatLink(t,n,b.id)===pass);
     if(!alias || b.judges.some(j=>j.alias===alias))return;
     return alias;
   }

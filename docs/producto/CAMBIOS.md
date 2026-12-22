@@ -1,5 +1,11 @@
 # Cambios y prioridades
 
+## E10 · Contingencias del jurado
+
+El organizador puede sustituir a un juez ausente en el cruce seleccionado. Antes del inicio se conserva la preparación de los demás. Una vez iniciado el cruce, la sustitución requiere confirmar la repetición completa. Se revoca la sesión anterior, se anulan las evaluaciones y se vuelve a preparación. El suplente entra por invitación privada y debe confirmar su método. La desconexión por sí sola conserva las planillas y permite volver con la sesión original. Un voto confirmado impide sustituir esa plaza y cuenta para el anuncio. El registro privado incluye desconexiones, recuperaciones y sustituciones con motivo.
+
+Verificación con PostgreSQL descartable y pnpm check, 292 pruebas aprobadas. Queda pendiente repetir el recorrido multisesión en navegador con la interfaz nueva. La evidencia de Misión 03 corresponde al comportamiento anterior.
+
 ## Misión 03 · consolidación y validación integral del MVP (22/12/2026)
 
 Se creó `codex/mision-03-integracion` desde `345f750` (incluye Misión 03 y Fase 2) y se integró una sola vez `codex/pantalla-publica` (`907df45`) mediante merge normal en `ee83d3a`; el conflicto de este archivo conservó ambos registros. Se añadió al script existente `--scenario ui-public`: recorrido de Chrome con ocho actores aislados, dos salidas públicas y validación P01–P14, U01–U14 y las siete batallas, sin API/sockets manuales ni credenciales inyectadas; se incorporaron R5 y R6 a `recovery`. Se corrigió **D-02 (P1)**: las rondas por entradas con apertura fija (`Primer MC`, `Segundo MC`, `Alternar`) quedaban en `countdown` porque `battle:start` no programaba el temporizador; ahora solo se espera la moneda cuando falta `coin.opener` (`needsOpeningCoin`, regresión en `tournamentEntries.test.ts`, commit `3ef98fa`).

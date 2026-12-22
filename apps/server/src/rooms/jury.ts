@@ -33,7 +33,7 @@ export function view(b:Battle,id=""):Battle {
     && (member?.roles.includes("judge") ? !!sheets[id]?.vote : member?.roles.includes("spectator"));
   const visible=Object.fromEntries(b.judges.filter(j=>live || j.id===id).map(j=>[j.id,sheets[j.id]]));
   const preview=b.mode.manualAnnouncement && complete(b) && canAnnounce(b,id) ? tally(b).winnerId??"@replica":undefined;
-  return {...b,progress,preview,jury:{revision,sheets:visible}};
+  return {...b,incidents:undefined,initialMode:undefined,progress,preview,jury:{revision,sheets:visible}};
 }
 
 export function act(b:Battle,id:string,e:JuryAction){
