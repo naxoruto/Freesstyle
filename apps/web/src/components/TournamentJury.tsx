@@ -28,7 +28,7 @@ export function TournamentJury({t,token,save,loading}:{t:Tournament;token:string
     }else setMessage("Revisa cada mesa. Usa 1, 3 o 5 nombres diferentes.");
   }
   return <Panel className="space-y-4">
-    <h2 className="font-battle text-2xl">Mesa de jueces</h2>
+    <h2 className="font-battle text-2xl">{token && t.status !== "setup" ? "Integrantes y reglas" : "Mesa de jueces"}</h2>
     <p>{t.judgeTable?.seats.join(" · ")??"Sin mesa permanente"}</p>
     {t.judgeTable&&Object.entries(t.judgeTable.exceptions).map(([phase,e])=>
       <p key={phase}>{phase} · {e.seats.join(", ")} · {e.method?methods[e.method]:"Elección individual"}</p>)}

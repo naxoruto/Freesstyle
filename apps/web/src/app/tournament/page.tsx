@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createDefaultConfig, normalizeConfig, validateConfig, type BattleModeConfig, type Tournament, type TournamentType } from "@freestyle/shared";
+import { JuryMonitor } from "../../components/JuryMonitor";
 import { TournamentJury } from "../../components/TournamentJury";
 import { BattleModeSelector } from "../../components/BattleModeSelector";
 import { Alert, Button, ButtonLink, Panel, TextArea, TextField } from "../../components/ui";
@@ -266,6 +267,8 @@ export default function TournamentPage() {
       <p className="text-xs uppercase tracking-[0.3em] text-red-500">Formato eliminatorio</p>
       <h1 className="mt-2 font-battle text-5xl font-black uppercase italic">Torneos</h1>
 
+      {step === "active" && tournament?.judgeTable && adminToken &&
+        <JuryMonitor key={tournament.id} tournament={tournament} token={adminToken} openBattle={openBattle} />}
       {tournament && tournament.type!=="king_of_the_hill" && (adminToken||tournament.judgeTable) &&
         <TournamentJury key={tournament.id} t={tournament} token={adminToken} loading={loading}
           save={table=>updateSetup("/jury","PUT",{table})}/>}

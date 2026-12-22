@@ -166,6 +166,16 @@ export interface TournamentAuditEntry {
   detail: string;
 }
 
+export interface JuryMonitorRoom {
+  id: string;
+  stage: "lobby" | "paused" | "battle" | "voting" | "announcement" | "result";
+  round: number;
+  replica: number;
+  liveVotes: boolean;
+  host?: { alias: string; connected: boolean };
+  seats: { alias: string; connection: "absent" | "online" | "offline"; ready: boolean; voted: boolean }[];
+}
+
 export interface JudgeTable {
   seats:string[];
   exceptions:Record<string,{seats:string[];method?:Method}>;

@@ -1,8 +1,10 @@
 # Cambios y prioridades
 
-## Propuesta de panel del organizador
+## Seguimiento del jurado para el organizador
 
-La [maqueta del panel de jurado](propuestas/panel-jurado.html) simula la preparación, los votos secretos, una réplica, la desconexión del host y el avance del cuadro. Los controles de simulación solo modifican datos locales ficticios. La propuesta sigue pendiente de validación.
+El organizador de un torneo iniciado con mesa puede seleccionar fase y cruce, consultar conexión, preparación y votos confirmados y abrir la sala para gestionar el anuncio con los permisos existentes. La consulta privada excluye notas y elecciones individuales. El panel se actualiza cada tres segundos con la pestaña visible. La actividad refleja los cambios observados durante la sesión y puede omitir transiciones entre consultas. El cuadro conserva su actualización independiente cada cinco segundos.
+
+La [maqueta del panel de jurado](propuestas/panel-jurado.html) conserva los controles de simulación para demostraciones. La aplicación usa los datos de las salas reales.
 
 ## Mesa de jueces en torneos
 
