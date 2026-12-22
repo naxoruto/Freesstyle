@@ -1,5 +1,7 @@
 # Índice del proyecto — Freestyle Arena
 
+Encargo para la IA ejecutora · [Misión 03 · Consolidación y validación del MVP desde la interfaz](docs/producto/MISION-03-CONSOLIDACION-MVP.md). Pendiente de ejecución.
+
 Este es el punto de entrada para personas y asistentes de IA. Leerlo antes de elegir tareas o tomar un plan antiguo como vigente.
 
 ## Orden de lectura
