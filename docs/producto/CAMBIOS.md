@@ -1,5 +1,9 @@
 # Cambios y prioridades
 
+## Propuesta de pantalla pública
+
+La [maqueta de proyección y streaming](propuestas/pantalla-publica.html) funciona localmente con datos simulados. Abre la salida limpia en una segunda ventana y haz doble clic para proyectarla. La vista de streaming deja espacio para cámara y usa transparencia en los rótulos. El cuadro y las pausas ocupan toda la pantalla. El anuncio manual revela un marcador ficticio. La maqueta no está conectada a las salas ni a OBS.
+
 ## Torneos con rondas por entradas
 
 En creación o en «Configurar mesa», activa «Personalizar rondas por entradas». Cada ronda tiene formato, apertura y entre 1 y 24 entradas por MC. Las plantillas son editables. Temática y Personajes requieren una consigna pública. Las fases heredan la base hasta personalizarlas, momento en que conservan una copia completa. «Restaurar base» vuelve a vincularlas. Las excepciones de integrantes y método se configuran en la mesa y tienen prioridad. El voto individual permite combinar FMS, rondas ganadas, acumulado y voto libre. Las réplicas se votan libremente.
