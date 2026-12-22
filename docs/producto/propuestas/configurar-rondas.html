@@ -1,3 +1,6 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maqueta · configuración 1vs1</title>
 <style>
   #round-setup-study .setup-preview-label { margin: 0 0 12px; font: 12px/1.5 system-ui,sans-serif; color: light-dark(#59616d,#aab1bd); }
   #round-setup-study .setup-app { --s-bg:light-dark(#f6f5f2,#090b10); --s-panel:light-dark(#fff,#11161e); --s-text:light-dark(#19212b,#f0f2f5); --s-muted:light-dark(#596371,#a6b0bf); --s-line:light-dark(#d8dce1,#303844); --s-red:light-dark(#b91829,#ff6971); --s-soft:light-dark(#fff0ef,#28151c); color:var(--s-text); background:var(--s-bg); border:1px solid var(--s-line); border-radius:6px; font:14px/1.5 system-ui,sans-serif; padding:24px; }
@@ -41,9 +44,11 @@
   #round-setup-study .setup-save { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:22px; }
   #round-setup-study .setup-save small { color:var(--s-muted); font-size:12px; flex:1; min-width:180px; }
   #round-setup-study .setup-lobby-line { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0; color:var(--s-muted); font-size:12px; }
+  body { margin:0; padding:clamp(12px,3vw,36px); background:#090b10; }
+  #round-setup-study { max-width:900px; margin:auto; }
   @media(max-width:480px) { #round-setup-study .setup-app { padding:16px; } #round-setup-study h2 { font-size:23px; } #round-setup-study .setup-head { flex-wrap:wrap; } #round-setup-study .setup-row { align-items:flex-start; } #round-setup-study .setup-grid { gap:6px; } #round-setup-study .setup-button { padding:10px; } }
   @media(pointer:coarse) { #round-setup-study .setup-tabs .setup-button { min-height:44px; } #round-setup-study .setup-count input { font-size:16px; } }
-</style>
+</style></head><body>
 <div id="round-setup-study" class="viz-dotted-background">
   <p class="setup-preview-label">Propuesta de diseño · formato personal con datos de ejemplo · cifras no definitivas</p>
   <section class="setup-app" aria-label="Configuración guiada de rondas">
@@ -79,6 +84,7 @@
           <div class="setup-group"><h3>¿Quién ve la votación mientras rapean?</h3><div class="setup-grid"><button type="button" class="setup-button cursor-interaction" data-vote="secret"><strong>Voto secreto</strong><small>Cada juez ve sus propias notas.</small></button><button type="button" class="setup-button cursor-interaction" data-vote="live"><strong>En vivo</strong><small>El público puede seguir las notas. Los MC no las ven.</small></button></div></div>
           <div class="setup-group"><h3>¿Cómo se anuncia el ganador?</h3><div class="setup-grid"><button type="button" class="setup-button cursor-interaction" data-delivery="all"><strong>En todas las pantallas</strong><small>El ganador aparece automáticamente.</small></button><button type="button" class="setup-button cursor-interaction" data-delivery="manual"><strong>Lo anuncia el host</strong><small>Sin host, lo anuncia el organizador.</small></button></div></div>
         </div>
+        <div class="setup-group"><h3>¿Cuántas réplicas se permiten?</h3><div class="setup-grid"><button type="button" class="setup-button" data-replicas="0">Ninguna</button><button type="button" class="setup-button" data-replicas="1">Una</button><button type="button" class="setup-button" data-replicas="2">Dos</button><button type="button" class="setup-button" data-replicas="3">Tres</button></div></div>
         <p class="setup-help">La votación, el anuncio y las réplicas se eligen para cada batalla. Cada juez elige su propio método.</p>
       </div>
       <div class="setup-footer"><button type="button" class="setup-button setup-plain cursor-interaction" data-action="back">← Volver a las rondas</button><button type="button" class="setup-button setup-primary cursor-interaction" data-action="lobby">Ir al lobby →</button></div>
@@ -110,7 +116,7 @@
   const contentKeys = contents.map(item => item[0]);
   const exchanges = [[4,'4×4','Intercambios cortos.'],[8,'8×8','Dos patrones en cada intervención.'],[12,'12×12','30 segundos en cada intervención.'],[16,'16×16','Un minuto, con ida y vuelta.']];
   const blank = () => ({content:'libre',exchange:4,entries:4});
-  const state = {view:'count',active:0,rounds:[blank(),{content:'concepto',exchange:12,entries:2}],saved:[],vote:'secret',delivery:'all',rules:false,fromLobby:false};
+  const state = {view:'count',active:0,rounds:[blank(),{content:'concepto',exchange:12,entries:2}],saved:[],vote:'secret',delivery:'all',replicas:1,rules:false,fromLobby:false};
   state.saved = clone(state.rounds);
   const design = {help:true};
   function valid(r) { return contentKeys.includes(r.content) && [4,8,12,16].includes(r.exchange) && Number.isInteger(r.entries) && r.entries>=1 && r.entries<=5 && (r.exchange!==4 || r.entries>=3) && (r.exchange!==16 || r.entries===1) && (r.content!=='deluxe' || r.exchange===4); }
@@ -151,9 +157,10 @@
     find('setup-rule-controls').hidden=!state.rules;
     root.querySelectorAll('[data-vote]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.vote===state.vote));
     root.querySelectorAll('[data-delivery]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.delivery===state.delivery));
+    root.querySelectorAll('[data-replicas]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.replicas)===state.replicas));
     const vote=state.vote==='secret'?'Voto secreto':'Votación en vivo';
     const delivery=state.delivery==='all'?'Ganador automático para todos':'Anuncio del host u organizador';
-    find('setup-battle-summary').textContent=vote+' · '+delivery;
+    find('setup-battle-summary').textContent=vote+' · '+delivery+' · '+(state.replicas===0?'Sin réplicas':'Hasta '+state.replicas+' réplicas');
     find('setup-lobby-vote').textContent=vote; find('setup-lobby-delivery').textContent=delivery;
     root.querySelectorAll('.help-extra').forEach(el=>el.hidden=!design.help);
   }
@@ -164,7 +171,7 @@
     const saved=snapshot && snapshot.privateContent && snapshot.privateContent.state;
     if(!saved || !Array.isArray(saved.rounds) || saved.rounds.length<1 || saved.rounds.length>5 || !saved.rounds.every(item=>item && contentKeys.includes(item.content) && [null,4,8,12,16].includes(item.exchange) && (item.entries===null || Number.isInteger(item.entries) && item.entries>=1 && item.entries<=5)))return;
     state.rounds=clone(saved.rounds); state.active=Math.max(0,Math.min(Math.trunc(Number(saved.active)||0),state.rounds.length-1)); state.view=['count','edit','review','lobby'].includes(saved.view)?saved.view:'count';
-    state.vote=saved.vote==='live'?'live':'secret'; state.delivery=saved.delivery==='manual'?'manual':'all'; state.rules=!!saved.rules; state.fromLobby=!!saved.fromLobby;
+    state.vote=saved.vote==='live'?'live':'secret'; state.delivery=saved.delivery==='manual'?'manual':'all'; state.replicas=[0,1,2,3].includes(saved.replicas)?saved.replicas:1; state.rules=!!saved.rules; state.fromLobby=!!saved.fromLobby;
     state.saved=Array.isArray(saved.saved)?clone(saved.saved):clone(state.rounds);
   }
   root.addEventListener('click',event=>{
@@ -178,6 +185,7 @@
     else if(target.dataset.entries){r.entries=Number(target.dataset.entries);}
     else if(target.dataset.vote){state.vote=target.dataset.vote;}
     else if(target.dataset.delivery){state.delivery=target.dataset.delivery;}
+    else if(target.dataset.replicas!==undefined){state.replicas=Number(target.dataset.replicas);}
     else {
       const action=target.dataset.action;
       if(action==='begin'){state.view='edit';state.active=0;state.fromLobby=false;}
@@ -200,3 +208,4 @@
   if(globalThis.Tweak){const tweak=new Tweak({container:root.querySelector('.setup-app'),onChange:render});tweak.addToggle(design,'help',{label:'Mostrar explicaciones de apoyo'});}
 })();
 </script>
+</body></html>
