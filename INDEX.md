@@ -1,5 +1,7 @@
 # Índice del proyecto — Freestyle Arena
 
+[Auditoría visual de UX, estilo, navegación y móvil](docs/producto/AUDITORIA-VISUAL-2026-12-22.md) · Revisión aislada del producto.
+
 [Contexto para agentes](docs/agentes/CONTEXTO.md) · [Estado actual](docs/agentes/ESTADO-ACTUAL.md) · [Prompt M04](docs/agentes/misiones/M04-PROMPT.md) · [Plantilla reutilizable](docs/agentes/misiones/PLANTILLA.md)
 
 [Misión 04 · Validación multisesión de contingencias del jurado](docs/producto/MISION-04-CONTINGENCIAS-JURADO.md) · Encargo pendiente de ejecución en escritorio y móvil.
