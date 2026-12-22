@@ -10,11 +10,12 @@ Este es el punto de entrada para personas y asistentes de IA. Leerlo antes de el
 4. [Entorno local](docs/ENTORNO_LOCAL.md): configuración, migraciones y pruebas.
 5. [Recuperación de batallas](docs/RECUPERACION_BATALLAS.md): contrato técnico, verificaciones y límites.
 6. [Plan de validación del jurado en torneos](docs/producto/PLAN-VALIDACION-JURADO-TORNEOS.md) para ejecutar la simulación, comprobar casos extremos y evaluar mejoras propuestas.
-7. [Informe de validación del jurado en torneos](docs/producto/INFORME-JURADO-TORNEOS.md): recorrido principal automatizado y verde tras corregir réplicas; casos extremos, reinicios reales y `pnpm check` global todavía pendientes.
+7. [Informe de validación del jurado en torneos](docs/producto/INFORME-JURADO-TORNEOS.md): antecedente de la ejecución `main-after-fix-02` (recorrido principal verde tras corregir réplicas); los casos extremos, reinicios reales y `pnpm check` se completaron en la Fase 2.
+8. [Informe Fase 2 del jurado en torneos](docs/producto/INFORME-JURADO-TORNEOS-FASE-2.md): consolidación del panel, M01–M12, E01–E15, R1–R4 y verificaciones globales; [matriz de validación](docs/producto/MATRIZ-VALIDACION-JURADO.md), [decisiones pendientes](docs/producto/DECISIONES-PENDIENTES-JURADO.md) y [progreso](docs/producto/PROGRESO-VALIDACION-JURADO.md).
 
 ## Estado y prioridad actual
 
-Las batallas activas se reconstruyen pausadas al arrancar y requieren reanudación explícita del organizador. El núcleo de torneos también se recupera al arrancar; T10/T10b cubren inscripción guiada y por enlace. T11 (sorteo revisable con auditoría), T12 (cuadro con actualización periódica) y T13 (sustitución web por suplente) están implementados y verificados en el recorrido principal.
+Las batallas activas se reconstruyen pausadas al arrancar y requieren reanudación explícita del organizador. El núcleo de torneos también se recupera al arrancar; T10/T10b cubren inscripción guiada y por enlace. T11 (sorteo revisable con auditoría), T12 (cuadro con actualización periódica) y T13 (sustitución web por suplente) están implementados y verificados en el recorrido principal. La Fase 2 (22/12/2026) consolidó el panel del organizador y validó M01–M12, E01–E15 y R1–R4 con API/PostgreSQL reales: dictamen APTO PARA LANZAMIENTO, con E10 (política de ausencia de juez) pendiente de decisión de producto.
 
 La prioridad confirmada era completar el recorrido del torneo para organizadores, con fecha objetivo del 21 de diciembre de 2026. T11–T13 están implementados y verificados en el recorrido principal. Cerrar antes las decisiones abiertas que afecten comportamientos nuevos; no iniciar automáticamente otros frentes técnicos ni implementar propuestas como si estuvieran aprobadas.
 

@@ -1,0 +1,204 @@
+{
+  "runId": "main-f2-probe06",
+  "scenario": "main",
+  "exitCode": 0,
+  "startedAt": "2026-12-22T17:44:45.900Z",
+  "finishedAt": "2026-12-22T17:48:40.534Z",
+  "gitBranch": "codex/t10-tournament-enrollment",
+  "gitCommit": "f0d3713cbea6055b0545cb3bd9715c1b55f6e510",
+  "node": "v22.22.2",
+  "web": "http://127.0.0.1:3910",
+  "api": "http://127.0.0.1:3911",
+  "database": "127.0.0.1:55433/freestyle_test (descartable)",
+  "tournamentId": "xyvu84qp",
+  "tournamentName": "Validación jurado main-f2-probe06",
+  "battleIds": [
+    "9kqb3586",
+    "avjlcl7y",
+    "25bk557c",
+    "lwipyxq8",
+    "6zeza74f",
+    "2rtfiaez",
+    "oumdkk3u"
+  ],
+  "results": [
+    {
+      "id": "CONFIG-01",
+      "status": "PASA",
+      "summary": "Copa de 8 creada desde la interfaz con lista A..H, orden manual, 3 rondas por entradas; torneo xyvu84qp",
+      "at": "2026-12-22T17:44:46.884Z"
+    },
+    {
+      "id": "CONFIG-02",
+      "status": "PASA",
+      "summary": "Mesa de jueces configurada desde la interfaz: J1–J5 titulares; Semifinal solo Alba, Cata y Eva con voto libre obligatorio",
+      "at": "2026-12-22T17:44:47.106Z"
+    },
+    {
+      "id": "CONFIG-03",
+      "status": "PASA",
+      "summary": "Titulares confirmados, sorteo realizado y reordenados por la interfaz a A,B,C,D,E,F,G,H; cruces A–B, C–D, E–F, G–H visibles",
+      "at": "2026-12-22T17:44:47.641Z"
+    },
+    {
+      "id": "CONFIG-04",
+      "status": "OBSERVACIÓN",
+      "summary": "Brecha de interfaz: anuncio manual, voto secreto, modo individual y réplica no tienen controles en la configuración del torneo; se configuraron por API antes de iniciar. Validación visual de esos controles queda pendiente.",
+      "at": "2026-12-22T17:44:47.644Z"
+    },
+    {
+      "id": "CONFIG-05",
+      "status": "OBSERVACIÓN",
+      "summary": "El botón «Iniciar torneo» no envía replicaConfig y la interfaz no tiene control para réplica; el inicio se hizo por API con réplica 1 y luego se recargó el cuadro. Validación visual pendiente.",
+      "at": "2026-12-22T17:44:47.649Z"
+    },
+    {
+      "id": "CONFIG-06",
+      "status": "PASA",
+      "summary": "Los cinco enlaces personales se abrieron en contextos aislados; cada juez ve habilitados los 4 cruces de cuartos",
+      "at": "2026-12-22T17:44:49.158Z"
+    },
+    {
+      "id": "CONFIG-07",
+      "status": "PASA",
+      "summary": "Cuadro recargado: 4 cruces jugables, sin botones de ganador manual, panel Ahora/Después A vs B → C vs D",
+      "at": "2026-12-22T17:44:49.565Z"
+    },
+    {
+      "id": "M01",
+      "status": "PASA",
+      "summary": "El organizador visualiza en el cuadro el panel «Seguimiento del jurado» durante el torneo con mesa configurada: fase, cruce y plazas de los cinco jueces (Alba…Eva) visibles.",
+      "at": "2026-12-22T17:44:49.940Z"
+    },
+    {
+      "id": "M02",
+      "status": "PASA",
+      "summary": "Un espectador y un juez no ven el panel en sus interfaces normales; POST /api/tournaments/:id/jury/monitor rechaza con 403 sin token, con token falso y con el pass del juez; con el token del organizador responde 200 solo con estado operativo.",
+      "at": "2026-12-22T17:44:50.282Z"
+    },
+    {
+      "id": "M06",
+      "status": "PASA",
+      "summary": "El panel cambia de mesa por fase al seleccionar Cuartos de final (5 plazas: Alba, Bruno, Cata, Dante, Eva), Semifinal (3 plazas: Alba, Cata, Eva, excepción aplicada) y Final (5 plazas); el selector y la lista de asientos reflejan 5 → 3 → 5.",
+      "at": "2026-12-22T17:44:50.309Z"
+    },
+    {
+      "id": "M09",
+      "status": "PASA",
+      "summary": "Al abortar temporalmente las consultas POST /jury/monitor, el panel muestra «Datos sin actualizar» y el aviso de reintento; al restaurar la ruta, la siguiente consulta limpia el aviso y muestra de nuevo la última consulta actualizada.",
+      "at": "2026-12-22T17:44:55.956Z"
+    },
+    {
+      "id": "M03",
+      "status": "PASA",
+      "summary": "El panel refleja los estados de preparación con la sala real: «Sin entrar» antes de abrir, «En línea» y «Sin preparar» al entrar las plazas, «Sin conexión» al desconectar a Eva y «En línea» al reconectarla con su sesión, «Listo» y 5/5 con «Mesa lista.» cuando confirman los cinco jueces.",
+      "at": "2026-12-22T17:45:19.979Z"
+    },
+    {
+      "id": "M05",
+      "status": "PASA",
+      "summary": "POST /api/tournaments/:id/jury/monitor con el token del organizador durante el voto secreto (C1, 5/5 confirmados) devuelve solo salas y asientos con id, stage, round, replica, liveVotes, host y alias/connection/ready/voted: sin notas individuales, planillas, destinatario del voto, métodos, diseños, preferencias, tokens ni sesiones. La consulta con voto en vivo se validó en E12 con el mismo contrato.",
+      "at": "2026-12-22T17:46:04.999Z"
+    },
+    {
+      "id": "M07",
+      "status": "PASA",
+      "summary": "Con los 5 votos confirmados y anuncio manual pendiente, el panel muestra la etapa «Anuncio pendiente» y «El host debe anunciar.» antes de que el host pulse el anuncio; el cuadro sigue sin avance.",
+      "at": "2026-12-22T17:46:04.999Z"
+    },
+    {
+      "id": "M12",
+      "status": "PASA",
+      "summary": "Panel del organizador en estado activo de votación con anuncio pendiente comprobado en 360×800, 390×844, 768×1024, 1366×768, 1440×900: sin desplazamiento horizontal global, controles (selector de fase, cruces, botón de sala) dentro del ancho y con altura utilizable, bloques del panel sin solapamiento y texto visible mínimo de 11px; capturas por tamaño en la evidencia local.",
+      "at": "2026-12-22T17:46:06.343Z"
+    },
+    {
+      "id": "M08",
+      "status": "PASA",
+      "summary": "Con los 5 votos y el anuncio manual pendiente se desconecta el host: el panel muestra «Host · Voz · Sin conexión», «Puedes anunciar desde la sala» y el botón «Ir a la sala para anunciar». El organizador abre la sala desde el panel, recibe la vista previa, anuncia y continúa; el host reconectado ve la batalla finalizada y el cuadro avanza una sola vez.",
+      "at": "2026-12-22T17:46:10.231Z"
+    },
+    {
+      "id": "C1",
+      "status": "PASA",
+      "summary": "C1 A vs B: A avanza; 5 jueces, A una sola plaza; controles normales de UI/reloj",
+      "at": "2026-12-22T17:46:10.242Z"
+    },
+    {
+      "id": "C2",
+      "status": "PASA",
+      "summary": "C2 C vs D: D avanza; 5 jueces, D una sola plaza; turnos acelerados por socket del host",
+      "at": "2026-12-22T17:46:34.888Z"
+    },
+    {
+      "id": "M10",
+      "status": "PASA",
+      "summary": "Al iniciarse la réplica de C3, el panel muestra «Réplica 1» y el progreso vuelve a 0/5 con la mesa de 5 jueces; las planillas de los jueces están vacías y en voto libre, sin notas ni votos heredados.",
+      "at": "2026-12-22T17:47:01.496Z"
+    },
+    {
+      "id": "C3",
+      "status": "PASA",
+      "summary": "C3 E vs F: E avanza; 5 jueces, réplica 3–2 y E una sola plaza; turnos acelerados por socket del host",
+      "at": "2026-12-22T17:47:02.637Z"
+    },
+    {
+      "id": "C4",
+      "status": "PASA",
+      "summary": "C4 G vs H: H avanza; 5 jueces, H una sola plaza; turnos acelerados por socket del host",
+      "at": "2026-12-22T17:47:27.890Z"
+    },
+    {
+      "id": "S1",
+      "status": "PASA",
+      "summary": "S1 A vs D: A avanza; 3 jueces, A una sola plaza; turnos acelerados por socket del host",
+      "at": "2026-12-22T17:47:55.669Z"
+    },
+    {
+      "id": "S2",
+      "status": "PASA",
+      "summary": "S2 E vs H: H avanza; 3 jueces, H una sola plaza; turnos acelerados por socket del host",
+      "at": "2026-12-22T17:48:13.500Z"
+    },
+    {
+      "id": "F",
+      "status": "PASA",
+      "summary": "F A vs H: A avanza; 5 jueces, A una sola plaza; turnos acelerados por socket del host",
+      "at": "2026-12-22T17:48:38.869Z"
+    },
+    {
+      "id": "FINAL-VISIBILIDAD",
+      "status": "OBSERVACIÓN",
+      "summary": "P2/UX: en eliminación directa la vista del cuadro (organizador y público) no muestra el nombre del campeón; solo «Ganador registrado» por cruce. El ganador único A está en la API. No se cambia comportamiento en esta fase.",
+      "at": "2026-12-22T17:48:39.445Z"
+    },
+    {
+      "id": "M04",
+      "status": "PASA",
+      "summary": "El panel mostró en C1 (5 jueces) el progreso 0/5, 1/5, 2/5, 3/5, 4/5 y 5/5 tras cada confirmación real (con espera condicionada a la consulta de 3 s), y en la semifinal S1 (3 jueces) 0/3, 1/3, 2/3 y 3/3; cada estado se mantuvo hasta observarse en el panel antes de continuar.",
+      "at": "2026-12-22T17:48:39.445Z"
+    },
+    {
+      "id": "M11",
+      "status": "PASA",
+      "summary": "Finalizado el torneo, el panel muestra el cierre del cruce con «Victoria de A»/«Ganador · A» y «Finalizada» sin notas ni datos privados; POST /jury/monitor con el token del organizador responde una lista vacía de salas activas y solo campos operativos.",
+      "at": "2026-12-22T17:48:39.866Z"
+    },
+    {
+      "id": "MAIN-FINAL",
+      "status": "PASA",
+      "summary": "Torneo completo: 7 cruces, réplica en C3, 6 eliminados antes de la final, A campeón único. API, recarga del organizador y regreso del público al cuadro confirman el estado final.",
+      "at": "2026-12-22T17:48:39.867Z"
+    },
+    {
+      "id": "LIMPIEZA",
+      "status": "PASA",
+      "summary": "Eliminados solo los registros de la ejecución: 1 torneos y 7 salas (PostgreSQL descartable): xyvu84qp(7)",
+      "at": "2026-12-22T17:48:40.203Z"
+    }
+  ],
+  "softFailures": [],
+  "privacyViolations": [],
+  "overflowViolations": [],
+  "note": "Evidencia depurada: sin tokens, sesiones, pass de jueces ni contenidos privados de planillas."
+}

@@ -1,0 +1,13 @@
+
+ RUN  v4.1.10 C:/Users/mvergara/Documents/Nacho/freestyle/apps/server
+
+stdout | src/rooms/judgePersistenceFailure.test.ts > E15 · fallos simulados de la capa de persistencia > no confirma un voto cuya escritura falla; tras reintentar hay un único voto y ninguna confirmación falsa
+🎮 Batalla creada: nlzinrxp (modo: clasico)
+
+ ✓ src/rooms/judgePersistenceFailure.test.ts (2 tests) 234ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:49:27
+   Duration  831ms (transform 192ms, setup 0ms, import 451ms, tests 234ms, environment 0ms)
+
