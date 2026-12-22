@@ -821,8 +821,16 @@ module.exports.runUiPublic = async function runUiPublic(d) {
       const votesFor = (target, table) => Object.fromEntries(table.map((name) => [name, target]));
       const defS1 = { caseId: "U14-S1", phaseIndex: 0, phaseName: "Semifinal", matchIndex: 0, pair: q1, table: SEMI_TABLE, forcedMethod: "free", allowLive: true, target: q1[0], votes: votesFor(q1[0], SEMI_TABLE) };
       const defS2 = { caseId: "U14-S2", phaseIndex: 0, phaseName: "Semifinal", matchIndex: 1, pair: q2, table: SEMI_TABLE, forcedMethod: "free", allowLive: true, target: q2[0], votes: votesFor(q2[0], SEMI_TABLE) };
+      ctx.onVoteProgress = async (defVote, confirmed, total, replica) => {
+        if (!ctx.liveScreen || !["U14-S1", "U14-S2"].includes(defVote.caseId) || replica) return;
+        await waitFor(async () => new RegExp(`${confirmed}\\s*/\\s*${total} votos`, "i").test(await ctx.liveScreen.page.locator("#screen").innerText().catch(() => "")),
+          `P08 en vivo: ${defVote.caseId} ${confirmed}/${total} visible en salida`, 8000);
+        await waitFor(() => ctx.liveScreenReads?.some((r) => ["voting", "waiting"].includes(r.scene) && r.votes === confirmed && r.total === total),
+          `P08 en vivo: lectura ${confirmed}/${total}`, 5000);
+      };
       await playQuickFreeSemi(defS1);
       await playQuickFreeSemi(defS2);
+      ctx.onVoteProgress = null;
       await waitFor(() => ctx.liveScreenReads?.some((r) => ["voting", "waiting"].includes(r.scene) && r.total === 3),
         "P08: lectura pública en vivo con progreso de 3 votos", 12000);
       expect((ctx.liveScreenErrors || []).length === 0, `P08: sin campos privados en lectura pública en vivo (${JSON.stringify(ctx.liveScreenErrors || []).slice(0, 300)})`);
