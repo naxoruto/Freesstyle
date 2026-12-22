@@ -243,6 +243,7 @@ app.post("/api/games/freestyler/today/give-up", async (req, res) => {
 // --- REST: Crear batalla ---
 app.post("/api/battles", async (req, res) => {
   const { mode } = req.body;
+  if(mode?.table){res.sendStatus(400);return;}
   if (mode?.plan !== undefined && !validPlan(mode.plan)) { res.status(400).json({ error: "Revisa las rondas y réplicas" }); return; }
   try {
     const battle = await battleManager.createBattleDurably(mode);
@@ -321,6 +322,19 @@ app.post("/api/tournaments/:id/participants/substitute", (req, res) => {
   const tournament = tournamentManager.substituteParticipant(req.params.id, req.body?.adminToken, req.body?.absentId);
   if (!tournament) { res.status(400).json({ error: "No se pudo sustituir: comprueba el titular, el suplente y el estado del torneo" }); return; }
   res.json(tournament);
+});
+
+app.put("/api/tournaments/:id/jury",async(req,res)=>{
+  try{
+    const t=await tournamentManager.configureTable(req.params.id,req.body?.adminToken,req.body?.table);
+    if(!t){res.status(400).json({error:"Revisa los nombres y el tamaño de cada mesa (1, 3 o 5)."});return;}
+    res.json(t);
+  }catch{res.status(503).json({error:"No se pudo guardar la mesa"});}
+});
+app.post("/api/tournaments/:id/jury/links",(req,res)=>{
+  const links=tournamentManager.invitations(req.params.id,req.body?.adminToken);
+  if(!links){res.sendStatus(403);return;}
+  res.set("Cache-Control","no-store").json(links);
 });
 
 app.put("/api/tournaments/:id/rules", (req, res) => {
@@ -411,7 +425,10 @@ async function advanceAndBroadcast(battleId: string, expectedToken?: string, isA
   if (phase.battle.status === "finished") {
     const finalScores = Object.entries(phase.battle.totalScores).sort(([, left], [, right]) => right - left);
     if (finalScores.length >= 2 && finalScores[0][1] !== finalScores[1][1]) {
-      tournamentManager.recordBattleResult(phase.battle.id, finalScores[0][0]);
+      const official=phase.battle.roundResults.at(-1)?.winnerId;
+      if(phase.battle.mode.table){
+        if(official) tournamentManager.recordBattleResult(phase.battle.id,official.replace(/^local:/,""));
+      }else tournamentManager.recordBattleResult(phase.battle.id, finalScores[0][0]);
     }
   }
 
@@ -530,6 +547,8 @@ io.on("connection", (socket) => {
         try {
           const error=await battleManager.juryAction(socket.id,event);
           if(error) { socket.emit("battle:error",{message:error}); return; }
+          if(currentRoom.mode.table && (event.action==="prepare"||event.action==="layout"))
+            await tournamentManager.remember(currentRoom,battleManager.getSocketMember(socket.id)!.userId);
           if(battleManager.isVotingComplete(currentRoom.id)) await advanceAndBroadcast(currentRoom.id,currentRoom.phaseToken,true);
           else broadcast(currentRoom);
         } catch { blockBattle(currentRoom.id,"No se pudo guardar la votación"); }
@@ -541,7 +560,10 @@ io.on("connection", (socket) => {
         const requestedRole: "admin" | undefined = adminToken ? "admin" : event.user.role === "admin" ? "admin" : undefined;
         if(currentRoom) return;
         const individual=battleManager.listBattles().find(b=>b.id===event.battleId.toLowerCase())?.mode.individual;
-        const joiningUser = { ...event.user, id:individual?crypto.randomUUID():event.user.id, role: requestedRole };
+        const invited=event.judgePass && tournamentManager.invitedJudge(event.battleId,event.judgePass);
+        if(event.judgePass&&!invited){socket.emit("battle:error",{message:"Esta plaza no está disponible en la fase o ya tiene sesión."});return;}
+        const joiningUser = invited ? {id:crypto.randomUUID(),alias:invited,name:invited,role:"judge" as const}
+          : { ...event.user, id:individual?crypto.randomUUID():event.user.id, role: requestedRole };
         const joinError = battleManager.getJoinError(event.battleId, joiningUser, adminToken, event.inviteToken);
         if (joinError) { socket.emit("battle:error", { message: joinError }); return; }
         if (battleManager.hasMember(event.battleId, joiningUser.id)) { socket.emit("battle:error", { message: "Esta identidad ya está en la sala; vuelve a conectarte con tu sesión." }); return; }
@@ -549,6 +571,10 @@ io.on("connection", (socket) => {
         if (!battle) { socket.emit("battle:error", { message: "Batalla no encontrada" }); return; }
         const sessionId = battleManager.getSessionId(socket.id);
         try {
+          if(invited){
+            tournamentManager.restorePreference(battle,joiningUser.id,invited);
+            await battleManager.saveTableState(battle);
+          }
           await battleManager.persistSessionForSocket(socket.id);
           if (!await persistRolesOrBlock(battle.id)) throw new Error("No se pudieron guardar los permisos");
           if (!socket.connected) {

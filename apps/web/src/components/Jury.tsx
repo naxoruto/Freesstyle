@@ -27,7 +27,8 @@ function Card({b,s,send,id}:{id?:string;b:Battle;s:Sheet;send?:Send}){
       {selected!==undefined && !lobby && r!==b.currentRound-1 &&
         <Button variant="secondary" onClick={()=>setSelected(undefined)}>Volver a la ronda actual</Button>}
       {fms && id && send ? <FmsSheet key={id+":"+r} b={b} sheet={s} id={id} round={r} count={count}
-        scores={result.rounds} totals={result.totals} mark={(cell,value)=>send({action:"mark",cell,value})}/> :
+        scores={result.rounds} totals={result.totals}
+        onLayout={b.mode.table && !s.vote ? layout=>send({action:"layout",layout}):undefined} mark={(cell,value)=>send({action:"mark",cell,value})}/> :
       [0,1].map(mc=><fieldset key={mc} className="min-w-0">
         <legend className="font-bold">{b.participants[mc]?.alias??"MC "+(mc+1)} · {result.rounds[r][mc]} pts</legend>
         <div className={fms?"grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8":"max-w-40"}>{Array.from({length:count},(_,i)=>{
@@ -64,7 +65,7 @@ export function Jury({b,id,send,config}:{b:Battle;id:string;send:Send;config:(v:
   return <Panel className="space-y-4">
     <h2 className="font-battle text-2xl">Mesa de jueces · {progress.filter(p=>lobby?p.ready:p.voted).length}/{b.judges.length} {lobby?"listos":"votos"}</h2>
     <p>{b.mode.liveVotes?"Votación en vivo · el público ve notas y votos":"Voto secreto"} · Anuncio {b.mode.manualAnnouncement?"manual":"automático"}</p>
-    {lobby&&b.members.some(m=>m.userId===id&&m.roles.includes("admin"))&&<div className="flex flex-wrap gap-4">
+    {lobby&&!b.mode.table&&b.members.some(m=>m.userId===id&&m.roles.includes("admin"))&&<div className="flex flex-wrap gap-4">
       <label><input type="checkbox" checked={!!b.mode.liveVotes} onChange={e=>config({liveVotes:e.target.checked})}/> Mostrar notas y votos en vivo</label>
       <label><input type="checkbox" checked={!!b.mode.manualAnnouncement} onChange={e=>config({manualAnnouncement:e.target.checked})}/> Anuncio manual por host u organizador</label>
     </div>}
@@ -72,7 +73,8 @@ export function Jury({b,id,send,config}:{b:Battle;id:string;send:Send;config:(v:
       const p=progress.find(x=>x.id===j.id);
       return <span key={j.id}>{j.alias} · {!b.members.some(m=>m.userId===j.id&&m.connected)?"Desconectado":lobby?p?.ready?"Listo":"Preparando":p?.voted?"Confirmado":"Pendiente"}</span>;
     })}</div>
-    {judge&&lobby&&<div className="flex flex-wrap gap-2">{(Object.keys(methods) as Method[]).map(method=>
+    {b.mode.table&&<p>{b.mode.table.phase} · {b.mode.table.seats.join(" · ")} · {b.mode.table.method?methods[b.mode.table.method]:"Elección individual"}</p>}
+    {judge&&lobby&&!b.mode.table?.method&&<div className="flex flex-wrap gap-2">{(Object.keys(methods) as Method[]).map(method=>
       <Button key={method} variant="option" aria-pressed={own?.method===method} onClick={()=>send({action:"prepare",method,ready:false})}>{methods[method]}</Button>)}</div>}
     {judge&&own&&<Card id={id} key={own.method} b={b} s={own} send={send}/>}
     {judge&&own&&lobby&&<Button disabled={own.ready} onClick={()=>send({action:"prepare",method:own.method,ready:true})}>{own.ready?"Listo · esperando al organizador":"Estoy listo"}</Button>}

@@ -78,3 +78,15 @@ export function evaluate(b:Battle, sheet:Sheet) {
     : b.participants[Number(totals[1]>totals[0])]?.userId;
   return {rounds,totals,missing,choice:missing?undefined:choice};
 }
+
+export function juryPhases(t:import("./types").Tournament){
+  const phases:string[]=[];
+  for(let n:number=t.capacity;n>=2;n/=2) phases.push(n===2?"Final":n===4?"Semifinal":n===8?"Cuartos de final":"Octavos de final");
+  if(t.type==="with_third_place") phases.push("Tercer puesto");
+  if(t.type==="double_elimination"){
+    const count=2*(phases.length-1);
+    for(let i=1;i<=count;i++) phases.push("Repesca · Ronda "+i);
+    phases.push("Gran final","Final de reinicio");
+  }
+  return phases;
+}

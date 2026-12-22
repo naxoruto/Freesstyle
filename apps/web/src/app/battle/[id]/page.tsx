@@ -41,12 +41,13 @@ export default function BattlePage({ params }: { params: { id: string } }) {
   const pendingJoin = (() => {
     try {
       const raw = getSessionItem(`battle_pending_${params.id}`);
-      return raw ? JSON.parse(raw) as { alias?: string; role?: UserRole; inviteToken?: string } : null;
+      return raw ? JSON.parse(raw) as { alias?: string; role?: UserRole; judgePass?:string; inviteToken?: string } : null;
     } catch { return null; }
   })();
   const alias = pendingJoin?.alias || "Anónimo";
   const adminToken = getSessionItem(`battle_admin_${params.id}`) || undefined;
   const requestedRole: UserRole | undefined = adminToken ? "admin" : pendingJoin?.role;
+  const judgePass=pendingJoin?.judgePass;
   const inviteToken = pendingJoin?.inviteToken;
   const returnToParam = searchParams.get("returnTo");
   const tournamentIdParam = searchParams.get("tournamentId");
@@ -148,7 +149,7 @@ export default function BattlePage({ params }: { params: { id: string } }) {
       perfRef.current.join = now();
       setEntryPhase("joining");
 
-      s.emit("battle:join", { battleId: params.id, user: { id: userId, name: alias, alias, role: requestedRole }, adminToken, inviteToken });
+      s.emit("battle:join", { battleId: params.id, user: { id: userId, name: alias, alias, role: requestedRole }, adminToken, inviteToken, judgePass });
 
       timersRef.current.state = setTimeout(() => {
         setEntryError("El servidor no respondió a tiempo. Verifica tu conexión.");
@@ -298,7 +299,7 @@ export default function BattlePage({ params }: { params: { id: string } }) {
 
     setSocket(s);
     return () => { clearEntryTimers(); s.disconnect(); };
-  }, [params.id, requestedRole, alias, adminToken, inviteToken, userId]);
+  }, [params.id, requestedRole, alias, adminToken, inviteToken, judgePass, userId]);
 
   // Countdown visual effect (purely visual — server drives the transitions)
   useEffect(() => {

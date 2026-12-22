@@ -61,7 +61,7 @@ export class BattleRoomManager {
     });
   }
 
-  createBattle(mode?: Partial<BattleModeConfig>): Battle {
+  createBattle(mode?: Partial<BattleModeConfig>, participants: Participant[]=[]): Battle {
     const id = generateShortId();
     const format = mode?.format ?? "1x1";
     const fmtDefaults = FORMAT_DEFAULTS[format];
@@ -83,7 +83,7 @@ export class BattleRoomManager {
       id,
       mode: battleMode,
       status: "lobby",
-      participants: [],
+      participants,
       judges: [],
       spectators: [],
       members: [],
@@ -130,6 +130,15 @@ export class BattleRoomManager {
 
   getAdminToken(battleId: string): string | undefined {
     return this.adminTokens.get(battleId.toLowerCase());
+  }
+
+  restoreTournamentAdminToken(battleId: string): string | undefined {
+    const id = battleId.toLowerCase();
+    if (!this.battles.get(id)?.mode.table) return undefined;
+    if ((this.battleAdmins.get(id)?.size ?? 0) > 0) return undefined;
+    const token = this.adminTokens.get(id) ?? uuid();
+    this.adminTokens.set(id, token);
+    return token;
   }
 
   createInvitation(battleId: string, adminToken: string, regenerate = false): string | null {
@@ -241,6 +250,7 @@ export class BattleRoomManager {
 
     if (user.role === "judge") {
       if (!battle.judges.find(j => j.id === user.id)) battle.judges.push({ id: user.id, alias: user.alias });
+      if(battle.mode.table?.method&&battle.jury)battle.jury.sheets[user.id]={method:battle.mode.table.method,ready:false,notes:{}};
       this.runPersistence(normalizedId, this.persistence.addJudge(normalizedId, { id: user.id, alias: user.alias }));
     }
     if (user.role === "participant") {
@@ -525,6 +535,9 @@ export class BattleRoomManager {
       }
     }
 
+    if(battle.mode.table && (battle.judges.length!==battle.mode.table.seats.length ||
+      battle.judges.some(j=>!battle.mode.table!.seats.includes(j.alias)||!battle.members.some(m=>m.userId===j.id&&m.connected))))
+      return {error:"Faltan jueces de la mesa del torneo"};
     if(battle.jury && battle.judges.some(j=>!battle.jury!.sheets[j.id]?.ready)) return {error:"Faltan jueces por confirmar"};
     const adminCount = this.battleAdmins.get(battle.id)?.size ?? 0;
     const hasController = adminCount > 0 || Boolean(battle.hostId);
@@ -976,6 +989,7 @@ export class BattleRoomManager {
   setMode(socketId: string, mode: BattleModeConfig): Battle | null {
     const battle = this.findBattleBySocket(socketId);
     if (!battle || battle.status !== "lobby" || !this.isAdmin(socketId, battle)) return null;
+    if(battle.mode.table || mode.table)return null;
     mode.individual=battle.mode.individual;
     if (mode.plan) {
       if (!validPlan(mode.plan)) return null;
@@ -1004,7 +1018,7 @@ export class BattleRoomManager {
   setReplicaConfig(socketId: string, config: ReplicaConfig): Battle | null {
     const battle = this.findBattleBySocket(socketId);
     if (!battle || battle.status !== "lobby" || !this.isAdmin(socketId, battle)) return null;
-    if (battle.mode.plan || config.maxReplicas < 1 || config.maxReplicas > 5 || config.tieRange < 0 || config.tieRange > 100) return null;
+    if (battle.mode.table || battle.mode.plan || config.maxReplicas < 1 || config.maxReplicas > 5 || config.tieRange < 0 || config.tieRange > 100) return null;
     resetJury(battle);
     battle.replicaConfig = { ...config, mode: { ...config.mode } };
     this.syncBattleToDb(battle);
@@ -1014,6 +1028,7 @@ export class BattleRoomManager {
   async setLocalParticipant(socketId: string, slot: number, alias: string, expectedUserId: string | null = null): Promise<{ battle: Battle } | { error: string }> {
     const battle = this.findBattleBySocket(socketId);
     if (!battle || !this.isAdmin(socketId, battle)) return { error: "Solo el organizador puede gestionar MC presenciales" };
+    if(battle.mode.table)return {error:"Los MC los determina el cuadro"};
     if (battle.status !== "lobby") return { error: "Los MC solo se pueden cambiar antes de iniciar" };
     if ((slot !== 0 && slot !== 1) || slot > battle.participants.length || typeof alias !== "string" || alias.length > 40) return { error: "Completa los puestos en orden con un nombre de hasta 40 caracteres" };
     const current = battle.participants[slot];
@@ -1057,6 +1072,8 @@ export class BattleRoomManager {
     const targetSocket = this.findUserById(targetUserId);
     if (!targetSocket || targetSocket.battleId !== battle.id) return { error: "Usuario no encontrado en esta sala" };
 
+    if(battle.mode.table && (newRole==="judge" || targetSocket.identities.has("judge") && newRole!=="host"))
+      return {error:"Usa la invitación personal del jurado"};
     if (newRole === "admin") return { error: "Usa la acción de administración correspondiente" };
 
     const oldRoles = [...targetSocket.identities.entries()]
@@ -1105,6 +1122,7 @@ export class BattleRoomManager {
     if (!this.isAdmin(socketId, battle)) return { error: "Solo el admin puede cambiar roles" };
     if (role === "admin") return { error: "Usa la acción de administración correspondiente" };
     const target = this.findUserById(targetUserId);
+    if(battle.mode.table && role==="judge")return {error:"Mesa definida por el torneo"};
     if (!target && role === "host" && battle.hostId === targetUserId) {
       for (const session of this.sessions.values()) if (session.battleId === battle.id && session.identity.userId === targetUserId) session.identities.delete("host");
       const offline = this.offlineMembers.get(battle.id)?.get(targetUserId);
@@ -1408,6 +1426,8 @@ export class BattleRoomManager {
     const user=this.sockets.get(socketId);
     return view(b,user?.battleId===b.id?user.identity.userId:undefined);
   }
+
+  async saveTableState(b:Battle){await this.persistence.update(b);}
 
   async juryAction(socketId:string,event:import("@freestyle/shared").JuryAction){
     const b=this.findBattleBySocket(socketId);

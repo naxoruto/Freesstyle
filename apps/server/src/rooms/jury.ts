@@ -46,9 +46,14 @@ export function act(b:Battle,id:string,e:JuryAction){
   }
   if(!b.judges.some(j=>j.id===id)) return "No eres juez";
   const sheet=jury.sheets[id];
+  if(e.action==="layout" && b.mode.table && sheet && !sheet.vote){
+    sheet.layout=e.layout??undefined;
+    return;
+  }
   if(e.action==="prepare" && b.status==="lobby" && e.method){
+    if(b.mode.table?.method && b.mode.table.method!==e.method)return "Método definido por la fase";
     if(e.ready && sheet?.method!==e.method) return "Revisa tu método";
-    jury.sheets[id]={method:e.method,ready:!!e.ready,notes:{}};
+    jury.sheets[id]={layout:sheet?.layout,method:e.method,ready:!!e.ready,notes:{}};
     return;
   }
   if(!sheet?.ready || sheet.vote || b.status==="lobby") return "Planilla cerrada";

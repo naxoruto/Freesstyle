@@ -44,6 +44,7 @@ export interface DuelPlan {
 }
 
 export interface BattleModeConfig {
+  table?: { tournamentId:string; phase:string; seats:string[]; method?:Method };
   individual?: boolean;
   liveVotes?: boolean;
   manualAnnouncement?: boolean;
@@ -86,10 +87,12 @@ export interface BattleRoundResult {
 }
 
 export type Method = "free" | "fms" | "wins" | "sum";
+export type JudgeLayout="Compacta"|"Táctil"|"Profesional";
 export interface Sheet {
+  layout?:JudgeLayout;
   method: Method; ready: boolean; notes: Record<string,number>; vote?: string;
 }
-export type JuryAction = { type:"jury"; action:"prepare"|"mark"|"confirm"|"announce";
+export type JuryAction = { type:"jury"; layout?:JudgeLayout|null; action:"layout"|"prepare"|"mark"|"confirm"|"announce";
   method?:Method; ready?:boolean; cell?:string; value?:number|null; choice?:string; revision:string };
 export interface Battle {
   jury?: { sheets:Record<string,Sheet>; revision:string; released?:boolean };
@@ -163,7 +166,12 @@ export interface TournamentAuditEntry {
   detail: string;
 }
 
+export interface JudgeTable {
+  seats:string[];
+  exceptions:Record<string,{seats:string[];method?:Method}>;
+}
 export interface Tournament {
+  judgeTable?:JudgeTable;
   id: string; name: string; status: "setup" | "in_progress" | "finished";
   participants: TournamentParticipant[]; phases: TournamentPhase[]; currentPhaseIndex: number;
   bracketMode: "manual" | "random"; createdAt: string; winnerId?: string;
@@ -198,7 +206,7 @@ export type ServerEvent =
 
 export type ClientEvent =
   | JuryAction
-  | { type: "battle:join"; battleId: string; user: { id: string; name: string; alias: string; role?: UserRole }; adminToken?: string; inviteToken?: string }
+  | { type: "battle:join"; battleId: string; user: { id: string; name: string; alias: string; role?: UserRole }; adminToken?: string; inviteToken?: string; judgePass?:string }
   | { type: "battle:leave" }
   | { type: "battle:start" }
   | { type: "battle:resume"; action: "continue" | "restart_clock" }

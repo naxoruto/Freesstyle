@@ -27,17 +27,21 @@ function useLayout(id:string) {
       else localStorage.removeItem(key);
     } catch { /* El diseño sigue disponible durante esta sesión. */ }
   }
-  return {layout:override??automatic,choose,override};
+  return {automatic,choose,override};
 }
 
 type Props = {
   b:Battle; sheet:Sheet; id:string; round:number; count:number;
   scores:number[][]; totals:number[];
+  onLayout?:(layout:Layout|null)=>void;
   mark:(cell:string,value:number|null)=>void;
 };
 
-export function FmsSheet({b,sheet,id,round,count,scores,totals,mark}:Props){
-  const {layout,choose,override}=useLayout(id);
+export function FmsSheet({b,sheet,id,round,count,scores,totals,mark,onLayout}:Props){
+  const local=useLayout(id);
+  const override=onLayout?sheet.layout:local.override;
+  const layout=override??local.automatic;
+  const choose=onLayout??local.choose;
   const [selection,setSelection]=useState<{turn:string;mc:number;index:number}>();
   const [history,setHistory]=useState<{cell:string;previous:number|null}[]>([]);
   const active=b.participants.findIndex(p=>p.userId===b.currentTurn);

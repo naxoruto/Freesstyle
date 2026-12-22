@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createDefaultConfig, normalizeConfig, validateConfig, type BattleModeConfig, type Tournament, type TournamentType } from "@freestyle/shared";
+import { TournamentJury } from "../../components/TournamentJury";
 import { BattleModeSelector } from "../../components/BattleModeSelector";
 import { Alert, Button, ButtonLink, Panel, TextArea, TextField } from "../../components/ui";
 
@@ -23,16 +24,25 @@ export default function TournamentPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [tournament, setTournament] = useState<Tournament | null>(null);
+  const [judge,setJudge]=useState<{alias:string;pass:string}>();
   const [adminToken, setAdminToken] = useState("");
   const [participantAlias, setParticipantAlias] = useState("");
   const [modeConfig, setModeConfig] = useState<BattleModeConfig>(() => createDefaultConfig("clasico"));
   const [editingRules, setEditingRules] = useState(false);
   const [hasDrawn, setHasDrawn] = useState(false);
-  const activeTournamentId = tournament?.status !== "setup" ? tournament?.id : undefined;
+  const activeTournamentId = tournament?.status !== "setup" || !adminToken ? tournament?.id : undefined;
 
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("id");
     if (!id) return;
+    const hash=new URLSearchParams(window.location.hash.slice(1));
+    const alias=hash.get("judge"),pass=hash.get("pass");
+    if(alias&&pass){
+      sessionStorage.setItem("seat_"+id,JSON.stringify({alias,pass}));
+      window.history.replaceState(null,"",window.location.pathname+window.location.search);
+    }
+    const savedSeat=sessionStorage.getItem("seat_"+id);
+    if(savedSeat)setJudge(JSON.parse(savedSeat));
     const token = sessionStorage.getItem(`tournament_admin_${id}`);
     fetch(`${API_URL}/api/tournaments/${id}`)
       .then(response => { if (!response.ok) throw new Error("No se pudo recuperar el torneo"); return response.json(); })
@@ -217,6 +227,9 @@ export default function TournamentPage() {
   };
 
   const renderBattle = (match: { battleId?: string; mc1Id?: string; mc2Id?: string; winnerId?: string }) => {
+    const phase=tournament && ([...tournament.phases,...tournament.losersPhases??[]].find(p=>p.battles.includes(match))?.name ??
+      (match===tournament.thirdPlaceMatch?"Tercer puesto":match===tournament.grandFinal?"Gran final":"Final de reinicio"));
+    const seats=phase && tournament?.judgeTable && (tournament.judgeTable.exceptions[phase]?.seats??tournament.judgeTable.seats);
     const p1 = tournament?.participants.find(p => p.userId === match.mc1Id);
     const p2 = tournament?.participants.find(p => p.userId === match.mc2Id);
     return (
@@ -228,7 +241,13 @@ export default function TournamentPage() {
           <Button onClick={() => openBattle(match.battleId!)} variant="ghost" size="sm" className="mt-3">Abrir sala {match.battleId}</Button>
         )}
 
-        {match.battleId && adminToken && !match.winnerId && p1 && p2 && (
+        {judge && seats && seats.includes(judge.alias) && match.battleId && !match.winnerId && tournament &&
+          <Button onClick={()=>{
+            sessionStorage.setItem("battle_pending_"+match.battleId,JSON.stringify({alias:judge.alias,judgePass:judge.pass}));
+            sessionStorage.setItem("battle_return_"+match.battleId,JSON.stringify({returnTo:"tournament",tournamentId:tournament.id}));
+            router.push("/battle/"+match.battleId);
+          }}>Juzgar como {judge.alias}</Button>}
+        {!tournament?.judgeTable && match.battleId && adminToken && !match.winnerId && p1 && p2 && (
           <div className="mt-3 flex gap-2">
             <Button onClick={() => registerWinner(match.battleId!, p1.userId)} variant="secondary" size="sm">Ganó {p1.alias}</Button>
             <Button onClick={() => registerWinner(match.battleId!, p2.userId)} variant="secondary" size="sm">Ganó {p2.alias}</Button>
@@ -247,6 +266,9 @@ export default function TournamentPage() {
       <p className="text-xs uppercase tracking-[0.3em] text-red-500">Formato eliminatorio</p>
       <h1 className="mt-2 font-battle text-5xl font-black uppercase italic">Torneos</h1>
 
+      {tournament && tournament.type!=="king_of_the_hill" && (adminToken||tournament.judgeTable) &&
+        <TournamentJury key={tournament.id} t={tournament} token={adminToken} loading={loading}
+          save={table=>updateSetup("/jury","PUT",{table})}/>}
       {step === "form" && (
         <div className="mt-8 space-y-6">
           <Panel className="space-y-4">

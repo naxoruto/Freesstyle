@@ -69,7 +69,8 @@ export function BattleLobby({
   const exhibition = lobbyConfig.exhibition ?? false;
   const judgeCount = battle.judges.length;
   const validJudgeCount = [1, 3, 5].includes(judgeCount);
-  const pending=battle.jury && battle.judges.some(j=>!battle.progress?.find(p=>p.id===j.id)?.ready);
+  const pending=battle.jury && ((battle.mode.table && battle.judges.length!==battle.mode.table.seats.length)
+    || battle.judges.some(j=>!battle.progress?.find(p=>p.id===j.id)?.ready));
   const canStart = !pending && missingParticipants === 0 && (exhibition || validJudgeCount);
   const judgeHint = (() => {
     if (exhibition) return "";
@@ -128,7 +129,7 @@ export function BattleLobby({
                   <span>MC {index + 1}</span>
                   <strong>{participant.alias}</strong>
                   <small>{isLocalParticipantId(participant.userId) ? "MC presencial" : participant.userId === currentUserId ? "Tu puesto" : "En sala"}</small>
-                  {isAdmin && isLocalParticipantId(participant.userId) && <Button variant="ghost" size="sm" onClick={() => openLocalSlot(index)}>Editar MC</Button>}
+                  {isAdmin && !battle.mode.table && isLocalParticipantId(participant.userId) && <Button variant="ghost" size="sm" onClick={() => openLocalSlot(index)}>Editar MC</Button>}
                 </div>
               ) : (
                 <div className="lobby-mc lobby-mc-empty" key={index}>
@@ -152,7 +153,7 @@ export function BattleLobby({
             <div className="lobby-audience"><strong>{battle.spectators.length}</strong><span>en el público</span></div>
           </div>
 
-          {isAdmin && !battle.mode.plan && participants.length >= 2 && (
+          {isAdmin && !battle.mode.table && !battle.mode.plan && participants.length >= 2 && (
             <fieldset className="lobby-fieldset">
               <legend>Primer turno</legend>
               <div className="lobby-segments">
@@ -169,7 +170,7 @@ export function BattleLobby({
           <div className="lobby-card lobby-format">
               <div className="lobby-card-heading">
                 <div><span className="lobby-kicker">Formato acordado</span><h2>{battle.mode.plan ? "Rondas personalizadas" : battle.mode.format === "4x4" ? "4x4" : battle.mode.format === "8x8" ? "8x8" : battle.mode.mode === "libre" ? "Freestyle libre" : "Clásico con concepto"}</h2></div>
-              {isAdmin && <Button type="button" variant="ghost" size="sm" className="lobby-edit" onClick={() => setConfigOpen(true)} aria-haspopup="dialog">Editar formato</Button>}
+              {isAdmin && !battle.mode.table && <Button type="button" variant="ghost" size="sm" className="lobby-edit" onClick={() => setConfigOpen(true)} aria-haspopup="dialog">Editar formato</Button>}
             </div>
             {battle.mode.plan ? <DuelSummary plan={battle.mode.plan} exhibition={exhibition}/> : <dl className="lobby-rules">
               <div><dt>Extensión</dt><dd>{battle.mode.rounds} {battle.mode.rounds === 1 ? "ronda" : "rondas"}</dd></div>
@@ -178,7 +179,7 @@ export function BattleLobby({
               <div><dt>Conceptos</dt><dd>{battle.mode.mode === "libre" ? "Tema libre" : battle.mode.category ?? "Aleatorios"}</dd></div>
             </dl>}
 
-            {isAdmin && (
+            {isAdmin && !battle.mode.table && (
               <div className="lobby-modality mt-4">
                 <p className="lobby-kicker">Modalidad</p>
                 <div className="lobby-segments">
@@ -250,7 +251,7 @@ export function BattleLobby({
         {member && <>
           <p className="mb-4 text-sm text-white/60">Elige su rol. El permiso de organizador se gestiona por separado.</p>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {roleOptions.map(option => <Button key={option.role} variant="option" className="!items-center text-center" disabled={!member.connected}
+            {roleOptions.map(option => <Button key={option.role} variant="option" className="!items-center text-center" disabled={!member.connected || !!battle.mode.table && (option.role==="judge" || option.role==="participant" || member.roles.includes("judge") && option.role!=="host")}
               aria-pressed={option.role === "waiting" ? !operationalRoles.some(role => member.roles.includes(role)) : member.roles.includes(option.role)}
               onClick={() => {
                 if (option.role === "waiting") operationalRoles.filter(role => member.roles.includes(role)).forEach(role => onRevokeRole(member.userId, role));

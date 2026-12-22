@@ -1,3 +1,5 @@
+import { createHmac } from "node:crypto";
+import { juryPhases, type JudgeTable, LOCAL_PARTICIPANT_PREFIX } from "@freestyle/shared";
 import { v4 as uuid } from "uuid";
 import { validateConfig, type BattleModeConfig, type ReplicaConfig, type Tournament, type TournamentCapacity, type TournamentParticipant, type TournamentPhase, type TournamentType } from "@freestyle/shared";
 import { BattleRoomManager } from "./battleRoom";
@@ -298,6 +300,84 @@ export class TournamentRoomManager {
     return tournament;
   }
 
+  async configureTable(id:string, token:string, input:JudgeTable|null){
+    const t=this.authorize(id,token);
+    if(!t || t.status!=="setup" || t.type==="king_of_the_hill") return null;
+    const valid=(a:string[])=>Array.isArray(a)&&[1,3,5].includes(a.length)
+      && a.every(n=>typeof n==="string" && n===n.trim().replace(/\s+/g," ") && n.length>0 && n.length<=40 && !/[<>]/.test(n))
+      && new Set(a.map(n=>n.toLowerCase())).size===a.length;
+    let table:JudgeTable|undefined;
+    if(input!==null){
+      if(!input||!valid(input.seats)||!input.exceptions||typeof input.exceptions!=="object"||Array.isArray(input.exceptions))return null;
+      table={seats:input.seats,exceptions:{}};
+      for(const [name,item] of Object.entries(input.exceptions)){
+        if(!juryPhases(t).includes(name)||!item||!valid(item.seats)||
+           (item.method!==undefined&&!["free","fms","wins","sum"].includes(item.method)))return null;
+        table.exceptions[name]={seats:item.seats,method:item.method};
+      }
+    }
+    const updated={...t,judgeTable:table};
+    await this.persistence.update(updated);
+    t.judgeTable=table;
+    return t;
+  }
+
+  private pass(t:Tournament,alias:string){
+    return createHmac("sha256",this.adminTokens.get(t.id)!).update(JSON.stringify([t.id,alias])).digest("hex");
+  }
+
+  invitations(id:string,token:string){
+    const t=this.authorize(id,token);
+    if(!t?.judgeTable)return null;
+    const names=new Set([...t.judgeTable.seats,...Object.values(t.judgeTable.exceptions).flatMap(e=>e.seats)]);
+    return [...names].map(alias=>({alias,pass:this.pass(t,alias)}));
+  }
+
+  invitedJudge(battleId:string,pass:string){
+    const b=this.battleManager.listBattles().find(room=>room.id===battleId.toLowerCase());
+    const table=b?.mode.table;
+    if(!table || b?.status!=="lobby")return;
+    const t=this.getTournament(table.tournamentId);
+    if(!t?.judgeTable || t.status!=="in_progress")return;
+    const alias=table.seats.find(n=>this.pass(t,n)===pass);
+    if(!alias || b.judges.some(j=>j.alias===alias))return;
+    return alias;
+  }
+
+  restorePreference(b:import("@freestyle/shared").Battle,id:string,alias:string){
+    const table=b.mode.table;
+    if(!table||!b.jury)return;
+    const saved=this.persistence.preferences.get(table.tournamentId)?.["seat:"+alias];
+    const method=table.method??saved?.method;
+    if(method || saved?.layout)b.jury.sheets[id]={method:method??"free",layout:saved?.layout,ready:false,notes:{}};
+  }
+
+  async remember(b:import("@freestyle/shared").Battle,id:string){
+    const table=b.mode.table, seat=b.judges.find(j=>j.id===id),sheet=b.jury?.sheets[id];
+    if(!table||!seat||!sheet)return;
+    const t=this.getTournament(table.tournamentId);
+    if(!t)return;
+    const prefs=this.persistence.preferences.get(t.id)??{};
+    const key="seat:"+seat.alias;
+    const method=table.method?prefs[key]?.method:sheet.method;
+    if(method || sheet.layout){
+      this.persistence.preferences.set(t.id,{...prefs,[key]:{method,layout:sheet.layout}});
+      await this.persistence.update(t);
+    }
+  }
+
+  private room(t:Tournament,phase:string,mode:BattleModeConfig,a?:string,b?:string){
+    if(!t.judgeTable)return this.battleManager.createBattle(mode).id;
+    const rule=t.judgeTable.exceptions[phase];
+    const table={tournamentId:t.id,phase,seats:rule?.seats??t.judgeTable.seats,method:rule?.method};
+    const participants=[a,b].map(id=>{
+      const person=t.participants.find(p=>p.userId===id)!;
+      return {userId:LOCAL_PARTICIPANT_PREFIX+person.userId,alias:person.alias,name:person.alias,currentScore:0,roundsWon:0,isActive:false};
+    });
+    return this.battleManager.createBattle({...mode,table,individual:true,exhibition:false,liveControlEnabled:true,
+      plan:mode.plan?{...mode.plan,criterion:"majority"}:undefined},participants).id;
+  }
+
   startTournament(
     tournamentId: string,
     adminToken: string,
@@ -349,7 +429,7 @@ export class TournamentRoomManager {
       phases[0].battles.forEach((match, index) => {
         match.mc1Id = participants[index * 2].userId;
         match.mc2Id = participants[index * 2 + 1].userId;
-        match.battleId = this.battleManager.createBattle(modeConfig).id;
+        match.battleId = this.room(tournament,phases[0].name,modeConfig,match.mc1Id,match.mc2Id);
       });
     }
 
@@ -381,7 +461,7 @@ export class TournamentRoomManager {
 
   recordWinner(tournamentId: string, adminToken: string, battleId: string, winnerId: string): Tournament | null {
     const tournament = this.authorize(tournamentId, adminToken);
-    if (!tournament || tournament.status !== "in_progress") return null;
+    if (!tournament || tournament.judgeTable || tournament.status !== "in_progress") return null;
     const result = this.advanceWinner(tournament, battleId, winnerId);
     if (result) this.persist(tournament);
     return result;
@@ -413,6 +493,7 @@ export class TournamentRoomManager {
       if (tournament.thirdPlaceMatch.winnerId) return null;
       if (winnerId !== tournament.thirdPlaceMatch.mc1Id && winnerId !== tournament.thirdPlaceMatch.mc2Id) return null;
       tournament.thirdPlaceMatch.winnerId = winnerId;
+      if(tournament.winnerId)tournament.status="finished";
       return tournament;
     }
 
@@ -445,7 +526,7 @@ export class TournamentRoomManager {
     if (tournament.currentPhaseIndex === tournament.phases.length - 1) {
       // Generate third place match if semifinal losers have been identified
       if (tournament.type === "with_third_place" && tournament.phases.length >= 2) {
-        const semiPhase = tournament.phases[0];
+        const semiPhase = tournament.phases.at(-2)!;
         const semiLosers = semiPhase.battles
           .map((b, i) => {
             const loserId = b.winnerId === b.mc1Id ? b.mc2Id : b.winnerId === b.mc2Id ? b.mc1Id : undefined;
@@ -456,10 +537,10 @@ export class TournamentRoomManager {
           tournament.thirdPlaceMatch.mc1Id = semiLosers[0];
           tournament.thirdPlaceMatch.mc2Id = semiLosers[1];
           const mode = tournament.phases[0].modeConfig;
-          tournament.thirdPlaceMatch.battleId = this.battleManager.createBattle(mode).id;
+          tournament.thirdPlaceMatch.battleId = this.room(tournament,"Tercer puesto",mode,semiLosers[0],semiLosers[1]);
         }
       }
-      tournament.status = "finished";
+      if(!tournament.judgeTable || !tournament.thirdPlaceMatch?.battleId || tournament.thirdPlaceMatch.winnerId)tournament.status="finished";
       tournament.winnerId = winnerId;
       return tournament;
     }
@@ -469,7 +550,7 @@ export class TournamentRoomManager {
     if (matchIndex % 2 === 0) nextMatch.mc1Id = winnerId;
     else nextMatch.mc2Id = winnerId;
     if (nextMatch.mc1Id && nextMatch.mc2Id && !nextMatch.battleId) {
-      nextMatch.battleId = this.battleManager.createBattle(nextPhase.modeConfig).id;
+      nextMatch.battleId = this.room(tournament,nextPhase.name,nextPhase.modeConfig,nextMatch.mc1Id,nextMatch.mc2Id);
     }
     if (phase.battles.every(current => current.winnerId)) tournament.currentPhaseIndex++;
     return tournament;
@@ -506,7 +587,7 @@ export class TournamentRoomManager {
         tournament.grandFinalReset = {
           mc1Id: grandFinal.mc1Id,
           mc2Id: grandFinal.mc2Id,
-          battleId: this.battleManager.createBattle(tournament.phases[0].modeConfig).id,
+          battleId: this.room(tournament,"Final de reinicio",tournament.phases[0].modeConfig,grandFinal.mc1Id,grandFinal.mc2Id),
         };
       }
       return tournament;
@@ -519,7 +600,7 @@ export class TournamentRoomManager {
         const nextMatch = nextPhase.battles[Math.floor(matchIndex / 2)];
         if (matchIndex % 2 === 0) nextMatch.mc1Id = winnerId;
         else nextMatch.mc2Id = winnerId;
-        if (nextMatch.mc1Id && nextMatch.mc2Id && !nextMatch.battleId) nextMatch.battleId = this.battleManager.createBattle(nextPhase.modeConfig).id;
+        if (nextMatch.mc1Id && nextMatch.mc2Id && !nextMatch.battleId) nextMatch.battleId = this.room(tournament,nextPhase.name,nextPhase.modeConfig,nextMatch.mc1Id,nextMatch.mc2Id);
       }
     }
 
@@ -559,7 +640,7 @@ export class TournamentRoomManager {
         if (match.battleId) continue;
         match.mc1Id = ids[index * 2];
         match.mc2Id = ids[index * 2 + 1];
-        match.battleId = this.battleManager.createBattle(phase.modeConfig).id;
+        match.battleId = this.room(tournament,phase.name,phase.modeConfig,match.mc1Id,match.mc2Id);
       }
     }
 
@@ -569,7 +650,7 @@ export class TournamentRoomManager {
       tournament.grandFinal = {
         mc1Id: finalWinners,
         mc2Id: finalLoserWinner,
-        battleId: this.battleManager.createBattle(tournament.phases[0].modeConfig).id,
+        battleId: this.room(tournament,"Gran final",tournament.phases[0].modeConfig,finalWinners,finalLoserWinner),
       };
     }
   }
@@ -583,11 +664,12 @@ export class TournamentRoomManager {
     const belongsToTournament = tournament && (
       tournament.phases.some(phase => phase.battles.some(match => match.battleId === battleId))
       || tournament.losersPhases?.some(phase => phase.battles.some(match => match.battleId === battleId))
+      || tournament.thirdPlaceMatch?.battleId === battleId
       || tournament.grandFinal?.battleId === battleId
       || tournament.grandFinalReset?.battleId === battleId
     );
     if (!belongsToTournament) return null;
-    return this.battleManager.getAdminToken(battleId) ?? null;
+    return this.battleManager.getAdminToken(battleId) ?? (tournament.judgeTable ? this.battleManager.restoreTournamentAdminToken(battleId) : undefined) ?? null;
   }
 
   async loadTournamentsFromDb(): Promise<void> {
@@ -612,7 +694,7 @@ export class TournamentRoomManager {
 
   private validRules(modeConfig: BattleModeConfig): boolean {
     try {
-      if (!modeConfig || typeof modeConfig !== "object") return false;
+      if (!modeConfig || modeConfig.table || typeof modeConfig !== "object") return false;
       const required = ["mode", "format", "rounds", "timePerTurn", "difficulty", "showScoresToSpectators", "timerMode", "entriesPerParticipant", "votingSystem", "turnStructure", "liveControlEnabled", "exhibition"] as const;
       if (required.some(key => modeConfig[key] === undefined || modeConfig[key] === null)) return false;
       if (!Number.isInteger(modeConfig.rounds) || !Number.isInteger(modeConfig.timePerTurn) || !Number.isInteger(modeConfig.entriesPerParticipant)) return false;

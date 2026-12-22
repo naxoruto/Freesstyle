@@ -1,5 +1,9 @@
 # Cambios y prioridades
 
+## Mesa de jueces en torneos
+
+El organizador configura una mesa de uno, tres o cinco jueces antes de iniciar el torneo y puede definir excepciones de integrantes y método para cada fase. Las batallas del cuadro incorporan los MC inscritos y las plazas del jurado. Cada juez entra con su enlace personal. El método individual y la vista de su planilla se recuperan en las batallas siguientes, incluso tras reiniciar el servidor. Una fase puede imponer temporalmente un método sin sustituir la preferencia del juez. Las votaciones siguen siendo independientes por batalla y requieren que la mesa esté completa. Los torneos sin mesa configurada conservan su flujo previo. La modalidad rey de la pista queda fuera de esta configuración.
+
 ## Comparación de planillas FMS
 
 La [maqueta de tres vistas](propuestas/planillas-juez.html) comparte notas y turnos entre los diseños compacto, táctil y profesional. Los tres diseños están integrados en la planilla FMS individual de 1vs1. Por ancho disponible se usa Táctil por debajo de 768 px, Compacta de 768 a 1199 px y Profesional desde 1200 px. La selección manual se guarda en el navegador por identidad de sala. «Usar automático» restablece la adaptación. Cambiar de vista conserva método, notas y preparación.

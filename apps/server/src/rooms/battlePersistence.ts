@@ -9,6 +9,7 @@ import { prisma } from "../db/prisma";
 function serializeBattle(battle: Battle): Prisma.LiveBattleCreateInput {
   return {
     id: battle.id,
+    ...(battle.mode.table ? {participants:{create:battle.participants}} : {}),
     modeConfig: { ...battle.mode, savedJury:battle.jury } as unknown as Prisma.JsonObject,
     status: battle.status,
     currentRound: battle.currentRound,

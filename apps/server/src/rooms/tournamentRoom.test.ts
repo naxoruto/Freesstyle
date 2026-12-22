@@ -209,7 +209,7 @@ describe("TournamentRoomManager", () => {
 
   it("registra el sorteo y el reorden en la auditoría", () => {
     const manager = new TournamentRoomManager(new BattleRoomManager());
-    const { tournament, adminToken } = manager.createTournament("Copa", "manual", "single_elimination")!;
+    const { tournament, adminToken } = manager.createTournament("Copa", "manual", "single_elimination", { capacity: 4 })!;
     for (const alias of ["A", "B", "C", "D"]) manager.addParticipant(tournament.id, adminToken, alias);
 
     manager.confirmParticipants(tournament.id, adminToken);

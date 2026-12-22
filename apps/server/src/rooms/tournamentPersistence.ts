@@ -2,7 +2,9 @@ import type { Tournament } from "@freestyle/shared";
 import { Prisma } from "@prisma/client";
 import { prisma } from "../db/prisma";
 
+type Preferences=Record<string,Partial<Pick<import("@freestyle/shared").Sheet,"layout"|"method">>>;
 export class TournamentPersistence {
+  readonly preferences=new Map<string,Preferences>();
   private readonly writes = new Map<string, Promise<unknown>>();
 
   private enqueue<T>(id: string, operation: () => Promise<T>): Promise<T> {
@@ -27,7 +29,7 @@ export class TournamentPersistence {
         capacity: tournament.capacity,
         status: tournament.status,
         adminToken,
-        data: tournament as unknown as Prisma.InputJsonValue,
+        data: {...tournament,privatePreferences:this.preferences.get(tournament.id)} as unknown as Prisma.InputJsonValue,
       },
     }));
   }
@@ -42,7 +44,7 @@ export class TournamentPersistence {
         type: tournament.type,
         capacity: tournament.capacity,
         status: tournament.status,
-        data: tournament as unknown as Prisma.InputJsonValue,
+        data: {...tournament,privatePreferences:this.preferences.get(tournament.id)} as unknown as Prisma.InputJsonValue,
       },
     }));
   }
@@ -55,6 +57,10 @@ export class TournamentPersistence {
     const rows = await prisma.tournament.findMany({
       where: { status: { in: ["setup", "in_progress"] } },
     });
-    return rows.map((row) => ({ tournament: row.data as unknown as Tournament, adminToken: row.adminToken }));
+    return rows.map(row=>{
+      const {privatePreferences,...tournament}=row.data as unknown as Tournament & {privatePreferences?:Preferences};
+      if(privatePreferences)this.preferences.set(row.id,privatePreferences);
+      return {tournament,adminToken:row.adminToken};
+    });
   }
 }
