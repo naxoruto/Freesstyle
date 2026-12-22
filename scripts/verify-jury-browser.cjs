@@ -3,6 +3,9 @@ const {chromium}=require(require.resolve('playwright-core',{paths:[__dirname,pro
 const live=process.argv.includes('--live')
 const roles=['Admin','Host','Juez','Juez','Juez','Juez','Juez','MC','MC','Público']
 const aliases=['Arena','Voz','Uno','Dos','Tres','Cuatro','Cinco','Norte','Sur','Grada']
+const solo=process.argv.includes('--solo'), mixed=process.argv.includes('--mixed')
+const edge=solo||mixed
+if(edge) for(const list of [aliases,roles]) list.splice(solo?3:5,solo?4:2)
 const states=[],pages=[],errors=[],btn=(p,name)=>p.getByRole('button',{name,exact:typeof name==='string'}), click=(p,n)=>btn(p,n).click()
 async function wait(fn){for(let i=0;i<200;i++){if(fn())return;await new Promise(r=>setTimeout(r,100))}throw Error(String(fn))}
 async function check(stage){
@@ -17,9 +20,15 @@ async function check(stage){
  const browser=await chromium.launch({channel:'chrome',headless:true})
  try{
  let id
- for(let i=0;i<10;i++){
+ for(let i=0;i<roles.length;i++){
  const mobile=[1,2,4,6,7,9].includes(i)
  const p=await browser.newPage(mobile?{viewport:{width:390,height:844},isMobile:true,hasTouch:true}:{viewport:{width:1366,height:840}})
+ if(edge && i===1) await p.addInitScript(()=>{
+   // Accelerate timed turns using the host's authorized phase control.
+   window.WebSocket=class extends WebSocket{
+     constructor(...args){super(...args);if(String(args[0]).includes('/socket.io/'))window.hostSocket=this}
+   }
+ })
  pages.push(p);p.setDefaultTimeout(12000)
  p.on('pageerror',e=>errors.push(e.message.slice(0,80)))
  p.on('websocket',w=>w.on('framereceived',({payload:t})=>{
@@ -33,10 +42,10 @@ async function check(stage){
  }))
  if(!i){
  const r={exchange:8,entries:1,content:'libre'}
- const res=await p.request.post('http://127.0.0.1:3911/api/battles',{data:{mode:{individual:true,plan:{rounds:[r],tie:r,limit:1,criterion:'majority',margin:0}}}})
+ const res=await p.request.post('http://127.0.0.1:3911/api/battles',{data:{mode:{individual:true,plan:{rounds:mixed?[r,{exchange:4,entries:3,content:'concepto'},{exchange:12,entries:1,content:'easy'},{exchange:16,entries:1,content:'libre'},{exchange:4,entries:3,content:'deluxe'}]:[r],tie:r,limit:solo?0:mixed?2:1,criterion:'majority',margin:0}}}})
  assert(res.ok());id=(await res.json()).id
  }
- await p.addInitScript(({id,alias})=>sessionStorage.setItem('battle_pending_'+id,JSON.stringify({alias})),{id,alias:aliases[i]})
+ await p.addInitScript(({id,alias})=>location.protocol==="http:"&&sessionStorage.setItem('battle_pending_'+id,JSON.stringify({alias})),{id,alias:aliases[i]})
  await p.goto('http://127.0.0.1:3910/battle/'+id,{timeout:45000})
  await wait(()=>states[i]?.members.some(m=>m.alias===aliases[i]))
  if(i){
@@ -48,6 +57,89 @@ async function check(stage){
  }
  }
  const [a,h,j,k,l,m,n,x,y,v]=pages
+ if(edge){
+   const judges=pages.slice(2,-3)
+   const current=()=>states[1]
+   const phase=async()=>{const token=current().phaseToken
+     await h.evaluate(phaseToken=>window.hostSocket.send('42'+JSON.stringify(['battle:next_phase',{phaseToken}])),token)
+     await wait(()=>current().phaseToken!==token)
+   }
+   for(const [i,p] of judges.entries()){
+     await click(p,['Clásica FMS','Rondas ganadas','Voto libre'][i])
+     await click(p,'Estoy listo')
+   }
+   await click(a,'Iniciar batalla')
+   for(let rep=0;rep<=(mixed?2:0);rep++){
+     await click(h,'Lanzar moneda')
+     await wait(()=>current().mode.coin?.winner)
+     const winner=current().members.find(t=>t.userId===current().mode.coin.winner)
+     await click(pages[aliases.indexOf(winner.alias)],'Empezar')
+     await wait(()=>current().mode.coin?.opener)
+     const rounds=rep||solo?1:5
+     for(let round=0;round<rounds;round++){
+       await wait(()=>current().currentRound===round+1)
+       if(current().roundPhase==='countdown')await phase()
+       if(!rep){
+         for(const [i,p] of judges.slice(0,2).entries()){
+           const fields=p.locator('fieldset select')
+           await wait(()=>states[2+i].currentRound===round+1)
+           await fields.first().waitFor()
+           const count=i?2:[8,10,10,28,10][round]
+           assert.equal(await fields.count(),count)
+           for(let q=0;q<count;q++){
+             const value=i?(q?'8':'7'):'2.5'
+             await fields.nth(q).selectOption(value)
+             await wait(()=>Object.values(states[2+i].jury.sheets)[0].notes[[round,Number(q>=count/2),q%(count/2)].join('-')]===Number(value))
+           }
+           assert((await fields.first().boundingBox()).height>=44,'Las casillas deben tener al menos 44 px')
+           if(round===0||round===3)await p.screenshot({path:'.turbo/jury-check/sheet-'+round+'-'+i+'.png',fullPage:true})
+         }
+         if(mixed&&round===0){
+           await Promise.all([j,k].map(p=>p.context().setOffline(true)))
+           await Promise.all([j,k].map(p=>p.goto('about:blank')))
+           await wait(()=>current().members.filter(t=>t.roles.includes('judge')&&!t.connected).length===2)
+           for(const p of [j,k]){
+             await p.context().setOffline(false)
+             await p.goto('http://127.0.0.1:3910/battle/'+id)
+             assert.equal(await p.locator('fieldset select').first().inputValue(),p===j?'2.5':'7')
+           }
+         }
+       }
+       await check('round '+round+' replica '+rep)
+       while(!['voting','round_result'].includes(current().roundPhase)){
+         if(current().roundPhase==='pause'&&current().mode.turnStructure==='round_trip'&&current().turnSequenceIndex===1){
+           await click(h,'Iniciar vuelta')
+           await wait(()=>current().roundPhase!=='pause')
+         }else await phase()
+       }
+       if(round+1<rounds)await click(a,'Siguiente ronda')
+     }
+     await wait(()=>states.every(b=>b.roundPhase==='voting'))
+     for(const [i,p] of judges.entries()){
+       if(solo||rep||i===2){
+         if(solo||rep===2)assert.equal(await btn(p,'Réplica').count(),0)
+         await click(p,rep===1?'Réplica':'Norte')
+       }
+       await click(p,/Confirmar (planilla|voto)/)
+     }
+     await wait(()=>states.every(b=>b.roundPhase==='round_result'))
+     const last=current().roundResults.at(-1)
+     assert.equal(last.judgeVotes.length,judges.length)
+     if(mixed&&rep<2){
+       assert(!last.winnerId)
+       await click(a,'Preparar réplica')
+       await wait(()=>current().replicaCount===rep+1)
+     }else{
+       assert.equal(current().participants.find(t=>t.userId===last.winnerId).alias,'Norte')
+       await click(a,'Continuar al resultado')
+     }
+   }
+   await wait(()=>states.every(b=>b.status==='finished'))
+   await check('finished')
+   assert.deepEqual(errors,[])
+   console.log('PASS')
+   return
+ }
  await a.getByLabel(/Anuncio manual/).click()
  await wait(()=>states.every(b=>b.mode.manualAnnouncement))
  if(live){

@@ -23,12 +23,14 @@ function Card({b,s,send}:{b:Battle;s:Sheet;send?:Send}){
       <div className="flex flex-wrap gap-2">{result.rounds.map((scores,i)=>
         <Button key={i} variant="option" aria-pressed={r===i} disabled={!lobby && i>=b.currentRound}
           onClick={()=>setSelected(i)}>R{i+1} · {scores.join(" / ")}</Button>)}</div>
-      {[0,1].map(mc=><fieldset key={mc}>
+      {selected!==undefined && !lobby && r!==b.currentRound-1 &&
+        <Button variant="secondary" onClick={()=>setSelected(undefined)}>Volver a la ronda actual</Button>}
+      {[0,1].map(mc=><fieldset key={mc} className="min-w-0">
         <legend className="font-bold">{b.participants[mc]?.alias??"MC "+(mc+1)} · {result.rounds[r][mc]} pts</legend>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">{Array.from({length:count},(_,i)=>{
+        <div className={fms?"grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8":"max-w-40"}>{Array.from({length:count},(_,i)=>{
           const cell=[r,mc,i].join("-");
           return <label key={cell} className="text-sm text-slate-300">{!fms?"Nota":i===count-1?"Flow":i===count-2?"Escena":"P"+(i+1)}
-            <select className="block w-full rounded border border-slate-600 bg-slate-900 p-3 text-white disabled:opacity-80"
+            <select className="block min-h-12 w-full rounded border border-slate-600 bg-slate-900 px-1 text-base text-white disabled:opacity-80"
               disabled={!send||lobby||!!s.vote} value={s.notes[cell]??""}
               onChange={e=>send?.({action:"mark",cell,value:e.target.value===""?null:Number(e.target.value)})}>
               <option value="">—</option>{Array.from({length:fms?9:11},(_,n)=><option key={n} value={fms?n/2:n}>{fms?n/2:n}</option>)}
