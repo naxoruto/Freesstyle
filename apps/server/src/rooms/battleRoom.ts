@@ -14,6 +14,11 @@ import { generateShortId } from "./id";
 interface SocketIdentity { userId: string; name: string; alias: string; }
 interface SocketUser { socketId: string; battleId: string; sessionId: string; identity: SocketIdentity; identities: Map<UserRole, SocketIdentity>; }
 
+/** Una batalla por entradas solo espera la moneda si aún no tiene apertura definida. */
+export function needsOpeningCoin(battle: Pick<Battle, "mode">): boolean {
+  return !!battle.mode.plan && !battle.mode.coin?.opener;
+}
+
 interface SessionData {
   sessionId: string;
   battleId: string;

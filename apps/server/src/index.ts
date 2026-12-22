@@ -5,7 +5,7 @@ import express from "express";
 import { createServer } from "http";
 import { Server } from "socket.io";
 import cors from "cors";
-import { BattleRoomManager } from "./rooms/battleRoom";
+import { BattleRoomManager, needsOpeningCoin } from "./rooms/battleRoom";
 import { TournamentRoomManager } from "./rooms/tournamentRoom";
 import { getDefaultModeConfig } from "./modes/modes";
 import { getFreestylerProfile, searchFreestylers } from "./catalog/catalog";
@@ -643,7 +643,11 @@ io.on("connection", (socket) => {
         broadcast(battle);
         console.log(`🚀 Batalla ${battle.id} iniciada`);
 
-        if (battle.mode.plan) break;
+        // Las rondas por entradas con apertura ya definida (Primer MC, Segundo MC
+        // o Alternar) no esperan una moneda: deben iniciar la cuenta previa y
+        // programar su avance igual que una batalla sin plan. Solo "Sorteo" deja
+        // la apertura pendiente hasta que el host o el organizador lanza la moneda.
+        if (needsOpeningCoin(battle)) break;
         // Emit initial phase with token
         const token = battleManager.getPhaseToken(battle.id);
         io.to(battle.id).emit("battle:phase", {

@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { width, type EntryRules, type Method } from "@freestyle/shared";
-import { BattleRoomManager } from "./battleRoom";
+import { BattleRoomManager, needsOpeningCoin } from "./battleRoom";
 import { TournamentRoomManager } from "./tournamentRoom";
 import { getDefaultModeConfig } from "../modes/modes";
 import { act } from "./jury";
@@ -72,4 +72,15 @@ it("alterna las entradas por ronda, conserva índices FMS y aplica la excepción
   expect(final.mode.table?.method).toBe("fms");
   rooms.joinBattle(final.id,"last",{id:"last",name:"Sol",alias:"Sol",role:"judge"});
   expect(act(final,"last",{type:"jury",action:"prepare",method:"free",revision:final.jury!.revision})).toBe("Método definido por la fase");
+});
+
+it("solo espera la moneda cuando falta la apertura de una ronda por entradas", () => {
+  const round = { format: "4×4" as const, entries: 2, opening: "Primer MC" as const };
+  const plan = { rounds: [round], tie: round, limit: 1, criterion: "majority" as const, margin: 0 };
+  const plain = { mode: {} } as unknown as Parameters<typeof needsOpeningCoin>[0];
+  expect(needsOpeningCoin(plain)).toBe(false);
+  const preset = { mode: { plan, coin: { opener: "MC 1" } } } as unknown as Parameters<typeof needsOpeningCoin>[0];
+  expect(needsOpeningCoin(preset)).toBe(false);
+  (preset.mode as { coin?: object }).coin = {};
+  expect(needsOpeningCoin(preset)).toBe(true);
 });
