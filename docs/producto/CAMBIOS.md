@@ -1,5 +1,9 @@
 # Cambios y prioridades
 
+## Propuesta de panel del organizador
+
+La [maqueta del panel de jurado](propuestas/panel-jurado.html) simula la preparación, los votos secretos, una réplica, la desconexión del host y el avance del cuadro. Los controles de simulación solo modifican datos locales ficticios. La propuesta sigue pendiente de validación.
+
 ## Mesa de jueces en torneos
 
 El organizador configura una mesa de uno, tres o cinco jueces antes de iniciar el torneo y puede definir excepciones de integrantes y método para cada fase. Las batallas del cuadro incorporan los MC inscritos y las plazas del jurado. Cada juez entra con su enlace personal. El método individual y la vista de su planilla se recuperan en las batallas siguientes, incluso tras reiniciar el servidor. Una fase puede imponer temporalmente un método sin sustituir la preferencia del juez. Las votaciones siguen siendo independientes por batalla y requieren que la mesa esté completa. Los torneos sin mesa configurada conservan su flujo previo. La modalidad rey de la pista queda fuera de esta configuración.

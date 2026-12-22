@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa de jueces · Copa Distrito · Freestyle Arena</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0c0d11;--card:#16171e;--edge:#2b2d37;--dim:#adb0bf;--mint:#65e6b4;--red:#ff5268;--gold:#ffca76}
+body{margin:0;background:var(--bg);color:#f6f6fc;font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1200px;margin:auto;padding:0 32px}
+header{border-bottom:1px solid var(--edge);background:#111218}
+.flex,.split,button,.pill,.brand,.person{display:flex;align-items:center;gap:10px}
+.split{justify-content:space-between}
+header>div{min-height:68px}
+.brand,h1,.mc,.vs{font:italic 900 22px/1 Impact,"Arial Black",sans-serif;letter-spacing:-.6px;text-transform:uppercase}
+.brand{gap:4px;white-space:nowrap}.brand i{color:var(--red)}
+.mark{width:25px;height:23px;transform:skew(-21deg);background:repeating-linear-gradient(90deg,var(--red) 0 6px,transparent 6px 9px);margin-right:8px}
+.divider{height:22px;width:1px;background:#393b46;margin:0 12px}
+.muted,p,small,time{color:var(--dim)}
+small,.eyebrow,.pill,th{font:700 11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+.pill{display:inline-flex;gap:6px;padding:5px 9px;border-radius:6px;background:#282a35;color:#d4d6e0}
+.icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,select{background:#20212b;border:1px solid #393b48;border-radius:9px;color:inherit;font:600 14px "Segoe UI",sans-serif;min-height:44px;padding:0 14px;cursor:pointer;justify-content:center}
+button:hover:not(:disabled),select:hover{background:#30323f;border-color:#656779}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #9cc9ff;outline-offset:3px}
+.primary,.primary:hover:not(:disabled){color:#16070a;background:var(--red);border-color:transparent;font-weight:800}
+.primary:hover:not(:disabled){background:#ff8795}
+.title{margin:30px 0 22px}.title small{color:#c0c2cf}
+h1{font-size:clamp(32px,4vw,46px);margin:7px 0 0}
+h2{font-size:18px;letter-spacing:-.4px;margin:0}
+p{margin:6px 0 0;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(var(--count),1fr);gap:10px;margin-bottom:18px}
+nav button{display:block;text-align:left;min-width:0;padding:11px 15px;background:#15161c;border-color:var(--edge)}
+nav button[aria-pressed=true]{background:#26222b;border-color:var(--red);box-shadow:inset 0 -2px var(--red)}
+nav strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:5px;font-size:15px}
+nav small{font-size:10px;letter-spacing:.5px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.green{color:var(--mint)}.amber{color:var(--gold)}.red{color:#ff7385}
+.hero{border:1px solid #363542;border-radius:15px;overflow:hidden;position:relative;background:linear-gradient(108deg,#411c29,#191920 44%,#191920 56%,#182f4d)}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff08 0 1px,transparent 1px 7px);mask-image:linear-gradient(90deg,#000,transparent 42%,transparent 58%,#000)}
+.duel{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:24px;padding:25px 12px 22px}
+.mc{font-size:clamp(30px,4.5vw,56px);text-shadow:0 3px 14px #0005}
+.mc:first-child{color:#ff7183}.mc:last-child{color:#81bcff}
+.vs{font-size:26px;color:#e8e8ed;transform:skew(-5deg)}
+.herofooter{position:relative;justify-content:center;background:#10111699;padding:11px;gap:20px;font-size:13px;font-weight:600;flex-wrap:wrap}
+.herofooter .flex{gap:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(310px,1fr);gap:18px;margin-top:18px;align-items:start}
+.card,dialog{background:var(--card);border:1px solid var(--edge);border-radius:15px}
+.pad{padding:19px 22px}
+.card+.card{margin-top:16px}
+table{border-collapse:collapse;width:100%;text-align:left}
+th{color:var(--dim);background:#111218;font-size:10px}
+th,td{padding:11px 8px}td{border-bottom:1px solid var(--edge);font-size:14px;height:61px}
+th:first-child,td:first-child{padding-left:22px}td:last-child,th:last-child{padding-right:22px}
+.person{font-weight:650}
+.avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tint,#303442);font-size:12px;letter-spacing:.3px;color:#fff;flex:none}
+.status{display:inline-flex;align-items:center;gap:7px}
+.foot{padding:14px 22px;font-size:13px;color:var(--dim)}
+.numbers{font-weight:750;font-size:30px;line-height:1}.numbers span{font-size:18px;color:var(--dim)}
+.track{display:flex;gap:5px;margin:17px 0 12px}.track i{height:7px;flex:1;border-radius:4px;background:#353743}.track .on{background:var(--mint)}
+.host{border-top:1px solid var(--edge);padding-top:15px;margin-top:16px;font-size:14px}
+.log{list-style:none;margin:12px 0 0;padding:0;max-height:182px;overflow:auto}
+.log li{display:flex;gap:12px;align-items:baseline;padding:7px 0;font-size:13px}
+time{font:12px Consolas,monospace}
+.demo{margin:18px 0 36px;border:1px dashed #50515d;padding:15px 18px;border-radius:13px;flex-wrap:wrap}
+.demo .flex{flex-wrap:wrap}.demo small{color:#cdc1ff}
+.demo button,.demo select{font-size:13px}
+a{color:#d6cbff;text-underline-offset:4px;font-weight:600;font-size:14px;padding:10px 0}
+#battle{scroll-margin-top:12px}
+dialog{padding:25px;max-width:min(410px,92vw);color:inherit}dialog::backdrop{background:#05060bba}
+dialog .flex{margin-top:20px;justify-content:flex-end}
+#announce{width:100%;margin-top:16px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}aside{display:grid;gap:14px;grid-template-columns:1fr 1fr}.card+.card{margin:0}main,header>div{padding:0 18px}.demo .flex{width:100%}}
+@media(max-width:650px){
+header>div{min-height:56px}.brand{font-size:17px}.mark{width:19px;height:18px}
+.wide,.divider{display:none}.title{align-items:start;flex-direction:column;margin:21px 0 14px;gap:15px}
+.title .flex,.title select{width:100%}nav{grid-template-columns:repeat(min(2,var(--count)),1fr);gap:7px;margin-bottom:12px}
+nav button{padding:9px 10px}nav small{font-size:9px}nav strong{font-size:13px}
+.duel{gap:9px;padding:22px 6px}.mc{font-size:clamp(21px,6vw,34px)}.vs{font-size:17px}
+.herofooter{gap:9px;font-size:11px;padding:9px 4px}.herofooter .flex{gap:4px}
+main,header>div{padding:0 12px}aside{display:block}.card+.card{margin-top:12px}
+.grid{margin-top:12px;gap:12px}.pad{padding:15px}.foot{padding:13px}
+table,tbody{display:block}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+tr{display:grid;grid-template-columns:1fr auto;gap:3px 6px;border-bottom:1px solid var(--edge);padding:11px 14px}
+td,td:first-child,td:last-child{height:auto;border:0;padding:0;font-size:13px}
+td:nth-child(even){text-align:right}td:nth-child(3){padding-left:44px;color:var(--dim);font-size:12px}
+td:nth-child(3):before{content:"Preparación · "}td:nth-child(2){align-self:center}
+.demo{padding:13px}.demo button,.demo select{flex:1 1 135px;min-width:0}.demo .primary{flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<header><div class="split">
+<div class="flex"><div class="brand"><b class="mark"></b>Freestyle <i>Arena</i></div><span class="divider"></span><span class="wide muted">Organización</span></div>
+<div class="flex"><a href="#demo">Simulador ↓</a><span class="pill wide">Maqueta</span></div>
+</div></header>
+<main>
+<div class="split title"><div><small>Copa Distrito &nbsp; / &nbsp; 8 MC</small><h1>Mesa de jueces</h1></div>
+<div class="flex"><select id="phase" aria-label="Fase del torneo"><option>Cuartos de final</option><option>Semifinales</option><option>Final</option></select><button id="live">Ir al directo</button></div></div>
+<nav aria-label="Cruces de la fase"></nav>
+<section class="hero" aria-label="Batalla seleccionada" id="battle"></section>
+<div class="grid">
+<section class="card"><div class="pad split"><h2>Estado del jurado</h2><span class="pill" id="seats"></span></div>
+<table><thead><tr><th>Juez</th><th>Conexión</th><th>Preparación</th><th>Voto secreto</th></tr></thead><tbody></tbody></table>
+<div class="foot flex" id="privacy"></div></section>
+<aside><section class="card pad" id="progress" aria-live="polite"></section>
+<section class="card pad"><div class="split"><h2>Actividad</h2><small id="stamp"></small></div><ol class="log" tabindex="0" aria-label="Actividad reciente"></ol></section></aside>
+</div>
+<section class="demo split" id="demo" aria-label="Simulador">
+<div><small>Simulador</small><p>Solo datos de prueba</p></div><a href="#battle">Ver mesa ↑</a>
+<div class="flex"><select aria-label="Persona a desconectar o reconectar" id="who"></select><button id="toggle"></button><button id="reset">Reiniciar</button><button class="primary" id="next"></button></div>
+</section>
+</main>
+<dialog aria-labelledby="question"><h2 id="question"></h2><p id="detail"></p><div class="flex"><button id="cancel">Cancelar</button><button class="primary" id="confirm">Confirmar</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s)
+const paths={
+ lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
+ ok:'M4 12l5 5L20 6',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 6v6l4 2',
+ mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0z M5 11a7 7 0 0 0 14 0 M12 18v4 M9 22h6',
+ arrow:'M4 12h16m-6-6 6 6-6 6'
+}
+const icon=k=>'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
+const judges=['Alba','Bruno','Cata','Dante','Eva'], colors=['#6d4260','#345780','#3d645d','#765337','#514883']
+const phases=[[0,1,2,3],[4,5],[6]],titles=['Cuartos','Semifinal','Final']
+const roster=i=>i===4||i===5?[0,2,4]:[0,1,2,3,4]
+const label=i=>(i<4?'C'+(i+1):i<6?'S'+(i-3):'F')
+const time=()=>new Date().toLocaleTimeString('es-CL',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'})
+let rooms,index,phase,current,confirmAction
+function log(room,message){room.log.unshift([time(),message])}
+function reset(){
+ rooms=[['Norte','Sur'],['Faro','Delta'],['Rima','Kairo'],['Luna','Nexo'],['Norte','Delta'],['',''],['','']].map(([a,b],i)=>({
+ a,b,stage:i<2?'done':i===2?'vote':'lobby',ready:i<3?5:0,votes:i<2?5:i===2?3:0,offline:new Set(),log:[],replica:false,
+ winner:i===0?a:i===1?b:''
+ }))
+ current=2
+ log(rooms[2],'Votación abierta')
+ for(let i=1;i<=3;i++)log(rooms[2],'Voto recibido · '+i+' de 5')
+ for(let i=0;i<2;i++)log(rooms[i],'Victoria de '+rooms[i].winner)
+ select(2)
+}
+function select(i){
+ index=i;phase=phases.findIndex(list=>list.includes(i))
+ $('#phase').selectedIndex=phase
+ $('#who').innerHTML=[...roster(i),5].map(id=>'<option value="'+id+'">'+(judges[id]||'Host · Voz')+'</option>').join('')
+ render()
+}
+const state=r=>({done:'Finalizada',vote:'Votación',lobby:r.a&&r.b?'Preparación':'Por definir',announce:'Por anunciar',battle:'En batalla'})[r.stage]
+function render(){
+ const r=rooms[index],ids=roster(index),n=ids.length,done=r.stage==='done',active=current===index,host=!r.offline.has(5),pending=r.stage==='announce',waiting=!r.a||!r.b
+ const nav=$('nav')
+ nav.style.setProperty('--count',phases[phase].length)
+ nav.innerHTML=phases[phase].map(i=>{
+  const m=rooms[i]
+  return `<button data-room="${i}" aria-pressed="${index===i}"><div class="split"><small>${label(i)}</small><small class="${m.winner?'green':current===i?'red':''}">${current===i?'● ':''}${state(m)}</small></div><strong>${m.a||'—'} <span class="muted">vs</span> ${m.b||'—'}</strong></button>`
+ }).join('')
+ $('#live').disabled=current===7
+ $('#battle').innerHTML=`<div class="duel"><div class="mc">${r.a||'Por definir'}</div><div class="vs">VS</div><div class="mc">${r.b||'Por definir'}</div></div>
+ <div class="flex herofooter"><span class="flex ${done?'green':active?'red':'muted'}"><i class="dot"></i>${state(r)}</span><span>${r.replica?'Réplica 1':titles[phase]+' · '+label(index)}</span><span class="flex">${icon('lock')} Secreto</span></div>`
+ const online=ids.filter(id=>!r.offline.has(id)).length
+ $('#seats').textContent=done?n+' jueces':active?online+'/'+n+' en línea':n+' plazas'
+ $('tbody').innerHTML=ids.map((id,j)=>{
+  const offline=r.offline.has(id),voted=j<r.votes
+  return `<tr><td><div class="person"><span class="avatar" style="--tint:${colors[id]}">${judges[id].slice(0,2).toUpperCase()}</span>${judges[id]}</div></td>
+  <td>${active?'<span class="status '+(offline?'red':'green')+'"><i class="dot"></i>'+(offline?'Sin conexión':'En línea')+'</span>':'—'}</td>
+  <td>${j<r.ready?'Listo':'Pendiente'}</td>
+  <td><span class="status ${voted?'green':r.stage==='vote'?'amber':'muted'}">${icon(voted?'ok':'clock')}${voted?'Recibido':r.stage==='vote'?'Pendiente':'Sin abrir'}</span></td></tr>`
+ }).join('')
+ $('#privacy').innerHTML=icon('lock')+(n===3?'Excepción de semifinales · Tres jueces con voto libre.':'Solo se muestra quién confirmó. El voto individual es privado.')
+ const prep=r.stage==='lobby',count=prep?r.ready:r.votes
+ let note=done?(index===6?'Campeón de Copa Distrito':'Resultado publicado'):!active?(waiting?'Faltan clasificados.':'En espera del cruce anterior.'):pending?(host?'Voz tiene el anuncio pendiente.':'Host sin conexión. Puedes anunciar como organizador.'):prep?(online<n?'Falta reconectar a la mesa.':count===n?'Mesa lista para comenzar.':'Esperando la preparación del jurado.'):r.stage==='battle'?'Votación cerrada hasta el fin del turno.':(n-count===1?'Falta un voto.':'Faltan '+(n-count)+' votos.')
+ if(active&&r.stage==='vote'&&ids.slice(count).some(id=>r.offline.has(id)))note+=' Hay jueces pendientes sin conexión.'
+ $('#progress').innerHTML=`<div class="split"><h2>${prep?'Jueces listos':'Votos recibidos'}</h2><div class="numbers">${count}<span> / ${n}</span></div></div>
+ <div class="track">${ids.map((_,i)=>'<i class="'+(i<count?'on':'')+'"></i>').join('')}</div>
+ ${done?'<h2 class="green">'+r.winner+' gana</h2>':''}<p>${note}</p>
+ ${active?'<div class="split host"><span class="flex">'+icon('mic')+' Host · Voz</span><span class="'+(host?'green':'red')+'">'+(host?'En línea':'Sin conexión')+'</span></div>':''}
+ ${pending&&!host?'<button id="announce" class="primary">Anunciar como organizador</button>':''}`
+ $('#stamp').textContent=r.log[0]?.[0]||''
+ $('.log').innerHTML=r.log.map(([t,msg])=>'<li><time>'+t+'</time>'+msg+'</li>').join('')||'<li class="muted">Sin actividad en esta sala.</li>'
+ $('.log').scrollTop=0
+ $('#toggle').textContent=r.offline.has(Number($('#who').value))?'Reconectar':'Desconectar'
+ $('#toggle').disabled=$('#who').disabled=!active
+ const action=!active?(current===7?'Ver campeón':'Volver al directo'):prep?(count<n?'Preparar juez':'Iniciar batalla'):r.stage==='battle'?'Abrir votación':pending?(host?'Simular anuncio del host':'Anuncio pendiente'):'Simular voto'
+ $('#next').innerHTML=action+' '+icon('arrow')
+ $('#next').disabled=active&&((pending&&!host)||(prep&&(count<n?r.offline.has(ids[count]):online<n))||(r.stage==='vote'&&r.offline.has(ids[count])))||current===7&&index===6
+}
+function publish(){
+ const r=rooms[index]
+ if(r.stage!=='announce')return
+ if(index===2&&!r.replica){
+  r.replica=true;r.votes=0;r.stage='battle'
+  log(r,'Réplica anunciada · Voto libre')
+ }else{
+  r.winner=[3,5].includes(index)?r.b:r.a
+  r.stage='done'
+  log(r,'Victoria de '+r.winner)
+  if(index<6)rooms[4+Math.floor(index/2)][index%2?'b':'a']=r.winner
+  current++
+  if(current<7)log(rooms[current],'Sala abierta · Mesa convocada')
+ }
+ render()
+}
+function ask(title,detail,action){
+ $('#question').textContent=title;$('#detail').textContent=detail;confirmAction=action;$('dialog').showModal()
+}
+$('#cancel').onclick=()=>$('dialog').close()
+$('#confirm').onclick=()=>{$('dialog').close();confirmAction()}
+$('#reset').onclick=()=>ask('¿Reiniciar la maqueta?','Volverás al tercer cruce de cuartos con tres votos recibidos.',reset)
+$('#phase').onchange=e=>select(phases[e.target.selectedIndex][0])
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){select(Number(b.dataset.room));$('nav [aria-pressed=true]').focus()}}
+$('#live').onclick=()=>select(current)
+$('#who').onchange=render
+$('#toggle').onclick=()=>{
+ const r=rooms[index],id=Number($('#who').value)
+ if(r.offline.has(id))r.offline.delete(id);else r.offline.add(id)
+ log(r,(judges[id]||'Host')+(r.offline.has(id)?' perdió conexión':' volvió a la sala'))
+ render()
+}
+$('#progress').onclick=e=>{
+ if(e.target.closest('#announce'))ask('¿Publicar el veredicto?',index===2&&!rooms[index].replica?'Se anunciará una réplica.':'Victoria de '+([3,5].includes(index)?rooms[index].b:rooms[index].a)+'. El cuadro se actualizará.',publish)
+}
+$('#next').onclick=()=>{
+ if(current!==index)return select(Math.min(current,6))
+ const r=rooms[index],ids=roster(index),n=ids.length
+ if(r.stage==='announce')return publish()
+ if(r.stage==='lobby'){
+  if(r.ready<n)log(r,judges[ids[r.ready++]]+' confirmó preparación')
+  else{r.stage='battle';log(r,'Comenzó la batalla')}
+ }else if(r.stage==='battle'){
+  r.stage='vote';log(r,'Votación abierta')
+ }else if(r.stage==='vote'){
+  log(r,'Voto recibido · '+(++r.votes)+' de '+n)
+  if(r.votes===n){r.stage='announce';log(r,'Mesa completa · Falta el anuncio')}
+ }
+ render()
+}
+reset()
+</script>
+</body></html>
