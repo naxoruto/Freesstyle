@@ -4200,6 +4200,9 @@ async function panelStartupChecks() {
     const joined = rows.join(" ");
     for (const name of expectedNames) expect(joined.includes(name), `M06 ${phaseName}: plaza ${name} visible`);
     log({ event: "M06", summary: `panel ${phaseName}: ${expectedCount} plazas (${rows.map((r) => r.trim().split(/\s+/)[0]).join(",")})` });
+    if (phaseName === "Semifinal" || phaseName === "Cuartos de final") {
+      await screenshot({ key: "monitor", page: mp }, `panel-mesa-${expectedCount}-${phaseName.replace(/\s+/g, "-").toLowerCase()}.png`, { fullPage: true });
+    }
   }
   await sel.selectOption("Cuartos de final");
   await waitFor(async () => (await sel.inputValue()) === "Cuartos de final", "M06 volver a cuartos");
