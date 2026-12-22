@@ -9,6 +9,7 @@ Este es el punto de entrada para personas y asistentes de IA. Leerlo antes de el
 3. [Brainstorming de estructura y perfil](docs/producto/brainstorming/00-estructura-y-perfil.md): conversación de producto actual; todavía no es una especificación aprobada.
 4. [Entorno local](docs/ENTORNO_LOCAL.md): configuración, migraciones y pruebas.
 5. [Recuperación de batallas](docs/RECUPERACION_BATALLAS.md): contrato técnico, verificaciones y límites.
+6. [Plan de validación del jurado en torneos](docs/producto/PLAN-VALIDACION-JURADO-TORNEOS.md) para ejecutar la simulación, comprobar casos extremos y evaluar mejoras propuestas.
 
 ## Estado y prioridad actual
 
