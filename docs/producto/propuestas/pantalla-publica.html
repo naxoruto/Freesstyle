@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copa Distrito · Realización en vivo</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--lime:#d6ff54;--muted:#b1b3be;--edge:#353640;--red:#ff4d60;--blue:#60bdff}
+body{margin:0;background:#0c0d11;color:#fafafa;font:15px/1.4 "Segoe UI",Arial,sans-serif}
+main{max-width:1510px;margin:auto;padding:0 3vw 25px}
+header,.flex,.split,.tabs,.logo,.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.split{justify-content:space-between}
+header{min-height:74px;padding:12px 0}
+.logo,.display{font:italic 400 23px/1 Impact,"Arial Black",sans-serif;text-transform:uppercase}
+.logo b{color:var(--lime);font-weight:400}.logo{gap:4px}
+.logo:before{content:"";background:repeating-linear-gradient(90deg,var(--lime) 0 6px,transparent 6px 9px);width:24px;height:22px;transform:skew(-18deg);margin-right:6px}
+small,.k{font:700 11px/1.35 Consolas,monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+button,input,select{font:600 14px "Segoe UI",sans-serif;border:1px solid #3e404b;background:#202129;color:inherit;border-radius:8px;min-height:43px;padding:9px 14px;cursor:pointer}
+button:hover:not(:disabled){border-color:#ddd;background:#33343f}button:disabled{opacity:.42;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ffca74;outline-offset:3px}
+button[aria-pressed=true]{color:var(--lime);border-color:#acc957;background:#292f20}
+button.go,button.go:hover{background:var(--lime);color:#10140c;border-color:transparent;font-weight:800}
+.tabs{gap:0;padding:4px;background:#1a1b21;border-radius:10px;border:1px solid var(--edge)}
+.tabs button{min-height:35px;background:transparent;color:#bec0ca;border:0;padding:6px 14px}
+.tabs button[aria-pressed=true]{background:#363845;color:white}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:20px;align-items:start}
+.panel{border-radius:14px;background:#17181f;border:1px solid var(--edge);padding:17px;min-width:0}
+h2{font-size:17px;margin:0}p{margin:7px 0;color:var(--muted);font-size:13px}
+aside section+section,details{margin-top:15px;border-top:1px solid var(--edge);padding-top:14px}
+#scenes{display:grid;gap:5px;margin-top:11px}
+#scenes button{text-align:left;background:transparent;border-color:transparent;display:flex;align-items:center;gap:12px;padding:7px 10px}
+#scenes button[aria-pressed=true]{background:#2b3222;color:var(--lime);border-color:#677c36}
+#scenes button:hover{background:#292b34}
+#scenes button small{font-size:12px}
+#scenes button[aria-pressed=true]:after{content:"●";margin-left:auto;font-size:10px}
+summary{font-weight:600;cursor:pointer}label{display:block;margin-top:9px;color:#c3c4cf;font-size:13px}
+input,select{width:100%;margin-top:4px}
+.controls{margin-top:12px}.controls button{flex:1}.controls .go{flex:2}
+#hint{min-height:22px}
+#screen{container-type:inline-size;position:relative;isolation:isolate;aspect-ratio:16/9;overflow:hidden;background:#0c0d12;border-radius:12px;user-select:none}
+#screen *{box-sizing:border-box}
+#screen .display{font-size:6cqw;letter-spacing:.03em;text-shadow:0 .08em .25em #0007}
+#screen .k{font-size:1.28cqw;color:inherit;letter-spacing:.11em}
+#screen .flex,#screen .split{gap:1cqw}
+#screen .top,#screen .bottom{position:absolute;left:4%;right:4%;z-index:4}
+.top{top:6.5%}.bottom{bottom:6%}
+#screen .logo{font-size:2.3cqw;gap:.35cqw}
+#screen .logo:before{width:2.35cqw;height:2.1cqw;background:repeating-linear-gradient(90deg,var(--lime) 0 .55cqw,transparent .55cqw .87cqw);margin-right:.55cqw}
+.live{background:#e9324f;padding:.45cqw .85cqw;border-radius:.35cqw}
+.art,.wash,.portrait,.center,.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.art{background:radial-gradient(ellipse at 8% 52%,#e22943,transparent 55%),radial-gradient(ellipse at 93% 49%,#137bd6,transparent 55%),#10111d;overflow:hidden;z-index:-3}
+.art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(113deg,transparent 0 3cqw,#090a1150 3cqw 3.4cqw,transparent 3.4cqw 4cqw,#08081a28 4cqw 8cqw);mask-image:linear-gradient(#000,transparent)}
+.wash{background:linear-gradient(#060711cb,transparent 28%,transparent 55%,#060711e6 92%,#060711);z-index:-1}
+.portrait{width:46%;height:94%;top:9%;left:-2%;color:#ff455e;filter:drop-shadow(1cqw .4cqw 0 #1d05084d)}
+.portrait.right{left:56%;transform:scaleX(-1);color:#49b2ff}
+.center{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:1.2cqw}
+#screen .title{font-size:3cqw}
+#screen .slash{font-size:9cqw;letter-spacing:-.03em;position:relative;z-index:1;color:#0c0e11;text-shadow:none;padding-right:1cqw}
+.slash:before{content:"";position:absolute;inset:-5% -25%;z-index:-1;background:var(--lime);clip-path:polygon(0 35%,78% 0,62% 17%,99% 14%,79% 37%,100% 36%,74% 57%,90% 64%,21% 100%,34% 78%,1% 88%,23% 58%,0 65%,18% 41%)}
+#screen .alias{position:absolute;bottom:15%;width:41%;font-size:7.9cqw;text-align:center;white-space:nowrap;line-height:1.22}
+.alias.a{left:3%}.alias.b{right:3%}
+#screen .event{position:absolute;z-index:3;top:7%;text-align:center;width:48%;left:26%;font-size:2.8cqw}
+.strip{padding:.48cqw 1.15cqw;background:#111219ed;border:1px solid #ffffff30;transform:skew(-9deg)}
+#screen .lime{color:var(--lime)}#screen .dim{color:#c4c4ce}
+.stage #content{position:absolute;inset:0}
+#screen .giant{font-size:10cqw;color:var(--lime)}
+#screen .sub{font-size:3.1cqw}
+.progress{display:flex;gap:.7cqw}.progress i{width:5.5cqw;height:1.1cqw;background:#fff3;transform:skew(-19deg)}.progress i.on{background:var(--lime)}
+#screen .score{padding:1cqw 2.1cqw;background:#12131de8;border-left:.5cqw solid var(--red);border-right:.5cqw solid var(--blue);font-size:3.8cqw}
+#screen .shade{background:#080913aa}
+#screen .bracket{width:89%;display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw;align-items:center;text-align:left}
+#screen .pair{background:#10121aed;margin:.75cqw 0;padding:.6cqw 1cqw;border-left:.35cqw solid #767884;font:bold 1.63cqw "Segoe UI",sans-serif}
+#screen .pair.final{border-color:var(--lime);font-size:2.6cqw}
+#screen .lower{position:absolute;bottom:7%;left:6%;width:88%;background:#0b0d15f5;border-bottom:.36cqw solid var(--lime);padding:1.1cqw 2cqw;display:flex;align-items:center;gap:1.4cqw;justify-content:space-between}
+#screen .lower .display{font-size:3.3cqw}
+#screen .streamTag{padding:.75cqw 1cqw;background:#11131cf2}
+#screen.stream{background:repeating-conic-gradient(#262830 0 25%,#20222a 0 50%) 0/3cqw 3cqw}
+body.output{background:black;margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden}
+body.output main,body.output .layout,body.output article{display:contents}
+body.output header,body.output aside,body.output article>*:not(#screen){display:none}
+body.output #screen{border-radius:0;width:min(100vw,177.77778dvh)}
+body.output.overlay,body.output.overlay #screen{background:transparent}
+#screen svg.cup{width:10cqw;height:10cqw;fill:var(--lime)}
+.fx{overflow:hidden}.fx i{position:absolute;top:-5%;width:.6cqw;height:1.6cqw;animation:fall 4s linear both}
+@keyframes fall{to{transform:translateY(65cqw) rotate(700deg)}}
+@keyframes reveal{from{opacity:0;transform:translateY(1.5cqw) scale(.95)}}
+.in{animation:reveal .35s ease-out}
+@media(prefers-reduced-motion:reduce){.fx{display:none}.in{animation:none}}
+@media(max-width:980px){.layout{grid-template-columns:1fr}#scenes{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){.logo{font-size:17px}header>.flex{width:100%;justify-content:space-between}#scenes{grid-template-columns:1fr 1fr}main{padding:0 12px 20px}.panel{padding:12px}.controls button{padding:8px 9px}.layout{gap:12px}.tabs button{padding:6px 10px}#scenes button{gap:7px;font-size:13px}}
+#screen .display,#screen .pair div{overflow-wrap:anywhere}
+#screen .lower>div{min-width:0;max-width:42%}
+#screen .lower>div:first-child,#screen .lower>div:last-child{max-width:26%}
+#screen .alias,#screen .event,#screen .giant,#screen .lower .display,#screen .pair div{white-space:nowrap}
+#screen .giant{max-width:89%}
+#screen .streamTag{max-width:62%;overflow-wrap:anywhere}
+</style>
+<body>
+<main>
+<header><div class="logo">Freestyle <b>Arena</b></div><div class="flex"><div class="tabs"><button id="venue">Proyección</button><button id="stream">Streaming</button></div><button id="full">⛶ Pantalla completa</button></div></header>
+<div class="layout"><article>
+<div id="screen" class="stage" aria-label="Vista previa de la emisión"></div>
+<div class="split" style="padding:12px 0"><small id="caption"></small><button id="pop">↗ Abrir salida limpia</button></div>
+<div class="panel">
+<div class="split"><h2 id="state"></h2><small id="counter"></small></div>
+<p id="hint" role="status"></p>
+<div class="controls" id="buttons"></div>
+</div>
+<p id="tips">Atajos · Espacio para avanzar · F para pantalla completa · Esc para volver</p>
+</article>
+<aside class="panel"><div class="split"><h2>Escenas</h2><small style="color:var(--lime)">Simulador</small></div>
+<div id="scenes"></div>
+<section><div class="split"><h2>Señal</h2><button id="signal"></button></div><p>Al perder la conexión, la audiencia ve una pausa segura.</p></section>
+<details><summary>Personalizar evento</summary>
+<label>Evento<input id="eventName" maxlength="24" value="Copa Distrito"></label>
+<div class="flex"><label style="flex:1">MC rojo<input id="redName" maxlength="12" value="Norte"></label><label style="flex:1">MC azul<input id="blueName" maxlength="12" value="Kairo"></label></div>
+<label>Mesa<select id="judges"><option>1</option><option>3</option><option selected>5</option></select></label>
+<label>Patrocinador<input id="sponsor" maxlength="24" value="Distrito Sounds"></label>
+<p>Los cambios en la mesa reinician la votación.</p></details>
+<details><summary>Rondas y entradas</summary><div id="settings"></div><p>Cada cantidad corresponde a un MC. Editar una ronda vuelve a su primera entrada.</p></details>
+<section><button id="reset" style="width:100%">↺ Reiniciar demostración</button></section>
+</aside></div></main>
+<script>
+const $=s=>document.querySelector(s)
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const name=i=>esc($(i?'#blueName':'#redName').value.trim()||(i?'Kairo':'Norte'))
+const title=()=>esc($('#eventName').value.trim()||'Copa Distrito')
+const sponsor=()=>esc($('#sponsor').value.trim())
+const logo='<div class="logo">Freestyle <b>Arena</b></div>'
+const cup='<svg class="cup" viewBox="0 0 50 50"><path fill-rule="evenodd" d="M11 4h28v5h9q0 19-14 19l-6 5v6h9v6H12v-6h10v-6l-6-5Q1 28 1 9h10zm0 10H6q1 7 6 9zm28 0-1 9q5-2 5-9z"/></svg>'
+function artist(right){
+ return `<svg class="portrait ${right?'right':''}" viewBox="0 0 420 500" aria-hidden="true">
+ <g fill="#0a0b12" stroke-linejoin="round">
+ <path d="M0 412L53 298 153 243 191 202 268 219 254 280 289 327 348 502H0Z"/>
+ <path fill="currentColor" d="M81 302l95-57-14 35 64 58-90-48-45 11 46-25zm125-36 27-42 16 5-7 40 25 35z"/>
+ <path d="M147 140Q132 86 186 63Q255 40 291 95L306 137 300 149 319 173 304 181 308 192 297 196 306 202 302 211 297 227 275 233 244 224 204 248 158 231Z"/>
+ <path fill="currentColor" d="M277 98l17 26 6 14-6 11 19 22-19 5-8-12-9-10 9-19-35-1 28-11zM256 166l27 13-28 12-12-32zm35 16 11 7-17 3zM226 184l19 30 40 11-23 2-25-9-14-22z"/>
+ <path fill="#f7e8df" d="M277 138l15 3-8 4zm6 61 17-2-8 5z"/>
+ <path fill="none" stroke="currentColor" stroke-width="4" d="M224 153q-20-21-26 1t20 34m-7-20q-3-15 8-7"/>
+ <circle cx="215" cy="187" r="5" fill="#fff"/>
+ ${right?Array.from({length:17},(_,i)=>`<path d="M${291-i*7} ${113-Math.sin(i*.22)*44} Q${215-i*8} ${10+i*2} ${218-i*6} ${99+i*4} T${231-i*10} ${116+i*10}" stroke="#0a0b12" stroke-width="${14+i/3}" stroke-linecap="round" fill="none"/>`).join('')+`<path d="M118 213q-14 55-47 60m85-73q-1 64-34 76m64-73q5 34-15 49" stroke="#0a0b12" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M128 113q23-63 64-56m-14 8q47-56 96 12m-132 84-27 43m25-20-14 30" fill="none" stroke="currentColor" stroke-width="4"/>`:
+ `<path d="M139 159Q114 76 183 48Q252 23 291 92L381 102 372 111 284 124 201 142Z"/>
+ <path fill="currentColor" d="M147 114q2-70 70-66-47 6-58 54zm40-7q28-18 91-11l64 9-65 2zm52-41 28 2-19 9 6 8-22 2z"/>
+ <path d="M139 132l57-12 16 94-67-5-26-32z"/>`}
+ <path d="M175 225q27 48 86 52l-15 34-90-46-4-30Z"/>
+ <path d="M48 319l107-61 69 64-87-38-63 46zm104 2 66 48-86-37-30 12z" fill="currentColor"/>
+ <path d="M160 270q57 75 111 67" stroke="#eee5db" stroke-width="4" stroke-dasharray="6 3" fill="none"/>
+ <g transform="rotate(-29 347 223)"><rect x="332" y="217" width="30" height="153" rx="8"/><rect x="322" y="174" width="50" height="69" rx="22"/>
+ <path stroke="currentColor" stroke-width="3" d="M327 200h40m-38-8h35m-39 17h43m-40 9h38m-33 11h27M355 248v98"/></g>
+ <path d="M401 419L368 302 344 267 343 247 358 237 386 235 408 255 420 297V430z"/>
+ <path fill="currentColor" d="M347 248l26-11-15 15 24 16-29-11 2 10 31 15-24-7 9 18 19 17-22-8z"/>
+ </g></svg>`
+}
+const art=()=>`<div class="art">${artist(false)}${artist(true)}
+<svg class="fx" viewBox="0 0 1600 900" preserveAspectRatio="none"><defs><pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#000" opacity=".4"/></pattern></defs><rect width="1600" height="900" fill="url(#grain)"/></svg></div><div class="wash"></div>`
+const scenes=['Presentación','En batalla','Réplica','Votación','Veredicto','Campeón','Cuadro','Pausa']
+const rounds=[['4×4',6,'Intercambio libre'],['Temática',3,'La ciudad del futuro'],['8×8',4,'Última ronda'],['4×4',3,'Réplica']]
+let scene=0,round=0,turn=0,votes=0,winner=null,stream=false,offline=false,child,prior=0
+const size=()=>Number($('#judges').value)
+const display=(text,cls='')=>`<div class="display ${cls}">${text}</div>`
+const tag=text=>`<span class="k strip">${text}</span>`
+function bracket(){
+ const pairs=[[[name(0),'Delta'],['Rima','Neo'],['Luna','Faro'],[name(1),'Sur']],[[name(0),'Rima'],[name(1),'Luna']],[[name(0),name(1)]]]
+ return '<div class="bracket">'+pairs.map((ps,i)=>'<div><span class="k">'+['Cuartos','Semifinales','Gran final'][i]+'</span>'+ps.map(([a,b])=>`<div class="pair ${i===2?'final':''}"><div class="${i<2||winner===0?'lime':''}">${a}</div><div class="${i===2&&winner===1?'lime':''}">${b}</div></div>`).join('')+'</div>').join('')+'</div>'
+}
+function render(){
+ const [format,n,theme]=rounds[round],who=turn%2,idx=Math.floor(turn/2)+1
+ const active=scene===1||scene===2
+ const now=offline?'Señal interrumpida':scenes[scene]
+ const label=round===3?'Réplica 1':'Ronda '+(round+1)+' / 3'
+ const step=active?idx:votes
+ const limit=active?n:size()
+ const bar='<div class="progress" style="max-width:85cqw">'+Array.from({length:limit},(_,i)=>'<i class="'+(i<step?'on':'')+'"></i>').join('')+'</div>'
+ const tally=votes+' / '+size()+(size()===1?' voto':' votos')
+ const score=Math.ceil(size()/2)+' – '+Math.floor(size()/2)
+ const short=offline?'Reconectando…':scene===7?'Pausa técnica':scene===0?'Gran final':active?label+' · '+format+' · '+idx+'/'+n:scene===3?tally:scene===4?'Esperando anuncio':scene===5?'Campeón · '+name(winner):'Cuadro'
+ const left=name(0),right=name(1)
+ let content=''
+ if(offline||scene===7)content=tag('Volvemos en breve')+display(offline?'Reconectando':'Pausa técnica')+display(title(),'sub')
+ else if(!scene)content=tag('Gran final')+display('VS','slash')+display(left,'alias a')+display(right,'alias b')
+ else if(active)content=tag(label+' · '+format)+display(theme,'sub')+display(name(who),'giant')+display('Entrada '+idx+' de '+n+' por MC','sub')+bar+tag('Responde · '+name(1-who))
+ else if(scene===3||scene===4)content=tag(round===3?'Réplica · Voto libre':'Gran final · Voto secreto')+display(scene===3?'Votación abierta':'Mesa completa')+bar+display(scene===3?tally:'Esperando el anuncio','sub')
+ else if(scene===5)content='<div class="fx">'+Array.from({length:38},(_,i)=>`<i style="left:${i*37%100}%;background:${i%2?'#d6ff54':'#fff'};animation-delay:${i%9/8}s"></i>`).join('')+'</div>'+cup+tag('Campeón · '+title())+display(name(winner),'giant')+display(score+' frente a '+name(1-winner),'sub')
+ else content=bracket()
+ const clean=stream&&!offline&&![6,7].includes(scene)
+ const screen=$('#screen')
+ screen.className='stage'+(clean?' stream':'')
+ screen.innerHTML=clean?
+ `<div class="top split"><div class="streamTag">${logo}</div><div class="streamTag k">${title()} · Final</div></div>
+ <div class="lower"><div>${display(left,active&&who===0?'lime':'')}<span class="k">${active&&who===0?'● Al micro':'MC 01'}</span></div>
+ <div class="centered" style="text-align:center">${display(short,'lime')}<span class="k">${active?theme:scene===5?score:sponsor()}</span></div>
+ <div style="text-align:right">${display(right,active&&who===1?'lime':'')}<span class="k">${active&&who===1?'● Al micro':'MC 02'}</span></div></div>`:
+ (stream?'':art())+`<div class="top split">${logo}${offline?'':tag('● En vivo')}</div>${display(title(),'event')}
+ <div class="center in ${scene!==0||offline?'shade':''}">${content}</div>
+ <div class="bottom split"><span class="k">${offline?'Pausa':scene===0?'3 rondas · '+size()+' '+(size()===1?'juez':'jueces'):left+' vs '+right}</span><span class="k">${sponsor()}</span></div>`
+ for(const node of screen.querySelectorAll('.alias,.event,.giant,.lower .display,.pair div')){
+  const px=parseFloat(getComputedStyle(node).fontSize)
+  const max=node.clientWidth
+  if(max&&node.scrollWidth>max)node.style.fontSize=(px*max/node.scrollWidth*.94/screen.clientWidth*100)+'cqw'
+ }
+ if(child&&!child.closed){
+  const d=child.document
+  d.body.className='output'+(clean?' overlay':'')
+  d.querySelector('#screen').className=screen.className
+  d.querySelector('#screen').innerHTML=screen.innerHTML
+ }
+ $('#venue').setAttribute('aria-pressed',!stream);$('#stream').setAttribute('aria-pressed',stream)
+ $('#caption').textContent=clean?'16:9 · Transparencia simulada en la vista previa':'16:9 · Gráfica completa'
+ $('#state').textContent=now
+ $('#counter').textContent=offline?'Pausa':active?label:scene===3?tally:'Gran final'
+ $('#signal').textContent=offline?'Reconectar':'Simular caída'
+ $('#scenes').innerHTML=scenes.map((s,i)=>`<button data-scene="${i}" aria-pressed="${scene===i}" ${offline||i===5&&winner===null?'disabled':''}><small>0${i+1}</small>${s}</button>`).join('')
+ const buttons=$('#buttons');buttons.innerHTML=''
+ function add(text,fn,primary=false){
+  const b=document.createElement('button');b.textContent=text;b.className=primary?'go':'';b.onclick=()=>{fn();render()};buttons.append(b)
+ }
+ $('#hint').textContent=offline?'La señal se recuperará en el mismo punto.':[
+ 'Presenta a los finalistas o abre el cuadro de clasificación.',
+ 'Cada entrada alterna el turno. La última da paso a la siguiente ronda.',
+ 'El contador se reinicia. La réplica se decide por voto libre.',
+ 'Cada pulsación simula un voto confirmado. El público solo ve el progreso.',
+ 'Selecciona el anuncio desde la consola. El ganador seguirá oculto hasta entonces.',
+ 'Resultado agregado ficticio. Abre el cuadro para ver el recorrido.',
+ 'Los nombres resaltados avanzan a la siguiente fase.',
+ 'La batalla conserva el turno y el progreso de la votación.'
+ ][scene]
+ if(!offline){
+  if(scene===0)add('Iniciar batalla →',()=>jump(1),true)
+  if(active){
+   if(turn>0)add('Anterior',()=>turn--)
+   add(turn===2*n-1?(round>=2?'Abrir votación':'Siguiente ronda'):'Completar entrada →',()=>{
+    if(++turn===2*n){turn=0;if(round>=2)jump(3);else round++}
+   },true)
+   if(round<3)add('Ir a votación',()=>jump(3))
+  }
+  if(scene===3)add('Recibir voto · '+(votes+1)+'/'+size(),()=>{if(++votes===size())jump(4)},true)
+  if(scene===4){
+   for(const i of [0,1])add('Anunciar a '+$(i?'#blueName':'#redName').value,()=>{winner=i;scene=5})
+   if(round!==3&&size()>1)add('Anunciar réplica',()=>jump(2))
+  }
+  if(scene===5)add('Ver cuadro →',()=>jump(6),true)
+  if(scene===6||scene===7)add('Volver a '+scenes[prior],()=>scene=prior,true)
+  if(scene!==7&&scene!==6)add('Pausa',()=>jump(7))
+ }
+}
+function jump(i){
+ if(i===6||i===7){if(scene!==6&&scene!==7)prior=scene}
+ else if(i!==5){
+  winner=null
+  if(i<3){round=i===2?3:0;turn=0}
+  votes=i===4?size():0
+ }
+ scene=i
+}
+rounds.forEach((r,i)=>{
+ const box=document.createElement('div')
+ box.innerHTML='<label>'+(i===3?'Réplica':'Ronda '+(i+1))+' · Formato<select>'+['4×4','8×8','Libre','Temática','Palabras','Personajes'].map(f=>'<option '+(f===r[0]?'selected':'')+'>'+f+'</option>').join('')+'</select></label><label>Entradas por MC<select>'+Array.from({length:24},(_,j)=>'<option '+(j+1===r[1]?'selected':'')+'>'+(j+1)+'</option>').join('')+'</select></label><label>Consigna<input maxlength="26" value="'+r[2]+'"></label>'
+ box.onchange=()=>{
+  const [format,entries]=box.querySelectorAll('select')
+  rounds[i]=[format.value,+entries.value,esc(box.querySelector('input').value.trim())]
+  jump(i===3?2:1);round=i;render()
+ }
+ $('#settings').append(box)
+})
+$('#scenes').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){jump(+b.dataset.scene);render()}}
+$('#signal').onclick=()=>{offline=!offline;render()}
+$('#venue').onclick=()=>{stream=false;render()}
+$('#stream').onclick=()=>{stream=true;render()}
+$('#reset').onclick=()=>{offline=false;jump(0);render()}
+$('#judges').onchange=()=>{jump(3);render()}
+for(const el of document.querySelectorAll('input'))el.oninput=render
+$('#pop').onclick=()=>{
+ if(child&&!child.closed){child.focus();return}
+ child=window.open('','_blank','popup,width=1280,height=720')
+ if(!child){$('#hint').textContent='Permite las ventanas emergentes para abrir la salida limpia.';return}
+ const d=child.document
+ d.title='Freestyle Arena · Salida'
+ d.head.append($('style').cloneNode(true))
+ d.body.innerHTML='<div id="screen"></div>'
+ d.ondblclick=()=>d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()
+ render()
+ $('#hint').textContent='Doble clic en la salida para ponerla a pantalla completa.'
+}
+function toggle(){
+ if(document.body.classList.contains('output')){
+  document.body.className=''
+  if(document.fullscreenElement)document.exitFullscreen()
+ }else{
+  document.body.className='output'
+  document.documentElement.requestFullscreen?.().catch(()=>{})
+ }
+}
+$('#full').onclick=toggle
+document.onfullscreenchange=()=>{if(!document.fullscreenElement)document.body.className=''}
+document.onkeydown=e=>{
+ if(e.target.matches('input,select')||e.repeat)return
+ if(e.key.toLowerCase()==='f'||e.key==='Escape'&&document.body.classList.contains('output'))toggle()
+ if(e.code==='Space'&&(document.body.classList.contains('output')||!e.target.matches('button,summary'))){e.preventDefault();$('#buttons .go')?.click()}
+}
+window.addEventListener('pagehide',()=>{if(child&&!child.closed)child.close()})
+render()
+</script></body></html>

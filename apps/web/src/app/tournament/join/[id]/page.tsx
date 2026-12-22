@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import type { BattleModeConfig } from "@freestyle/shared";
+import { entryLabel, type BattleModeConfig, type EntryRules } from "@freestyle/shared";
 import { Alert, Button, ButtonLink, Panel, TextField } from "@/components/ui";
 
 const API_URL = process.env.NEXT_PUBLIC_WS_URL || "";
@@ -17,6 +17,8 @@ interface Registration {
   registrationClosed: boolean;
   tournamentStatus: string;
   modeConfig: BattleModeConfig;
+  entryRules?: EntryRules;
+  phaseRules?: Record<string,EntryRules>;
   rulesUpdatedAt?: string;
 }
 
@@ -82,6 +84,14 @@ export default function TournamentJoinPage() {
           <Panel as="section">
             <h2 className="font-bold">Reglas de las batallas</h2>
             <ul className="mt-3 space-y-1 text-sm text-white/70">
+              {registration.entryRules ? Object.entries({Base:registration.entryRules,...registration.phaseRules}).map(([phase,r])=>
+                <li key={phase} className="break-words">
+                  <strong>{phase} · {r.rounds.length} ronda(s)</strong>
+                  {r.rounds.map((round,i)=><p key={i}>R{i+1} · {entryLabel(round)}</p>)}
+                  <p>{r.limit ? "Hasta "+r.limit+" réplica(s) · "+entryLabel(r.tie) : "Sin réplica"}</p>
+                  <p>Mayoría · {r.live?"Voto en vivo":"Voto secreto"} · {r.manual?"Anuncio manual":"Anuncio automático"}</p>
+                </li>
+              ) : <>
               <li>Formato: {registration.modeConfig.format}</li>
               <li>Modalidad: {registration.modeConfig.mode}{registration.modeConfig.category ? ` · categoría ${registration.modeConfig.category}` : ""}</li>
               <li>Rondas: {registration.modeConfig.rounds}</li>
@@ -92,6 +102,7 @@ export default function TournamentJoinPage() {
               <li>Control de la batalla: {registration.modeConfig.liveControlEnabled ? "en vivo" : "sin control en vivo"}</li>
               {registration.modeConfig.exhibition && <li>Batalla de exhibición, sin ganador</li>}
               <li>Puntajes para espectadores: {registration.modeConfig.showScoresToSpectators ? "visibles" : "ocultos"}</li>
+              </>}
             </ul>
             {registration.rulesUpdatedAt && <p className="mt-2 text-xs text-amber-300">Reglas actualizadas antes del inicio</p>}
           </Panel>

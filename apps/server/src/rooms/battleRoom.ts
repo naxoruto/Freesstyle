@@ -563,7 +563,7 @@ export class BattleRoomManager {
     // Reorder participants so the chosen first MC is at index 0
     const firstId = battle.mode.firstTurnParticipantId;
     if (battle.mode.plan) {
-      battle.mode.coin = {};
+      this.prepareOpening(battle);
     } else if (firstId && battle.participants[1]?.userId === firstId) {
       [battle.participants[0], battle.participants[1]] = [battle.participants[1], battle.participants[0]];
     } else if (!firstId) {
@@ -783,7 +783,9 @@ export class BattleRoomManager {
       case "pause": {
         const sequence = this.getTurnSequence(battle);
         battle.turnSequenceIndex++;
-        if (battle.mode.plan && battle.mode.mode === "clasico" && (battle.mode.turnStructure === "round_trip" && battle.turnSequenceIndex === 2 || this.wordInterval(battle))) {
+        const plan = battle.mode.plan;
+        const spec = battle.replicaCount ? plan?.tie : plan?.rounds[battle.currentRound - 1];
+        if (plan && battle.mode.mode === "clasico" && (spec?.entry?.format === "Palabras" && battle.turnSequenceIndex % 2 === 0 || battle.mode.turnStructure === "round_trip" && battle.turnSequenceIndex === 2 || this.wordInterval(battle))) {
           battle.currentWord = generateWord(battle.mode.category, battle.mode.difficulty);
         }
         const participantId = sequence[battle.turnSequenceIndex];
@@ -899,7 +901,10 @@ export class BattleRoomManager {
               battle.mode={...battle.mode, rounds:1, votingSystem:"free_vote", liveVotes:previous.liveVotes, manualAnnouncement:previous.manualAnnouncement,liveControlEnabled:true};
               battle.jury={revision:uuid(),sheets:Object.fromEntries(battle.judges.map(j=>[j.id,{method:"free",ready:true,notes:{}}]))};
             }
-            if (battle.mode.plan) battle.mode.coin = {};
+            if (battle.mode.plan) {
+              battle.mode.coin = previous.coin;
+              this.prepareOpening(battle);
+            }
             battle.status = "replica";
             battle.currentRound = 1;
             battle.roundPhase = "countdown";
@@ -915,7 +920,10 @@ export class BattleRoomManager {
           return { battle, phase: "round_result", phaseToken: newToken };
         }
         battle.currentRound++;
-        if (battle.mode.plan) battle.mode = duelMode(battle.mode, battle.mode.plan, battle.currentRound - 1);
+        if (battle.mode.plan) {
+          battle.mode = duelMode(battle.mode, battle.mode.plan, battle.currentRound - 1);
+          if (battle.mode.plan?.rounds[battle.currentRound - 1]?.entry) this.prepareOpening(battle);
+        }
         battle.roundPhase = "countdown";
         battle.turnSequenceIndex = 0;
         battle.entriesRemaining = Object.fromEntries(
@@ -978,7 +986,7 @@ export class BattleRoomManager {
 
   private applyPlan(battle: Battle, mode: BattleModeConfig) {
     const plan = mode.plan!;
-    if (!validPlan(plan)) throw new Error("Configuración de rondas inválida");
+    if (!validPlan(plan, !!mode.table)) throw new Error("Configuración de rondas inválida");
     battle.mode = duelMode({...mode, coin:undefined}, plan);
     battle.replicaConfig = {
       enabled: plan.limit > 0 && !mode.exhibition, maxReplicas: plan.limit,
@@ -1710,13 +1718,24 @@ export class BattleRoomManager {
     const plan = battle.mode.plan;
     if (plan) {
       const r = battle.replicaCount ? plan.tie : plan.rounds[battle.currentRound - 1];
-      const [a,b] = (battle.currentRound % 2 === 1) === (battle.mode.coin?.opener === mc1.userId) ? [mc1.userId, mc2.userId] : [mc2.userId, mc1.userId];
+      const firstOpens = battle.mode.coin?.opener === mc1.userId;
+      const [a,b] = (r.entry ? firstOpens : (battle.currentRound % 2 === 1) === firstOpens)
+        ? [mc1.userId, mc2.userId] : [mc2.userId, mc1.userId];
       return r.exchange === 16 ? [a,b,b,a] : Array.from({length:r.entries},()=>[a,b]).flat();
     }
     if (battle.mode.timerMode === "countdown" && battle.mode.turnStructure === "round_trip") {
       return [mc1.userId, mc2.userId, mc2.userId, mc1.userId];
     }
     return [mc1.userId, mc2.userId];
+  }
+
+  private prepareOpening(b: Battle) {
+    const r = b.replicaCount ? b.mode.plan!.tie : b.mode.plan!.rounds[b.currentRound - 1];
+    const opening = r.entry?.opening;
+    const [a, c] = b.participants;
+    const opener = opening === "Primer MC" ? a.userId : opening === "Segundo MC" ? c.userId
+      : opening === "Alternar" ? (b.mode.coin?.opener === a.userId ? c.userId : a.userId) : undefined;
+    b.mode.coin = opener ? { opener } : {};
   }
 
   private recordRoundResult(

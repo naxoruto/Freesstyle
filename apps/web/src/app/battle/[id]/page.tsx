@@ -1,4 +1,5 @@
 "use client";
+import { ScreenDesk } from "../../../components/ScreenDesk";
 
 import { useEffect, useState, useRef, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -448,6 +449,7 @@ export default function BattlePage({ params }: { params: { id: string } }) {
   return (
     <div className="max-w-5xl mx-auto px-4 py-4 space-y-4">
       <Toaster />
+      {isAdmin && battle?.jury && !battle.mode.table && <ScreenDesk id={battle.id} token={adminToken}/>}
 
       {/* HEADER — mínimo, solo conexión */}
 
