@@ -1,0 +1,120 @@
+{
+  "mision": "M05",
+  "producto_sha": "b794c826258943e8420c02a4f6935aa7bdfc1118",
+  "documentacion_base_sha": "1b6be732b1367a55b9ea83e915b5e29a7def0f78",
+  "rama": "codex/mision-05-regresiones",
+  "node": "v22.22.2",
+  "pnpm": "9.12.0",
+  "fecha_cierre_local": "2026-12-22/23 America/Santiago",
+  "filas": {
+    "total": 20,
+    "unicas": 20,
+    "states": {
+      "PASA": 20
+    },
+    "casos_D": 8,
+    "casos_M": 8,
+    "globales_G": 4
+  },
+  "sesiones": {
+    "distribucion": {
+      "11": 14,
+      "13": 2
+    },
+    "nota": "11 contextos base; B2 agrega 2 contextos efímeros (13); el resto usa 11."
+  },
+  "dispositivos": {
+    "reales": 0,
+    "emulados": "Chromium Playwright con channel chrome; M con isMobile/hasTouch y viewports 390x844, 360x800, 412x915; D de escritorio.",
+    "auditorias_moviles": 29,
+    "rotaciones_registradas": 10,
+    "desbordes_horizontales": 0
+  },
+  "duracion_casos_16_ms": {
+    "total": 2515946,
+    "min": 29469,
+    "max": 413733
+  },
+  "regresiones": {
+    "G01": {
+      "comando": "pnpm check",
+      "exit": 0,
+      "duracion_ms": 57000,
+      "vitest_files": 30,
+      "vitest_tests": 295
+    },
+    "G02": {
+      "scenario": "ui-public",
+      "exit": 0,
+      "results": 61,
+      "pass": 61,
+      "duration_ms": 910097,
+      "intentos": 4,
+      "adaptacion": "C2 sin sala de semifinal hasta cerrar cuartos; filtro favicon por URL"
+    },
+    "G03": {
+      "subruns": [
+        {
+          "runId": "m05-g3-c07-m",
+          "estado": "PASA",
+          "duracionMs": 199653,
+          "evidencia": ".turbo/jury-tournament/m05-g3-c07-m/summary.json"
+        },
+        {
+          "runId": "m05-g3-c08-m",
+          "estado": "PASA",
+          "duracionMs": 215726,
+          "evidencia": ".turbo/jury-tournament/m05-g3-c08-m/summary.json"
+        },
+        {
+          "runId": "m05-g3-c12-m",
+          "estado": "PASA",
+          "duracionMs": 51276,
+          "evidencia": ".turbo/jury-tournament/m05-g3-c12-m/summary.json"
+        }
+      ],
+      "duration_ms": 466655,
+      "estado": "PASA"
+    },
+    "G04": {
+      "subruns": [
+        {
+          "runId": "m05-g4-r01-m",
+          "estado": "PASA",
+          "duracionMs": 191902,
+          "evidencia": ".turbo/jury-tournament/m05-g4-r01-m/summary.json"
+        },
+        {
+          "runId": "m05-g4-r03-m",
+          "estado": "PASA",
+          "duracionMs": 205534,
+          "evidencia": ".turbo/jury-tournament/m05-g4-r03-m/summary.json"
+        }
+      ],
+      "duration_ms": 397436,
+      "estado": "PASA"
+    }
+  },
+  "defectos_nuevos": [],
+  "observaciones": [
+    "O-M05-01: /favicon.ico 404 en /emision.html (preexistente, cosmético); filtro de ui-public ajustado por URL.",
+    "O-M05-02: el administrador restaurado aparece como «Admin» (placeholder de persistencia) con el mismo userId/rol admin.",
+    "O-M05-03: al reintentar la sesión revocada de Alba la UI muestra «No se pudo entrar a la sala» con aviso de tiempo agotado; la entrada no se concreta ni altera la mesa."
+  ],
+  "hashes_sha256_guion": {
+    "scripts/mission05-regresiones.cjs": "ebc348f72b6905db52f867d605992874718e56cef077345488ccf96565855143",
+    "scripts/mission05-report.cjs": "2857aa0f1ed9378ab967b457927ff991f7c9f7c8f0bc5f8b610183c791cb80df",
+    "scripts/mission05-g-evidence.cjs": "4f65e759f8ac3672e6a2d382a3414262f65c671b1baa9a62fbddbe1409fefe71",
+    "scripts/mission04-harness.cjs": "1874e2058e22289667e9baa34cc3afd8c3b5ff6d4f2b0a4cafbc0f6a450a3011",
+    "scripts/mission04-contingencias.cjs": "e01f245830a5d6c539e2b93a5b2e832b80bb4bd13fdea5ec403597e04073400d",
+    "scripts/mission03-ui-public.cjs": "fe23ce10bd729c77f900384c877a00536df6d1bd23899429c701b83b2ba3aebb",
+    "scripts/verify-tournament-jury-browser.cjs": "066664389ac006879f849a19984cbbab9a58b48e589d0b2e0cdaa10493a79c94"
+  },
+  "evidencia": {
+    "directorios_ejecucion": 20,
+    "capturas_png": 151,
+    "archivos": 226,
+    "bytes_depurados": 19586431,
+    "validacion": "node scripts/mission05-report.cjs --check: 20 PASA, 0 problemas"
+  }
+}

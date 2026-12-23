@@ -1,0 +1,206 @@
+{"at":"2026-12-23T04:07:55.597Z","runId":"m05-ui-001","scenario":"ui-public","case":"PREPARACION","event":"entorno","summary":"rama=codex/mision-05-regresiones commit=ee5f4d4 node=v22.22.2 web=http://127.0.0.1:3910 api=http://127.0.0.1:3911 run=m05-ui-001"}
+{"at":"2026-12-23T04:07:57.181Z","runId":"m05-ui-001","scenario":"ui-public","case":"U01–U04","event":"U01-U04-formulario","summary":"Competitivo/8/directa; R1 4×4 6 Primer MC, R2 Temática “Ciudad del futuro” 2 Alternar, R3 8×8 1 Segundo MC; réplica 4×4 3 Sorteo; 5 jueces; manual/secreto; resumen 9 entradas/MC"}
+{"at":"2026-12-23T04:07:57.349Z","runId":"m05-ui-001","scenario":"ui-public","case":"U01–U04","event":"captura","actor":"organizer","summary":".turbo/jury-tournament/m05-ui-001/screenshots/u01-u04-formulario.png"}
+{"at":"2026-12-23T04:07:57.569Z","runId":"m05-ui-001","scenario":"ui-public","case":"U01–U04","event":"captura","actor":"organizer","summary":".turbo/jury-tournament/m05-ui-001/screenshots/u04-torneo-creado.png"}
+{"at":"2026-12-23T04:07:57.914Z","runId":"m05-ui-001","scenario":"ui-public","case":"U05","event":"U05","summary":"Semifinal: copia de rondas personalizada y restaurada sin alterar base R1/R3; excepción Alba/Cata/Eva + voto libre guardada; Final con mesa base y método individual"}
+{"at":"2026-12-23T04:07:58.021Z","runId":"m05-ui-001","scenario":"ui-public","case":"U05","event":"captura","actor":"organizer","summary":".turbo/jury-tournament/m05-ui-001/screenshots/u05-semifinal-excepcion.png"}
+{"at":"2026-12-23T04:07:59.033Z","runId":"m05-ui-001","scenario":"ui-public","case":"U06","event":"captura","actor":"public","summary":".turbo/jury-tournament/m05-ui-001/screenshots/u06-inscripcion-publica.png"}
+{"at":"2026-12-23T04:07:59.562Z","runId":"m05-ui-001","scenario":"ui-public","case":"U06","event":"U06","summary":"recarga conserva reglas/mesa; inscripción pública muestra 3 rondas, 9 entradas/MC y réplica; 5 invitaciones personales generadas (no se registran)"}
+{"at":"2026-12-23T04:08:00.834Z","runId":"m05-ui-001","scenario":"ui-public","case":"U06","event":"captura","actor":"organizer","summary":".turbo/jury-tournament/m05-ui-001/screenshots/u06-cuadro-preparacion.png"}
+{"at":"2026-12-23T04:08:01.093Z","runId":"m05-ui-001","scenario":"ui-public","case":"U07","event":"captura","actor":"organizer","summary":".turbo/jury-tournament/m05-ui-001/screenshots/u07-cuadro-cuartos.png"}
+{"at":"2026-12-23T04:08:01.094Z","runId":"m05-ui-001","scenario":"ui-public","case":"U07","event":"U07","summary":"torneo iniciado desde UI; 4 cuartos con sala; errores relevantes=0"}
+{"at":"2026-12-23T04:08:03.488Z","runId":"m05-ui-001","scenario":"ui-public","case":"U07","event":"U07-invitaciones","summary":"5 enlaces personales abiertos en contextos aislados; cada juez ve 4 plazas de cuartos"}
+{"at":"2026-12-23T04:08:04.216Z","runId":"m05-ui-001","scenario":"ui-public","case":"P01–P04","event":"P01","summary":"vista previa iframe visible y salida limpia en ventana separada; controles interactivos=0; sin panel administrativo"}
+{"at":"2026-12-23T04:08:04.772Z","runId":"m05-ui-001","scenario":"ui-public","case":"P01–P04","event":"P02","summary":"salidas de proyección y streaming abiertas simultáneamente en contextos sin sesión; conservan overlay/no overlay al alternar la consola"}
+{"at":"2026-12-23T04:08:05.644Z","runId":"m05-ui-001","scenario":"ui-public","case":"P01–P04","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p03-proyeccion-patrocinador.png"}
+{"at":"2026-12-23T04:08:05.800Z","runId":"m05-ui-001","scenario":"ui-public","case":"P01–P04","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p03-streaming-patrocinador.png"}
+{"at":"2026-12-23T04:08:06.472Z","runId":"m05-ui-001","scenario":"ui-public","case":"P01–P04","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p03-proyeccion-presentacion.png"}
+{"at":"2026-12-23T04:08:06.516Z","runId":"m05-ui-001","scenario":"ui-public","case":"P01–P04","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p03-streaming-presentacion.png"}
+{"at":"2026-12-23T04:08:06.517Z","runId":"m05-ui-001","scenario":"ui-public","case":"P01–P04","event":"P03","summary":"identidad, Cuartos de final y MC A/B visibles en ambas salidas; patrocinador con tilde, ñ, espacios y & mostrado como texto"}
+{"at":"2026-12-23T04:08:07.752Z","runId":"m05-ui-001","scenario":"ui-public","case":"P01–P04","event":"P04","summary":"selector de cruce mostró C–D en ambas salidas sin A–B; «Seguir torneo» volvió a elegir la sala automática A–B"}
+{"at":"2026-12-23T04:08:07.973Z","runId":"m05-ui-001","scenario":"ui-public","case":"P12","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p12-proyeccion-1280x720.png"}
+{"at":"2026-12-23T04:08:08.324Z","runId":"m05-ui-001","scenario":"ui-public","case":"P12","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p12-proyeccion-1920x1080.png"}
+{"at":"2026-12-23T04:08:08.656Z","runId":"m05-ui-001","scenario":"ui-public","case":"P12","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p12-consola-390x844.png"}
+{"at":"2026-12-23T04:08:09.008Z","runId":"m05-ui-001","scenario":"ui-public","case":"P12","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p12-consola-1366x768.png"}
+{"at":"2026-12-23T04:08:09.059Z","runId":"m05-ui-001","scenario":"ui-public","case":"P12","event":"P12-viewports","summary":"viewports revisados: proyección 1280×720, proyección 1920×1080, consola 390×844, consola 1366×768; fullscreen por doble clic=true"}
+{"at":"2026-12-23T04:08:09.066Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"cruce-ui","summary":"C1: A vs B sala=canacwyd; mesa=Alba/Bruno/Cata/Dante/Eva"}
+{"at":"2026-12-23T04:08:09.749Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"sala-abierta","actor":"organizer","summary":"C1 battle=canacwyd mesa=Alba/Bruno/Cata/Dante/Eva metodo=individual manual=true replica=true"}
+{"at":"2026-12-23T04:08:13.004Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"rol","actor":"Voz","summary":"Voz → host asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:08:13.202Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"rol","actor":"Grada","summary":"Grada → spectator asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:08:16.672Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"U08-bloqueo","summary":"C1: con una plaza ausente y luego con mesa completa sin preparar, Iniciar batalla permanece deshabilitado; la sala no inició"}
+{"at":"2026-12-23T04:08:17.842Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"captura","actor":"organizer","summary":".turbo/jury-tournament/m05-ui-001/screenshots/c1-lobby.png"}
+{"at":"2026-12-23T04:08:17.931Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"cruce-iniciado","summary":"C1: inicio visible; 5 jueces; R1/R2/R3=6/2/1 entradas por MC; manual/secreto"}
+{"at":"2026-12-23T04:08:22.468Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p05-proyeccion-turno.png"}
+{"at":"2026-12-23T04:08:22.509Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p05-streaming-turno.png"}
+{"at":"2026-12-23T04:08:22.558Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"P12-transparencia","summary":"streaming: body=rgba(0, 0, 0, 0), screen=rgba(0, 0, 0, 0), .center=0, centro=screen; PNG omitBackground guardado"}
+{"at":"2026-12-23T04:08:22.559Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"P05","summary":"C1 turno inicial A: quien está al micro, ronda/formato, entrada 1/6 y total 6 visibles y sincronizados en ambas salidas"}
+{"at":"2026-12-23T04:08:27.816Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p09-pausa-tecnica.png"}
+{"at":"2026-12-23T04:08:27.816Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"P09","summary":"pausa técnica visible en ambas salidas; estado/token de la sala intactos"}
+{"at":"2026-12-23T04:08:32.161Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"P09","summary":"vuelta a directo sincronizada con la sala en A, entrada 2/6"}
+{"at":"2026-12-23T04:08:32.890Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"P10","summary":"sólo proyección sin red: aviso Reconectando; consola y streaming activos"}
+{"at":"2026-12-23T04:08:37.525Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"P10","summary":"proyección reconectó sin recarga y mostró turno vigente B entrada 2/6 tras 5362ms"}
+{"at":"2026-12-23T04:09:41.866Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"captura","actor":"host","summary":".turbo/jury-tournament/m05-ui-001/screenshots/c1-votacion.png"}
+{"at":"2026-12-23T04:09:51.318Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"voto-confirmado","actor":"Alba","summary":"C1 Alba→A; progreso 1/5"}
+{"at":"2026-12-23T04:09:51.609Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"P07-progreso","summary":"C1: 1/5 visible en ambas salidas"}
+{"at":"2026-12-23T04:09:51.698Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"voto-confirmado","actor":"Bruno","summary":"C1 Bruno→A; progreso 2/5"}
+{"at":"2026-12-23T04:09:52.372Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"P07-progreso","summary":"C1: 2/5 visible en ambas salidas"}
+{"at":"2026-12-23T04:09:52.460Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"voto-confirmado","actor":"Cata","summary":"C1 Cata→A; progreso 3/5"}
+{"at":"2026-12-23T04:09:53.134Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"P07-progreso","summary":"C1: 3/5 visible en ambas salidas"}
+{"at":"2026-12-23T04:09:53.223Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"voto-confirmado","actor":"Dante","summary":"C1 Dante→B; progreso 4/5"}
+{"at":"2026-12-23T04:09:53.898Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"P07-progreso","summary":"C1: 4/5 visible en ambas salidas"}
+{"at":"2026-12-23T04:09:54.046Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"voto-confirmado","actor":"Eva","summary":"C1 Eva→B; progreso 5/5"}
+{"at":"2026-12-23T04:09:55.497Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"P07","summary":"C1: pantallas en 5/5, dos lecturas waiting y recarga de streaming sin ganador"}
+{"at":"2026-12-23T04:09:56.417Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p11-cuadro-antes-anuncio.png"}
+{"at":"2026-12-23T04:09:56.505Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"anuncio","actor":"host","summary":"C1 resultado ronda=3 réplica=0 ganador=A marcador=A:3 B:2"}
+{"at":"2026-12-23T04:09:56.530Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"P11-antes","summary":"cuadro público antes del anuncio: A–B presentes y ningún ganador oficial marcado"}
+{"at":"2026-12-23T04:09:56.653Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p11-cuadro-antes-de-continuar.png"}
+{"at":"2026-12-23T04:09:56.721Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"cuadro-actualizado","summary":"C1: currentPhaseIndex=0 eliminados=B siguiente=ok"}
+{"at":"2026-12-23T04:09:57.098Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p11-cuadro-despues-anuncio.png"}
+{"at":"2026-12-23T04:09:57.218Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p11-cuadro-despues-anuncio-streaming.png"}
+{"at":"2026-12-23T04:09:57.251Z","runId":"m05-ui-001","scenario":"ui-public","case":"C1","event":"P11","summary":"cuadro público y streaming marcaron A como ganador oficial tras el anuncio/continuación; vuelta a En directo"}
+{"at":"2026-12-23T04:09:57.257Z","runId":"m05-ui-001","scenario":"ui-public","case":"C2","event":"cruce-ui","summary":"C2: C vs D sala=zkszzs6n; mesa=Alba/Bruno/Cata/Dante/Eva"}
+{"at":"2026-12-23T04:09:57.923Z","runId":"m05-ui-001","scenario":"ui-public","case":"C2","event":"sala-abierta","actor":"organizer","summary":"C2 battle=zkszzs6n mesa=Alba/Bruno/Cata/Dante/Eva metodo=individual manual=true replica=true"}
+{"at":"2026-12-23T04:10:01.457Z","runId":"m05-ui-001","scenario":"ui-public","case":"C2","event":"rol","actor":"Voz","summary":"Voz → host asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:10:01.638Z","runId":"m05-ui-001","scenario":"ui-public","case":"C2","event":"rol","actor":"Grada","summary":"Grada → spectator asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:10:05.093Z","runId":"m05-ui-001","scenario":"ui-public","case":"C2","event":"U08-bloqueo","summary":"C2: con una plaza ausente y luego con mesa completa sin preparar, Iniciar batalla permanece deshabilitado; la sala no inició"}
+{"at":"2026-12-23T04:10:05.641Z","runId":"m05-ui-001","scenario":"ui-public","case":"C2","event":"captura","actor":"organizer","summary":".turbo/jury-tournament/m05-ui-001/screenshots/c2-lobby.png"}
+{"at":"2026-12-23T04:10:05.741Z","runId":"m05-ui-001","scenario":"ui-public","case":"C2","event":"cruce-iniciado","summary":"C2: inicio visible; 5 jueces; R1/R2/R3=6/2/1 entradas por MC; manual/secreto"}
+{"at":"2026-12-23T04:11:20.568Z","runId":"m05-ui-001","scenario":"ui-public","case":"C2","event":"captura","actor":"host","summary":".turbo/jury-tournament/m05-ui-001/screenshots/c2-votacion.png"}
+{"at":"2026-12-23T04:11:29.712Z","runId":"m05-ui-001","scenario":"ui-public","case":"C2","event":"voto-confirmado","actor":"Alba","summary":"C2 Alba→C; progreso 1/5"}
+{"at":"2026-12-23T04:11:30.232Z","runId":"m05-ui-001","scenario":"ui-public","case":"C2","event":"voto-confirmado","actor":"Bruno","summary":"C2 Bruno→D; progreso 2/5"}
+{"at":"2026-12-23T04:11:30.981Z","runId":"m05-ui-001","scenario":"ui-public","case":"C2","event":"voto-confirmado","actor":"Cata","summary":"C2 Cata→D; progreso 3/5"}
+{"at":"2026-12-23T04:11:31.792Z","runId":"m05-ui-001","scenario":"ui-public","case":"C2","event":"voto-confirmado","actor":"Dante","summary":"C2 Dante→D; progreso 4/5"}
+{"at":"2026-12-23T04:11:32.589Z","runId":"m05-ui-001","scenario":"ui-public","case":"C2","event":"voto-confirmado","actor":"Eva","summary":"C2 Eva→D; progreso 5/5"}
+{"at":"2026-12-23T04:11:34.051Z","runId":"m05-ui-001","scenario":"ui-public","case":"C2","event":"P07","summary":"C2: pantallas en 5/5, dos lecturas waiting y recarga de streaming sin ganador"}
+{"at":"2026-12-23T04:11:34.158Z","runId":"m05-ui-001","scenario":"ui-public","case":"C2","event":"anuncio","actor":"host","summary":"C2 resultado ronda=3 réplica=0 ganador=D marcador=C:1 D:4"}
+{"at":"2026-12-23T04:11:34.268Z","runId":"m05-ui-001","scenario":"ui-public","case":"C2","event":"cuadro-actualizado","summary":"C2: currentPhaseIndex=0 eliminados=B,C siguiente=ok"}
+{"at":"2026-12-23T04:11:34.273Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"cruce-ui","summary":"C3: E vs F sala=aig8uatj; mesa=Alba/Bruno/Cata/Dante/Eva"}
+{"at":"2026-12-23T04:11:35.014Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"sala-abierta","actor":"organizer","summary":"C3 battle=aig8uatj mesa=Alba/Bruno/Cata/Dante/Eva metodo=individual manual=true replica=true"}
+{"at":"2026-12-23T04:11:37.832Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"rol","actor":"Voz","summary":"Voz → host asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:11:38.009Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"rol","actor":"Grada","summary":"Grada → spectator asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:11:41.752Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"U08-bloqueo","summary":"C3: con una plaza ausente y luego con mesa completa sin preparar, Iniciar batalla permanece deshabilitado; la sala no inició"}
+{"at":"2026-12-23T04:11:42.308Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"captura","actor":"organizer","summary":".turbo/jury-tournament/m05-ui-001/screenshots/c3-lobby.png"}
+{"at":"2026-12-23T04:11:42.388Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"cruce-iniciado","summary":"C3: inicio visible; 5 jueces; R1/R2/R3=6/2/1 entradas por MC; manual/secreto"}
+{"at":"2026-12-23T04:12:57.319Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"captura","actor":"host","summary":".turbo/jury-tournament/m05-ui-001/screenshots/c3-votacion.png"}
+{"at":"2026-12-23T04:13:06.629Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"voto-confirmado","actor":"Alba","summary":"C3 Alba→E; progreso 1/5"}
+{"at":"2026-12-23T04:13:06.782Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"voto-confirmado","actor":"Bruno","summary":"C3 Bruno→E; progreso 2/5"}
+{"at":"2026-12-23T04:13:07.530Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"voto-confirmado","actor":"Cata","summary":"C3 Cata→F; progreso 3/5"}
+{"at":"2026-12-23T04:13:08.338Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"voto-confirmado","actor":"Dante","summary":"C3 Dante→F; progreso 4/5"}
+{"at":"2026-12-23T04:13:09.148Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"voto-confirmado","actor":"Eva","summary":"C3 Eva→@replica; progreso 5/5"}
+{"at":"2026-12-23T04:13:10.620Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"P07","summary":"C3: pantallas en 5/5, dos lecturas waiting y recarga de streaming sin ganador"}
+{"at":"2026-12-23T04:13:10.711Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"anuncio","actor":"host","summary":"C3 resultado ronda=3 réplica=0 ganador=empate/réplica marcador=E:2 F:2"}
+{"at":"2026-12-23T04:13:12.260Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p06-replica-inicio.png"}
+{"at":"2026-12-23T04:13:40.483Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p06-replica-votacion.png"}
+{"at":"2026-12-23T04:13:40.617Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"voto-confirmado","actor":"Alba","summary":"C3 réplica Alba→E; progreso 1/5"}
+{"at":"2026-12-23T04:13:41.347Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"voto-confirmado","actor":"Bruno","summary":"C3 réplica Bruno→E; progreso 2/5"}
+{"at":"2026-12-23T04:13:42.080Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"voto-confirmado","actor":"Cata","summary":"C3 réplica Cata→E; progreso 3/5"}
+{"at":"2026-12-23T04:13:42.875Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"voto-confirmado","actor":"Dante","summary":"C3 réplica Dante→F; progreso 4/5"}
+{"at":"2026-12-23T04:13:43.624Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"voto-confirmado","actor":"Eva","summary":"C3 réplica Eva→F; progreso 5/5"}
+{"at":"2026-12-23T04:13:45.106Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"P07","summary":"C3 réplica: pantallas en 5/5, dos lecturas waiting y recarga de streaming sin ganador"}
+{"at":"2026-12-23T04:13:45.196Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"anuncio","actor":"host","summary":"C3 réplica resultado ronda=1 réplica=1 ganador=E marcador=E:3 F:2"}
+{"at":"2026-12-23T04:13:45.274Z","runId":"m05-ui-001","scenario":"ui-public","case":"C3","event":"cuadro-actualizado","summary":"C3: currentPhaseIndex=0 eliminados=B,C,F siguiente=ok"}
+{"at":"2026-12-23T04:13:45.278Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"cruce-ui","summary":"C4: G vs H sala=3mae29z9; mesa=Alba/Bruno/Cata/Dante/Eva"}
+{"at":"2026-12-23T04:13:45.976Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"sala-abierta","actor":"organizer","summary":"C4 battle=3mae29z9 mesa=Alba/Bruno/Cata/Dante/Eva metodo=individual manual=true replica=true"}
+{"at":"2026-12-23T04:13:48.716Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"rol","actor":"Voz","summary":"Voz → host asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:13:48.915Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"rol","actor":"Grada","summary":"Grada → spectator asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:13:52.396Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"U08-bloqueo","summary":"C4: con una plaza ausente y luego con mesa completa sin preparar, Iniciar batalla permanece deshabilitado; la sala no inició"}
+{"at":"2026-12-23T04:13:52.958Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"captura","actor":"organizer","summary":".turbo/jury-tournament/m05-ui-001/screenshots/c4-lobby.png"}
+{"at":"2026-12-23T04:13:53.048Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"cruce-iniciado","summary":"C4: inicio visible; 5 jueces; R1/R2/R3=6/2/1 entradas por MC; manual/secreto"}
+{"at":"2026-12-23T04:15:07.839Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"captura","actor":"host","summary":".turbo/jury-tournament/m05-ui-001/screenshots/c4-votacion.png"}
+{"at":"2026-12-23T04:15:16.903Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"voto-confirmado","actor":"Alba","summary":"C4 Alba→H; progreso 1/5"}
+{"at":"2026-12-23T04:15:17.589Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"voto-confirmado","actor":"Bruno","summary":"C4 Bruno→H; progreso 2/5"}
+{"at":"2026-12-23T04:15:18.416Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"voto-confirmado","actor":"Cata","summary":"C4 Cata→H; progreso 3/5"}
+{"at":"2026-12-23T04:15:19.163Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"voto-confirmado","actor":"Dante","summary":"C4 Dante→H; progreso 4/5"}
+{"at":"2026-12-23T04:15:19.974Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"voto-confirmado","actor":"Eva","summary":"C4 Eva→H; progreso 5/5"}
+{"at":"2026-12-23T04:15:21.448Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"P07","summary":"C4: pantallas en 5/5, dos lecturas waiting y recarga de streaming sin ganador"}
+{"at":"2026-12-23T04:15:21.539Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"anuncio","actor":"host","summary":"C4 resultado ronda=3 réplica=0 ganador=H marcador=H:5"}
+{"at":"2026-12-23T04:15:21.649Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"cuadro-actualizado","summary":"C4: currentPhaseIndex=1 eliminados=B,C,F,G siguiente=ok"}
+{"at":"2026-12-23T04:15:21.730Z","runId":"m05-ui-001","scenario":"ui-public","case":"C4","event":"captura","actor":"organizer","summary":".turbo/jury-tournament/m05-ui-001/screenshots/cuadro-tras-cuartos-ui.png"}
+{"at":"2026-12-23T04:15:21.734Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"cruce-ui","summary":"S1: A vs D sala=2crr5mei; mesa=Alba/Cata/Eva"}
+{"at":"2026-12-23T04:15:22.531Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"sala-abierta","actor":"organizer","summary":"S1 battle=2crr5mei mesa=Alba/Cata/Eva metodo=free manual=true replica=true"}
+{"at":"2026-12-23T04:15:25.839Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"rol","actor":"Voz","summary":"Voz → host asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:15:26.021Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"rol","actor":"Grada","summary":"Grada → spectator asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:15:28.149Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"U08-bloqueo","summary":"S1: con una plaza ausente y luego con mesa completa sin preparar, Iniciar batalla permanece deshabilitado; la sala no inició"}
+{"at":"2026-12-23T04:15:29.020Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"U09-exclusion","summary":"Bruno y Dante no ven Juzgar como en Semifinal"}
+{"at":"2026-12-23T04:15:29.379Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"captura","actor":"organizer","summary":".turbo/jury-tournament/m05-ui-001/screenshots/s1-lobby.png"}
+{"at":"2026-12-23T04:15:29.474Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"cruce-iniciado","summary":"S1: inicio visible; 3 jueces; R1/R2/R3=6/2/1 entradas por MC; manual/secreto"}
+{"at":"2026-12-23T04:16:44.208Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"captura","actor":"host","summary":".turbo/jury-tournament/m05-ui-001/screenshots/s1-votacion.png"}
+{"at":"2026-12-23T04:16:44.693Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"voto-confirmado","actor":"Alba","summary":"S1 Alba→A; progreso 1/3"}
+{"at":"2026-12-23T04:16:45.365Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"P07-progreso","summary":"S1: 1/3 visible en ambas salidas"}
+{"at":"2026-12-23T04:16:45.501Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"voto-confirmado","actor":"Cata","summary":"S1 Cata→A; progreso 2/3"}
+{"at":"2026-12-23T04:16:46.098Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"P07-progreso","summary":"S1: 2/3 visible en ambas salidas"}
+{"at":"2026-12-23T04:16:46.234Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"voto-confirmado","actor":"Eva","summary":"S1 Eva→D; progreso 3/3"}
+{"at":"2026-12-23T04:16:47.699Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"P07","summary":"S1: pantallas en 3/3, dos lecturas waiting y recarga de streaming sin ganador"}
+{"at":"2026-12-23T04:16:47.774Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"anuncio","actor":"host","summary":"S1 resultado ronda=3 réplica=0 ganador=A marcador=A:2 D:1"}
+{"at":"2026-12-23T04:16:47.852Z","runId":"m05-ui-001","scenario":"ui-public","case":"S1","event":"cuadro-actualizado","summary":"S1: currentPhaseIndex=1 eliminados=B,C,D,F,G siguiente=ok"}
+{"at":"2026-12-23T04:16:47.855Z","runId":"m05-ui-001","scenario":"ui-public","case":"S2","event":"cruce-ui","summary":"S2: E vs H sala=0nsk4cqh; mesa=Alba/Cata/Eva"}
+{"at":"2026-12-23T04:16:48.518Z","runId":"m05-ui-001","scenario":"ui-public","case":"S2","event":"sala-abierta","actor":"organizer","summary":"S2 battle=0nsk4cqh mesa=Alba/Cata/Eva metodo=free manual=true replica=true"}
+{"at":"2026-12-23T04:16:51.838Z","runId":"m05-ui-001","scenario":"ui-public","case":"S2","event":"rol","actor":"Voz","summary":"Voz → host asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:16:52.031Z","runId":"m05-ui-001","scenario":"ui-public","case":"S2","event":"rol","actor":"Grada","summary":"Grada → spectator asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:16:54.434Z","runId":"m05-ui-001","scenario":"ui-public","case":"S2","event":"U08-bloqueo","summary":"S2: con una plaza ausente y luego con mesa completa sin preparar, Iniciar batalla permanece deshabilitado; la sala no inició"}
+{"at":"2026-12-23T04:16:54.796Z","runId":"m05-ui-001","scenario":"ui-public","case":"S2","event":"captura","actor":"organizer","summary":".turbo/jury-tournament/m05-ui-001/screenshots/s2-lobby.png"}
+{"at":"2026-12-23T04:16:54.901Z","runId":"m05-ui-001","scenario":"ui-public","case":"S2","event":"cruce-iniciado","summary":"S2: inicio visible; 3 jueces; R1/R2/R3=6/2/1 entradas por MC; manual/secreto"}
+{"at":"2026-12-23T04:18:09.611Z","runId":"m05-ui-001","scenario":"ui-public","case":"S2","event":"captura","actor":"host","summary":".turbo/jury-tournament/m05-ui-001/screenshots/s2-votacion.png"}
+{"at":"2026-12-23T04:18:09.772Z","runId":"m05-ui-001","scenario":"ui-public","case":"S2","event":"voto-confirmado","actor":"Alba","summary":"S2 Alba→E; progreso 1/3"}
+{"at":"2026-12-23T04:18:10.306Z","runId":"m05-ui-001","scenario":"ui-public","case":"S2","event":"voto-confirmado","actor":"Cata","summary":"S2 Cata→H; progreso 2/3"}
+{"at":"2026-12-23T04:18:10.979Z","runId":"m05-ui-001","scenario":"ui-public","case":"S2","event":"voto-confirmado","actor":"Eva","summary":"S2 Eva→H; progreso 3/3"}
+{"at":"2026-12-23T04:18:12.518Z","runId":"m05-ui-001","scenario":"ui-public","case":"S2","event":"P07","summary":"S2: pantallas en 3/3, dos lecturas waiting y recarga de streaming sin ganador"}
+{"at":"2026-12-23T04:18:12.610Z","runId":"m05-ui-001","scenario":"ui-public","case":"S2","event":"anuncio","actor":"host","summary":"S2 resultado ronda=3 réplica=0 ganador=H marcador=E:1 H:2"}
+{"at":"2026-12-23T04:18:12.703Z","runId":"m05-ui-001","scenario":"ui-public","case":"S2","event":"cuadro-actualizado","summary":"S2: currentPhaseIndex=2 eliminados=B,C,D,E,F,G siguiente=ok"}
+{"at":"2026-12-23T04:18:13.443Z","runId":"m05-ui-001","scenario":"ui-public","case":"S2","event":"P11-auto","summary":"consola en En directo + Automático · Seguir torneo; ambas salidas muestran la final A–H antes de jugarla"}
+{"at":"2026-12-23T04:18:13.447Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"cruce-ui","summary":"F: A vs H sala=1f8rv71a; mesa=Alba/Bruno/Cata/Dante/Eva"}
+{"at":"2026-12-23T04:18:14.410Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"sala-abierta","actor":"organizer","summary":"F battle=1f8rv71a mesa=Alba/Bruno/Cata/Dante/Eva metodo=individual manual=true replica=true"}
+{"at":"2026-12-23T04:18:17.799Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"rol","actor":"Voz","summary":"Voz → host asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:18:17.982Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"rol","actor":"Grada","summary":"Grada → spectator asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:18:21.310Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"U08-bloqueo","summary":"F: con una plaza ausente y luego con mesa completa sin preparar, Iniciar batalla permanece deshabilitado; la sala no inició"}
+{"at":"2026-12-23T04:18:21.339Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"U09-final","summary":"Final recupera los 5 métodos y los diseños Compacta/Profesional de Alba/Bruno"}
+{"at":"2026-12-23T04:18:21.976Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"captura","actor":"organizer","summary":".turbo/jury-tournament/m05-ui-001/screenshots/f-lobby.png"}
+{"at":"2026-12-23T04:18:22.064Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"cruce-iniciado","summary":"F: inicio visible; 5 jueces; R1/R2/R3=6/2/1 entradas por MC; manual/secreto"}
+{"at":"2026-12-23T04:19:36.911Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"captura","actor":"host","summary":".turbo/jury-tournament/m05-ui-001/screenshots/f-votacion.png"}
+{"at":"2026-12-23T04:19:45.826Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"voto-confirmado","actor":"Alba","summary":"F Alba→A; progreso 1/5"}
+{"at":"2026-12-23T04:19:46.084Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"voto-confirmado","actor":"Bruno","summary":"F Bruno→A; progreso 2/5"}
+{"at":"2026-12-23T04:19:46.836Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"voto-confirmado","actor":"Cata","summary":"F Cata→A; progreso 3/5"}
+{"at":"2026-12-23T04:19:47.582Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"voto-confirmado","actor":"Dante","summary":"F Dante→H; progreso 4/5"}
+{"at":"2026-12-23T04:19:48.391Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"voto-confirmado","actor":"Eva","summary":"F Eva→H; progreso 5/5"}
+{"at":"2026-12-23T04:19:49.860Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"P07","summary":"F: pantallas en 5/5, dos lecturas waiting y recarga de streaming sin ganador"}
+{"at":"2026-12-23T04:19:49.949Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"anuncio","actor":"host","summary":"F resultado ronda=3 réplica=0 ganador=A marcador=A:3 H:2"}
+{"at":"2026-12-23T04:19:50.027Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"cuadro-actualizado","summary":"F: currentPhaseIndex=2 eliminados=B,C,D,E,F,G,H siguiente=campeón A"}
+{"at":"2026-12-23T04:19:50.823Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p11-coronacion-proyeccion.png"}
+{"at":"2026-12-23T04:19:51.029Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p11-coronacion-streaming.png"}
+{"at":"2026-12-23T04:19:51.029Z","runId":"m05-ui-001","scenario":"ui-public","case":"F","event":"P11-coronacion","summary":"ambas salidas independientes muestran Campeón A tras la final, sin acción manual"}
+{"at":"2026-12-23T04:19:52.766Z","runId":"m05-ui-001","scenario":"ui-public","case":"U13","event":"captura","actor":"organizer","summary":".turbo/jury-tournament/m05-ui-001/screenshots/u13-campeon-organizador.png"}
+{"at":"2026-12-23T04:19:52.876Z","runId":"m05-ui-001","scenario":"ui-public","case":"U13","event":"captura","actor":"public","summary":".turbo/jury-tournament/m05-ui-001/screenshots/u13-campeon-publico.png"}
+{"at":"2026-12-23T04:19:53.894Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"U14-form","summary":"plantillas Rápido/Plaza/Gran evento; 1/5 rondas; 1/24 entradas; Palabras; Temática sin consigna y jueces repetidos rechazados sin POST; Personajes con consigna válido"}
+{"at":"2026-12-23T04:19:55.636Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p11-cuadro-16-pagina1.png"}
+{"at":"2026-12-23T04:20:02.543Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p11-cuadro-16-pagina2.png"}
+{"at":"2026-12-23T04:20:02.567Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"P11-paginacion","summary":"evento adicional de 16 MC con repesca: 3 páginas de cuadro; avanzó automáticamente a la página 2"}
+{"at":"2026-12-23T04:20:06.406Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"sala-abierta","actor":"organizer","summary":"U14-S1 battle=7dz4y8py mesa=Alba/Cata/Eva metodo=free manual=true replica=true"}
+{"at":"2026-12-23T04:20:09.871Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"rol","actor":"Voz","summary":"Voz → host asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:20:10.053Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"rol","actor":"Grada","summary":"Grada → spectator asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:20:20.862Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"voto-confirmado","actor":"Alba","summary":"U14-S1 Alba→B; progreso 1/3"}
+{"at":"2026-12-23T04:20:21.305Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"voto-confirmado","actor":"Cata","summary":"U14-S1 Cata→B; progreso 2/3"}
+{"at":"2026-12-23T04:20:22.040Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"voto-confirmado","actor":"Eva","summary":"U14-S1 Eva→B; progreso 3/3"}
+{"at":"2026-12-23T04:20:22.789Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"anuncio","actor":"host","summary":"U14-S1 resultado ronda=1 réplica=0 ganador=B marcador=B:3"}
+{"at":"2026-12-23T04:20:23.599Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"sala-abierta","actor":"organizer","summary":"U14-S2 battle=jekhajxm mesa=Alba/Cata/Eva metodo=free manual=true replica=true"}
+{"at":"2026-12-23T04:20:26.746Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"rol","actor":"Voz","summary":"Voz → host asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:20:26.942Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"rol","actor":"Grada","summary":"Grada → spectator asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:20:37.849Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"voto-confirmado","actor":"Alba","summary":"U14-S2 Alba→C; progreso 1/3"}
+{"at":"2026-12-23T04:20:38.106Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"voto-confirmado","actor":"Cata","summary":"U14-S2 Cata→C; progreso 2/3"}
+{"at":"2026-12-23T04:20:38.871Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"voto-confirmado","actor":"Eva","summary":"U14-S2 Eva→C; progreso 3/3"}
+{"at":"2026-12-23T04:20:39.590Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"anuncio","actor":"host","summary":"U14-S2 resultado ronda=1 réplica=0 ganador=C marcador=C:3"}
+{"at":"2026-12-23T04:20:39.699Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"P08-vivo","summary":"lecturas del evento en vivo: 47; escenas intro/countdown/turn/pause/voting/waiting; sólo progreso, sin notas/votos individuales"}
+{"at":"2026-12-23T04:20:40.635Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"sala-abierta","actor":"organizer","summary":"U14-Final-FMS battle=ybr79yj0 mesa=Alba/Cata/Eva metodo=fms manual=true replica=true"}
+{"at":"2026-12-23T04:20:42.774Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/u14-final-fms-casillas.png"}
+{"at":"2026-12-23T04:20:43.188Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/u14-final-fms-apertura.png"}
+{"at":"2026-12-23T04:20:43.189Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"U14-final","summary":"Final real: FMS bloqueado, 3 entradas por MC (5 casillas por MC, 10 en escritorio), apertura Sorteo con botón Lanzar moneda visible"}
+{"at":"2026-12-23T04:20:43.190Z","runId":"m05-ui-001","scenario":"ui-public","case":"U14","event":"U14","summary":"variantes de formulario válidas/inválidas, evento 16 con repesca y Final FMS real con 3 entradas y 5 casillas por MC"}
+{"at":"2026-12-23T04:20:44.195Z","runId":"m05-ui-001","scenario":"ui-public","case":"P13","event":"P13","summary":"lectura: 403 sin clave, con scope ajeno y para open/direct/stop; admin autenticado: 400 para cruce externo; cierre revocó ambas salidas; al reabrir el enlace previo siguió en 403"}
+{"at":"2026-12-23T04:20:53.555Z","runId":"m05-ui-001","scenario":"ui-public","case":"P14","event":"rol","actor":"Voz","summary":"Voz → host asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:20:53.754Z","runId":"m05-ui-001","scenario":"ui-public","case":"P14","event":"rol","actor":"Alba","summary":"Alba → judge asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:20:53.953Z","runId":"m05-ui-001","scenario":"ui-public","case":"P14","event":"rol","actor":"Cata","summary":"Cata → judge asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:20:54.104Z","runId":"m05-ui-001","scenario":"ui-public","case":"P14","event":"rol","actor":"Eva","summary":"Eva → judge asignado por el organizador desde el lobby"}
+{"at":"2026-12-23T04:20:58.888Z","runId":"m05-ui-001","scenario":"ui-public","case":"P14","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p14-1vs1-turno-reloj.png"}
+{"at":"2026-12-23T04:20:58.888Z","runId":"m05-ui-001","scenario":"ui-public","case":"P14","event":"P14","summary":"batalla 1vs1 con jurado creada por portada; administrator, 3 jueces, host, MC presenciales; turno con reloj visible y una sola consola pública, sin JuryMonitor de torneo"}
+{"at":"2026-12-23T04:23:03.486Z","runId":"m05-ui-001","scenario":"ui-public","case":"P14","event":"captura","summary":"pantalla pública: .turbo/jury-tournament/m05-ui-001/screenshots/p14-1vs1-resultado.png"}
+{"at":"2026-12-23T04:23:03.486Z","runId":"m05-ui-001","scenario":"ui-public","case":"P14","event":"P14-resultado","summary":"voto de 3 jueces, anuncio del host, resultado Norte 2–1 y cierre visible en todas las sesiones"}
+{"at":"2026-12-23T04:23:05.235Z","runId":"m05-ui-001","scenario":"ui-public","case":"P14","event":"limpieza","summary":"torneos=3 salas=18"}

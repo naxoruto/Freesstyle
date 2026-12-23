@@ -1,0 +1,19 @@
+{
+  "id": "G01",
+  "runId": "m05-g01-check-001",
+  "profile": "G",
+  "sha": "ee5f4d4baffbf7edbf76dfb5e4eafb38ead69f6f",
+  "branch": "codex/mision-05-regresiones",
+  "estado": "PASA",
+  "duracionMs": 57000,
+  "rolesConcurrentes": "Node v22.22.2 + pnpm 9.12.0: lint, typecheck, Vitest y builds del monorepo",
+  "precondicion": "Producto b794c82; PostgreSQL descartable 127.0.0.1:55433/freestyle_test; TEMP/TMP/TMPDIR en .turbo/m05-tmp.",
+  "pasos": "pnpm check (DATABASE_URL descartable; NEXT_PUBLIC_WS_URL y SERVER_INTERNAL_URL en 3911).",
+  "esperado": "Exit 0; lint y typecheck sin errores; 295 pruebas del servidor aprobadas, incluida tournamentRoom.test.ts y battleRecovery.test.ts; build de servidor y web.",
+  "observado": "Exit 0 en 57 s; Test Files 30 passed (30); Tests 295 passed (295); incluye las pruebas nuevas M04-01 (titular solo en sus cruces), M04-02 (reabrir lobby restaurado sin conceder otra identidad administrativa) y M04-03 (semifinales solo tras cerrar los cuatro cuartos); lint y typecheck 3/3 tareas y builds 2/2; 0 tareas en caché.",
+  "defecto": "—",
+  "files": [
+    ".turbo/m05-g-evidence/m05-g01-check-001/m05-g01-check-verificacion.json",
+    ".turbo/m05-g-evidence/m05-g01-check-001/m05-g01-check.log"
+  ]
+}

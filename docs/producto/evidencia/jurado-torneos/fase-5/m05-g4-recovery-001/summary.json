@@ -1,0 +1,47 @@
+{
+  "id": "G04",
+  "runId": "m05-g4-recovery-001",
+  "profile": "G",
+  "sha": "ee5f4d4baffbf7edbf76dfb5e4eafb38ead69f6f",
+  "branch": "codex/mision-05-regresiones",
+  "estado": "PASA",
+  "duracionMs": 397436,
+  "rolesConcurrentes": "Chromium Playwright con emulación móvil y 11 contextos aislados; API propia reiniciada en 3911 conservando PostgreSQL descartable",
+  "precondicion": "Producto b794c82 sobre web propia 3910 y PostgreSQL descartable; el guion levanta y reinicia su propia API en 3911 con PIDs distintos.",
+  "pasos": "node scripts/mission04-contingencias.cjs --profile M --case R01 --run-id m05-g4-r01-m; luego --case R03 --run-id m05-g4-r03-m.",
+  "esperado": "R01: PID nuevo; 2/3 y ausencia sobreviven; Alba vuelve con su sesión y vota; anuncio único 2–1. R03: PID nuevo; 3/3 y privacidad sobreviven; solo el host ve vista previa; salidas revocadas y regeneradas; anuncio único 3–0.",
+  "observado": "R01 con reinicio real (2/3 y ausente): API reiniciada de verdad en 3911: PID 147404 → 150696. Antes del reinicio había 2/3 con Bruno A, Cata D y Alba ausente; PostgreSQL conservaba 2 votos y 0 resultados. Tras el reinicio el panel mostró la sala en pausa, host/jueces/espectador reconectaron con sus sesiones y Alba volvió desde su misma sesión persistida. La reanudación mantuvo 2/3; Alba confirmó A, el host anunció una vez y A ganó 2–1. El estado final registró 3 votos y un resultado oficial, sin duplicados. R03 con reinicio real (3/3 antes del anuncio): Tras sustituir a Alba y jugar el nuevo intento con Diego/Bruno/Cata, los tres confirmaron A (3/3) antes del anuncio. La API se reinició realmente (PID 151308 → 156008): los enlaces de emisión anteriores respondieron 403 y mostraron «Emisión cerrada», y se generaron otros desde la interfaz. Los tres votos sobrevivieron en PostgreSQL; al reanudar, solo el host conectado vio «Veredicto confidencial · A» y la vista previa A, mientras Bruno, Cata, Diego, el espectador y ambas salidas nuevas (esperando anuncio, 3/3) no recibieron ganador ni vista previa. El host anunció una vez: A ganó 3–0, quedó un único resultado oficial y A clasificó a la final sin duplicados.",
+  "defecto": "—",
+  "subruns": [
+    {
+      "runId": "m05-g4-r01-m",
+      "estado": "PASA",
+      "duracionMs": 191902,
+      "evidencia": ".turbo/jury-tournament/m05-g4-r01-m/summary.json"
+    },
+    {
+      "runId": "m05-g4-r03-m",
+      "estado": "PASA",
+      "duracionMs": 205534,
+      "evidencia": ".turbo/jury-tournament/m05-g4-r03-m/summary.json"
+    }
+  ],
+  "files": [
+    ".turbo/m05-g-evidence/m05-g4-recovery-001/r01-summary.json",
+    ".turbo/m05-g-evidence/m05-g4-recovery-001/r01-events.jsonl",
+    ".turbo/m05-g-evidence/m05-g4-recovery-001/r01-results.jsonl",
+    ".turbo/m05-g-evidence/m05-g4-recovery-001/r01-01-config-form.png",
+    ".turbo/m05-g-evidence/m05-g4-recovery-001/r01-02-mesa-configurada.png",
+    ".turbo/m05-g-evidence/m05-g4-recovery-001/r01-03-torneo-en-curso.png",
+    ".turbo/m05-g-evidence/m05-g4-recovery-001/r01-10-lobby-R01.png",
+    ".turbo/m05-g-evidence/m05-g4-recovery-001/r01-rotado-gestion-configuracion-organizer.png",
+    ".turbo/m05-g-evidence/m05-g4-recovery-001/r03-summary.json",
+    ".turbo/m05-g-evidence/m05-g4-recovery-001/r03-events.jsonl",
+    ".turbo/m05-g-evidence/m05-g4-recovery-001/r03-results.jsonl",
+    ".turbo/m05-g-evidence/m05-g4-recovery-001/r03-01-config-form.png",
+    ".turbo/m05-g-evidence/m05-g4-recovery-001/r03-02-mesa-configurada.png",
+    ".turbo/m05-g-evidence/m05-g4-recovery-001/r03-03-torneo-en-curso.png",
+    ".turbo/m05-g-evidence/m05-g4-recovery-001/r03-10-lobby-R03.png",
+    ".turbo/m05-g-evidence/m05-g4-recovery-001/r03-rotado-gestion-configuracion-organizer.png"
+  ]
+}

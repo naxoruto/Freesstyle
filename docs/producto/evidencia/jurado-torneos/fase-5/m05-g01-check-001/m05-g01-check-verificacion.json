@@ -1,0 +1,26 @@
+{
+  "runId": "m05-g01-check-001",
+  "command": "pnpm check",
+  "exitCode": 0,
+  "duracionSegundos": 57,
+  "testFilesLine": "@freestyle/server:test:  Test Files  30 passed (30)",
+  "testsLine": "@freestyle/server:test:       Tests  295 passed (295)",
+  "tasks": [
+    "Tasks:    3 successful, 3 total",
+    "Cached:    1 cached, 3 total",
+    "Tasks:    3 successful, 3 total",
+    "Cached:    1 cached, 3 total",
+    "Tasks:    1 successful, 1 total",
+    "Cached:    0 cached, 1 total",
+    "Tasks:    2 successful, 2 total",
+    "Cached:    0 cached, 2 total"
+  ],
+  "m04Tests": [
+    "@freestyle/server:test: stdout | src/rooms/battleRecovery.test.ts > durable lobby sessions > M04-02 permite reabrir el lobby restaurado sin conceder otra identidad administrativa",
+    "@freestyle/server:test: stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > M04-03 solo abre semifinales tras cerrar los cuatro cuartos y registra al ganador una vez",
+    "@freestyle/server:test: stdout | src/rooms/tournamentRoom.test.ts > TournamentRoomManager > M04-01 devuelve al titular solo los cruces donde conserva plaza",
+    "@freestyle/server:test: stdout | src/rooms/battleRecovery.test.ts > durable lobby sessions > M04-02 permite reabrir el lobby restaurado sin conceder otra identidad administrativa",
+    "@freestyle/server:test:      ✓ M04-02 permite reabrir el lobby restaurado sin conceder otra identidad administrativa  710ms"
+  ],
+  "cached": true
+}

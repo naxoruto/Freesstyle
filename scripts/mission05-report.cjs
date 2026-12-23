@@ -21,6 +21,7 @@ const CHECK_ONLY = process.argv.includes("--check");
 
 const PRODUCT_SHA = "b794c826258943e8420c02a4f6935aa7bdfc1118";
 const SCRIPT_SHA = "ee5f4d4baffbf7edbf76dfb5e4eafb38ead69f6f";
+const ADAPT_SHA = "adc4d7736c7b469c2809cb3c16b801e47a50cc2a";
 
 const EXPECTED = [
   "A1-D", "A2-D", "B1-D", "B2-D", "C1-D", "C2-D", "C3-D", "C4-D",
@@ -193,7 +194,8 @@ function main() {
       "# Misión 05 · Matriz obligatoria",
       "",
       `Producto verificado: \`${PRODUCT_SHA}\` (incluye las correcciones de M04 y la documentación \`1b6be732b1367a55b9ea83e915b5e29a7def0f78\`).`,
-      `Guion: \`${SCRIPT_SHA}\` (\`scripts/mission05-regresiones.cjs\`, con \`scripts/mission04-harness.cjs\` y los casos C07/C08/C12/R01/R03 de M04 reutilizados para G3/G4).`,
+      `Guion: \`${SCRIPT_SHA}\` (\`scripts/mission05-regresiones.cjs\`, con \`scripts/mission04-harness.cjs\` y los casos C07/C08/C12/R01/R03 de M04 reutilizados para G3/G4); adaptación de expectativas de G2 y consolidación: \`${ADAPT_SHA}\`.`,
+      `Ajustes posteriores de evidencia: \`scripts/mission05-regresiones.cjs\` extrae el mensaje de rechazo real en A2 y comprueba que Alba no quede conectada como miembro.`,
       "Evidencia depurada: `docs/producto/evidencia/jurado-torneos/fase-5/`. Trazas crudas solo en `.turbo/`.",
       `Resumen de estados: ${Object.entries(statusCounts).map(([k, v]) => `${v} ${k}`).join(" · ")}.`,
       "",
@@ -223,3 +225,4 @@ function main() {
 }
 
 main();
+

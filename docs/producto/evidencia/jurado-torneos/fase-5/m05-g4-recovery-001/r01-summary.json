@@ -1,0 +1,2456 @@
+{
+  "id": "R01",
+  "caseId": "R01",
+  "sha": "ee5f4d4baffbf7edbf76dfb5e4eafb38ead69f6f",
+  "branch": "codex/mision-05-regresiones",
+  "runId": "m05-g4-r01-m",
+  "profile": "M",
+  "rolesConcurrentes": "11 roles/contextos: organizador, host, Alba, Bruno, Cata, Dante, Eva, Diego en espera, espectador, proyección y streaming",
+  "maxContextosSimultaneos": 11,
+  "contextosExtra": [],
+  "dispositivos": [
+    {
+      "key": "organizer",
+      "alias": "Host",
+      "role": "organizador",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "emulacionMovil": true,
+      "tactilEmulado": true
+    },
+    {
+      "key": "host",
+      "alias": "Voz",
+      "role": "host",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "emulacionMovil": false,
+      "tactilEmulado": false
+    },
+    {
+      "key": "J1",
+      "alias": "Alba",
+      "role": "juez",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "emulacionMovil": true,
+      "tactilEmulado": true
+    },
+    {
+      "key": "J2",
+      "alias": "Bruno",
+      "role": "juez",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "emulacionMovil": true,
+      "tactilEmulado": true
+    },
+    {
+      "key": "J3",
+      "alias": "Cata",
+      "role": "juez",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacionMovil": false,
+      "tactilEmulado": false
+    },
+    {
+      "key": "J4",
+      "alias": "Dante",
+      "role": "juez",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "emulacionMovil": true,
+      "tactilEmulado": true
+    },
+    {
+      "key": "J5",
+      "alias": "Eva",
+      "role": "juez",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "emulacionMovil": false,
+      "tactilEmulado": false
+    },
+    {
+      "key": "standby",
+      "alias": "Diego",
+      "role": "suplente en espera",
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "emulacionMovil": true,
+      "tactilEmulado": true
+    },
+    {
+      "key": "spectator",
+      "alias": "Grada",
+      "role": "espectador",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "emulacionMovil": true,
+      "tactilEmulado": true
+    },
+    {
+      "key": "projection",
+      "alias": "Pantalla presencial",
+      "role": "pantalla presencial",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "emulacionMovil": false,
+      "tactilEmulado": false
+    },
+    {
+      "key": "streaming",
+      "alias": "Salida transparente",
+      "role": "salida transparente",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "emulacionMovil": false,
+      "tactilEmulado": false
+    }
+  ],
+  "precondicion": "Semifinal con mesa de tres y voto libre; Bruno y Cata ya confirmaron (A y D) y Alba está desconectada sin votar, con 2/3 antes del reinicio.",
+  "pasos": "Reiniciar realmente la API en 3911 y verificar PID nuevo; recargar panel, reconectar a los roles con sus sesiones persistidas, reabrir la sesión original de Alba, reanudar, confirmar su voto y anunciar.",
+  "esperado": "Con PID nuevo sobreviven los dos votos y la ausencia; al volver Alba puede votar y el host anuncia una sola vez con un único resultado final.",
+  "observado": "API reiniciada de verdad en 3911: PID 147404 → 150696. Antes del reinicio había 2/3 con Bruno A, Cata D y Alba ausente; PostgreSQL conservaba 2 votos y 0 resultados. Tras el reinicio el panel mostró la sala en pausa, host/jueces/espectador reconectaron con sus sesiones y Alba volvió desde su misma sesión persistida. La reanudación mantuvo 2/3; Alba confirmó A, el host anunció una vez y A ganó 2–1. El estado final registró 3 votos y un resultado oficial, sin duplicados.",
+  "duracionMs": 191902,
+  "estado": "PASA",
+  "evidencia": ".turbo/jury-tournament/m05-g4-r01-m/summary.json",
+  "defecto": "—",
+  "subchecks": [
+    {
+      "name": "configuracion-creada",
+      "ok": true,
+      "detail": "torneo=nzvh73mb, 8 MC, reglas por entradas y mesa base persistidas"
+    },
+    {
+      "name": "enlaces-personales",
+      "ok": true,
+      "detail": "5 enlaces privados en memoria"
+    }
+  ],
+  "defectosDetalle": [],
+  "mobileAudits": [
+    {
+      "at": "2026-12-23T04:33:22.342Z",
+      "actor": "organizer",
+      "alias": "Host",
+      "stage": "gestion-configuracion",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "docHeight": 5049,
+      "controls": 39,
+      "enabledControls": 39,
+      "offX": [],
+      "tinyControls": [],
+      "focusable": true,
+      "selects": 6,
+      "hasViewportMeta": true,
+      "coarsePointer": true,
+      "touchPoints": 1,
+      "scrollReached": true,
+      "tabActiveTag": "SELECT",
+      "isMobileContext": true,
+      "hasTouchContext": true
+    },
+    {
+      "at": "2026-12-23T04:33:22.678Z",
+      "actor": "organizer",
+      "alias": "Host",
+      "stage": "gestion-configuracion-rotado",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "innerWidth": 844,
+      "innerHeight": 390,
+      "scrollWidth": 844,
+      "bodyScrollWidth": 844,
+      "docHeight": 4265,
+      "controls": 39,
+      "enabledControls": 39,
+      "offX": [],
+      "tinyControls": [],
+      "focusable": true,
+      "selects": 6,
+      "hasViewportMeta": true,
+      "coarsePointer": true,
+      "touchPoints": 1,
+      "scrollReached": true,
+      "tabActiveTag": "SELECT",
+      "isMobileContext": true,
+      "hasTouchContext": true
+    },
+    {
+      "at": "2026-12-23T04:33:23.046Z",
+      "actor": "organizer",
+      "alias": "Host",
+      "stage": "gestion-configuracion-vuelta",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "docHeight": 5049,
+      "controls": 39,
+      "enabledControls": 39,
+      "offX": [],
+      "tinyControls": [],
+      "focusable": true,
+      "selects": 6,
+      "hasViewportMeta": true,
+      "coarsePointer": true,
+      "touchPoints": 1,
+      "scrollReached": true,
+      "tabActiveTag": "SELECT",
+      "isMobileContext": true,
+      "hasTouchContext": true
+    }
+  ],
+  "screenReadsCount": 434,
+  "screenPrivacyErrors": [],
+  "outputErrors": {
+    "projection": [
+      "HTTP 500 /api/screen/tournament/nzvh73mb",
+      "Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:3910/api/screen/tournament/nzvh73mb",
+      "HTTP 500 /api/screen/tournament/nzvh73mb",
+      "Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:3910/api/screen/tournament/nzvh73mb",
+      "HTTP 500 /api/screen/tournament/nzvh73mb",
+      "Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:3910/api/screen/tournament/nzvh73mb",
+      "HTTP 500 /api/screen/tournament/nzvh73mb",
+      "Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:3910/api/screen/tournament/nzvh73mb",
+      "HTTP 500 /api/screen/tournament/nzvh73mb",
+      "Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:3910/api/screen/tournament/nzvh73mb",
+      "HTTP 500 /api/screen/tournament/nzvh73mb",
+      "Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:3910/api/screen/tournament/nzvh73mb",
+      "HTTP 403 /api/screen/tournament/nzvh73mb",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden) @ http://127.0.0.1:3910/api/screen/tournament/nzvh73mb"
+    ],
+    "streaming": [
+      "HTTP 500 /api/screen/tournament/nzvh73mb",
+      "Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:3910/api/screen/tournament/nzvh73mb",
+      "HTTP 500 /api/screen/tournament/nzvh73mb",
+      "Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:3910/api/screen/tournament/nzvh73mb",
+      "HTTP 500 /api/screen/tournament/nzvh73mb",
+      "Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:3910/api/screen/tournament/nzvh73mb",
+      "HTTP 500 /api/screen/tournament/nzvh73mb",
+      "Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:3910/api/screen/tournament/nzvh73mb",
+      "HTTP 500 /api/screen/tournament/nzvh73mb",
+      "Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:3910/api/screen/tournament/nzvh73mb",
+      "HTTP 500 /api/screen/tournament/nzvh73mb",
+      "Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:3910/api/screen/tournament/nzvh73mb",
+      "HTTP 403 /api/screen/tournament/nzvh73mb",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden) @ http://127.0.0.1:3910/api/screen/tournament/nzvh73mb"
+    ]
+  },
+  "privacyViolations": [],
+  "apiPids": [
+    147404,
+    150696
+  ],
+  "tournamentId": "nzvh73mb",
+  "battleIds": [
+    "ghnblkkw",
+    "yewlaw5o",
+    "a3v12pxs",
+    "jwvdcy6u",
+    "tg8k5uw5"
+  ],
+  "eventsFile": "events.jsonl",
+  "resultsFile": "results.jsonl",
+  "screenshotsDir": "screenshots",
+  "screenReadSummary": [
+    {
+      "at": 1798000558444,
+      "actor": "streaming",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 0,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000558542,
+      "actor": "projection",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 0,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000559207,
+      "actor": "streaming",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 0,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000559313,
+      "actor": "projection",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 1,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000559964,
+      "actor": "streaming",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 1,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000560079,
+      "actor": "projection",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 1,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000560721,
+      "actor": "streaming",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 1,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000560835,
+      "actor": "projection",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 1,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000561487,
+      "actor": "streaming",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 1,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000561594,
+      "actor": "projection",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 1,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000562249,
+      "actor": "streaming",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000562354,
+      "actor": "projection",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000563017,
+      "actor": "streaming",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000563123,
+      "actor": "projection",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000563780,
+      "actor": "streaming",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000563880,
+      "actor": "projection",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000564542,
+      "actor": "streaming",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000564643,
+      "actor": "projection",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000565300,
+      "actor": "streaming",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000565416,
+      "actor": "projection",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000566074,
+      "actor": "streaming",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000566185,
+      "actor": "projection",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000566840,
+      "actor": "streaming",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000566942,
+      "actor": "projection",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000567602,
+      "actor": "streaming",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000567702,
+      "actor": "projection",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000569468,
+      "actor": "streaming",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000569468,
+      "actor": "projection",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000569468,
+      "actor": "streaming",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "at": 1798000569468,
+      "actor": "projection",
+      "scene": "voting",
+      "keys": [
+        "names",
+        "phase",
+        "replica",
+        "scene",
+        "sponsor",
+        "title",
+        "total",
+        "votes"
+      ],
+      "votes": 2,
+      "total": 3,
+      "winner": false,
+      "names": [
+        "A",
+        "D"
+      ]
+    }
+  ],
+  "monitorSummary": [
+    {
+      "at": 1798000402122,
+      "rooms": [
+        {
+          "id": "ghnblkkw",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "e63d4bc4-8466-4ae5-86ce-83aa49ec0495",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Dante",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Eva",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "yewlaw5o",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "fcded829-a373-4e2c-99a1-c04eaa4fd4f9",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Dante",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Eva",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "a3v12pxs",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "46eaa8af-fe03-4daa-9eb2-ad99d223320b",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Dante",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Eva",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "jwvdcy6u",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "7fce719b-ec67-4a2b-b811-889af6c85287",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Dante",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Eva",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        }
+      ]
+    },
+    {
+      "at": 1798000438296,
+      "rooms": [
+        {
+          "id": "yewlaw5o",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "fcded829-a373-4e2c-99a1-c04eaa4fd4f9",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Dante",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Eva",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "a3v12pxs",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "46eaa8af-fe03-4daa-9eb2-ad99d223320b",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Dante",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Eva",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "jwvdcy6u",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "7fce719b-ec67-4a2b-b811-889af6c85287",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Dante",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Eva",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        }
+      ]
+    },
+    {
+      "at": 1798000468763,
+      "rooms": [
+        {
+          "id": "a3v12pxs",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "46eaa8af-fe03-4daa-9eb2-ad99d223320b",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Dante",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Eva",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "jwvdcy6u",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "7fce719b-ec67-4a2b-b811-889af6c85287",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Dante",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Eva",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        }
+      ]
+    },
+    {
+      "at": 1798000499983,
+      "rooms": [
+        {
+          "id": "jwvdcy6u",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "7fce719b-ec67-4a2b-b811-889af6c85287",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Dante",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Eva",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        }
+      ]
+    },
+    {
+      "at": 1798000530639,
+      "rooms": [
+        {
+          "id": "tg8k5uw5",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "6349ffda-4741-4cbd-936a-ae1f4719a412",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "tooib3th",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "acf99d3c-1ae7-4996-9700-19eb7817cb07",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        }
+      ]
+    },
+    {
+      "at": 1798000541070,
+      "rooms": [
+        {
+          "id": "tg8k5uw5",
+          "stage": "battle",
+          "round": 1,
+          "replica": 0,
+          "revision": "6349ffda-4741-4cbd-936a-ae1f4719a412",
+          "liveVotes": false,
+          "host": {
+            "alias": "Voz",
+            "connected": true
+          },
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "tooib3th",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "acf99d3c-1ae7-4996-9700-19eb7817cb07",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        }
+      ]
+    },
+    {
+      "at": 1798000544073,
+      "rooms": [
+        {
+          "id": "tg8k5uw5",
+          "stage": "battle",
+          "round": 1,
+          "replica": 0,
+          "revision": "6349ffda-4741-4cbd-936a-ae1f4719a412",
+          "liveVotes": false,
+          "host": {
+            "alias": "Voz",
+            "connected": true
+          },
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "tooib3th",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "acf99d3c-1ae7-4996-9700-19eb7817cb07",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        }
+      ]
+    },
+    {
+      "at": 1798000547081,
+      "rooms": [
+        {
+          "id": "tg8k5uw5",
+          "stage": "battle",
+          "round": 2,
+          "replica": 0,
+          "revision": "6349ffda-4741-4cbd-936a-ae1f4719a412",
+          "liveVotes": false,
+          "host": {
+            "alias": "Voz",
+            "connected": true
+          },
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "tooib3th",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "acf99d3c-1ae7-4996-9700-19eb7817cb07",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        }
+      ]
+    },
+    {
+      "at": 1798000550067,
+      "rooms": [
+        {
+          "id": "tg8k5uw5",
+          "stage": "battle",
+          "round": 2,
+          "replica": 0,
+          "revision": "6349ffda-4741-4cbd-936a-ae1f4719a412",
+          "liveVotes": false,
+          "host": {
+            "alias": "Voz",
+            "connected": true
+          },
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "tooib3th",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "acf99d3c-1ae7-4996-9700-19eb7817cb07",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        }
+      ]
+    },
+    {
+      "at": 1798000553070,
+      "rooms": [
+        {
+          "id": "tg8k5uw5",
+          "stage": "battle",
+          "round": 2,
+          "replica": 0,
+          "revision": "6349ffda-4741-4cbd-936a-ae1f4719a412",
+          "liveVotes": false,
+          "host": {
+            "alias": "Voz",
+            "connected": true
+          },
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "tooib3th",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "acf99d3c-1ae7-4996-9700-19eb7817cb07",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        }
+      ]
+    },
+    {
+      "at": 1798000556072,
+      "rooms": [
+        {
+          "id": "tg8k5uw5",
+          "stage": "voting",
+          "round": 2,
+          "replica": 0,
+          "revision": "6349ffda-4741-4cbd-936a-ae1f4719a412",
+          "liveVotes": false,
+          "host": {
+            "alias": "Voz",
+            "connected": true
+          },
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "offline",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            }
+          ],
+          "incidents": 1
+        },
+        {
+          "id": "tooib3th",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "acf99d3c-1ae7-4996-9700-19eb7817cb07",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        }
+      ]
+    },
+    {
+      "at": 1798000559072,
+      "rooms": [
+        {
+          "id": "tg8k5uw5",
+          "stage": "voting",
+          "round": 2,
+          "replica": 0,
+          "revision": "6349ffda-4741-4cbd-936a-ae1f4719a412",
+          "liveVotes": false,
+          "host": {
+            "alias": "Voz",
+            "connected": true
+          },
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "offline",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            }
+          ],
+          "incidents": 1
+        },
+        {
+          "id": "tooib3th",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "acf99d3c-1ae7-4996-9700-19eb7817cb07",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        }
+      ]
+    },
+    {
+      "at": 1798000562076,
+      "rooms": [
+        {
+          "id": "tg8k5uw5",
+          "stage": "voting",
+          "round": 2,
+          "replica": 0,
+          "revision": "6349ffda-4741-4cbd-936a-ae1f4719a412",
+          "liveVotes": false,
+          "host": {
+            "alias": "Voz",
+            "connected": true
+          },
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "offline",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "online",
+              "ready": true,
+              "voted": true
+            },
+            {
+              "alias": "Cata",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            }
+          ],
+          "incidents": 1
+        },
+        {
+          "id": "tooib3th",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "acf99d3c-1ae7-4996-9700-19eb7817cb07",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        }
+      ]
+    },
+    {
+      "at": 1798000565067,
+      "rooms": [
+        {
+          "id": "tg8k5uw5",
+          "stage": "voting",
+          "round": 2,
+          "replica": 0,
+          "revision": "6349ffda-4741-4cbd-936a-ae1f4719a412",
+          "liveVotes": false,
+          "host": {
+            "alias": "Voz",
+            "connected": true
+          },
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "offline",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "online",
+              "ready": true,
+              "voted": true
+            },
+            {
+              "alias": "Cata",
+              "connection": "online",
+              "ready": true,
+              "voted": true
+            }
+          ],
+          "incidents": 1
+        },
+        {
+          "id": "tooib3th",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "acf99d3c-1ae7-4996-9700-19eb7817cb07",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        }
+      ]
+    },
+    {
+      "at": 1798000568070,
+      "rooms": [
+        {
+          "id": "tg8k5uw5",
+          "stage": "voting",
+          "round": 2,
+          "replica": 0,
+          "revision": "6349ffda-4741-4cbd-936a-ae1f4719a412",
+          "liveVotes": false,
+          "host": {
+            "alias": "Voz",
+            "connected": true
+          },
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "offline",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "online",
+              "ready": true,
+              "voted": true
+            },
+            {
+              "alias": "Cata",
+              "connection": "online",
+              "ready": true,
+              "voted": true
+            }
+          ],
+          "incidents": 1
+        },
+        {
+          "id": "tooib3th",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "acf99d3c-1ae7-4996-9700-19eb7817cb07",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        }
+      ]
+    },
+    {
+      "at": 1798000574511,
+      "rooms": [
+        {
+          "id": "tooib3th",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "acf99d3c-1ae7-4996-9700-19eb7817cb07",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "tg8k5uw5",
+          "stage": "paused",
+          "round": 2,
+          "replica": 0,
+          "revision": "6349ffda-4741-4cbd-936a-ae1f4719a412",
+          "liveVotes": false,
+          "host": {
+            "alias": "Voz",
+            "connected": false
+          },
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "offline",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "offline",
+              "ready": true,
+              "voted": true
+            },
+            {
+              "alias": "Cata",
+              "connection": "offline",
+              "ready": true,
+              "voted": true
+            }
+          ],
+          "incidents": 1
+        }
+      ]
+    },
+    {
+      "at": 1798000577863,
+      "rooms": [
+        {
+          "id": "tooib3th",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "acf99d3c-1ae7-4996-9700-19eb7817cb07",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "tg8k5uw5",
+          "stage": "paused",
+          "round": 2,
+          "replica": 0,
+          "revision": "6349ffda-4741-4cbd-936a-ae1f4719a412",
+          "liveVotes": false,
+          "host": {
+            "alias": "Voz",
+            "connected": true
+          },
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "online",
+              "ready": true,
+              "voted": true
+            },
+            {
+              "alias": "Cata",
+              "connection": "online",
+              "ready": true,
+              "voted": true
+            }
+          ],
+          "incidents": 4
+        }
+      ]
+    },
+    {
+      "at": 1798000580522,
+      "rooms": [
+        {
+          "id": "tooib3th",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "acf99d3c-1ae7-4996-9700-19eb7817cb07",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "tg8k5uw5",
+          "stage": "voting",
+          "round": 2,
+          "replica": 0,
+          "revision": "6349ffda-4741-4cbd-936a-ae1f4719a412",
+          "liveVotes": false,
+          "host": {
+            "alias": "Voz",
+            "connected": true
+          },
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "online",
+              "ready": true,
+              "voted": true
+            },
+            {
+              "alias": "Cata",
+              "connection": "online",
+              "ready": true,
+              "voted": true
+            }
+          ],
+          "incidents": 4
+        }
+      ]
+    },
+    {
+      "at": 1798000583519,
+      "rooms": [
+        {
+          "id": "tooib3th",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "acf99d3c-1ae7-4996-9700-19eb7817cb07",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "tg8k5uw5",
+          "stage": "voting",
+          "round": 2,
+          "replica": 0,
+          "revision": "6349ffda-4741-4cbd-936a-ae1f4719a412",
+          "liveVotes": false,
+          "host": {
+            "alias": "Voz",
+            "connected": true
+          },
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "online",
+              "ready": true,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "online",
+              "ready": true,
+              "voted": true
+            },
+            {
+              "alias": "Cata",
+              "connection": "online",
+              "ready": true,
+              "voted": true
+            }
+          ],
+          "incidents": 4
+        }
+      ]
+    },
+    {
+      "at": 1798000586513,
+      "rooms": [
+        {
+          "id": "tooib3th",
+          "stage": "lobby",
+          "round": 0,
+          "replica": 0,
+          "revision": "acf99d3c-1ae7-4996-9700-19eb7817cb07",
+          "liveVotes": false,
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Bruno",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            },
+            {
+              "alias": "Cata",
+              "connection": "absent",
+              "ready": false,
+              "voted": false
+            }
+          ],
+          "incidents": 0
+        },
+        {
+          "id": "tg8k5uw5",
+          "stage": "announcement",
+          "round": 2,
+          "replica": 0,
+          "revision": "6349ffda-4741-4cbd-936a-ae1f4719a412",
+          "liveVotes": false,
+          "host": {
+            "alias": "Voz",
+            "connected": true
+          },
+          "seats": [
+            {
+              "alias": "Alba",
+              "connection": "online",
+              "ready": true,
+              "voted": true
+            },
+            {
+              "alias": "Bruno",
+              "connection": "online",
+              "ready": true,
+              "voted": true
+            },
+            {
+              "alias": "Cata",
+              "connection": "online",
+              "ready": true,
+              "voted": true
+            }
+          ],
+          "incidents": 4
+        }
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-23T04:36:27.584Z"
+}

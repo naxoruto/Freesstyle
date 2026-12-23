@@ -1,0 +1,22 @@
+{
+  "id": "G02",
+  "runId": "m05-ui-001",
+  "profile": "G",
+  "scenario": "ui-public",
+  "sha": "ee5f4d4baffbf7edbf76dfb5e4eafb38ead69f6f",
+  "branch": "codex/mision-05-regresiones",
+  "estado": "PASA",
+  "duracionMs": 910097,
+  "rolesConcurrentes": "Chromium Playwright con contextos aislados de organizador, host, cinco jueces, público, proyección y streaming, más contextos de la copa de 4 y la batalla 1vs1",
+  "precondicion": "Producto b794c82 en web propia 3910 y API propia persistente 3911 sobre PostgreSQL descartable 127.0.0.1:55433/freestyle_test; expectativa C2 adaptada a la provisión de salas por fase.",
+  "pasos": "node scripts/verify-tournament-jury-browser.cjs --scenario ui-public --run-id m05-ui-001 (API propia 3911 levantada aparte; guion con filtro de favicon por URL y expectativa C2 sin sala de semifinal hasta cerrar cuartos).",
+  "esperado": "Regresión ui-public completa: torneos por interfaz, reglas, pantalla pública, siete cruces, votos, réplica, anuncio, cierre y controles accesibles; sin fallos ni violaciones de privacidad/desbordamiento.",
+  "observado": "Exit 0; 61/61 verificaciones PASA (incluye LIMPIEZA); siete cruces C1–C4, S1, S2 y F con campeón A; softFailures=0, privacyViolations=0, overflowViolations=0. Intentos previos: (1) API propia ausente en 3911; (2) 404 benigno de /favicon.ico en /emision.html que el filtro de consola no ignoraba por no incluir la URL; (3) expectativa antigua «C2: S1 con sala» incompatible con la corrección de provisión por fase. Tras adaptar solo automatización, el cuarto intento completó en 910 s.",
+  "defecto": "—",
+  "files": [
+    ".turbo/m05-g-evidence/m05-ui-001/m05-ui-001-verificacion.json",
+    ".turbo/m05-g-evidence/m05-ui-001/m05-ui-001-resultados.jsonl",
+    ".turbo/m05-g-evidence/m05-ui-001/m05-ui-001-checklist.md",
+    ".turbo/m05-g-evidence/m05-ui-001/m05-ui-001-events.jsonl"
+  ]
+}

@@ -1,0 +1,66 @@
+# Checklist de ejecución m05-ui-001
+
+Escenario: ui-public. Inicio: 2026-12-23T04:07:55.597Z.
+Estados: PASA / FALLA / BLOQUEADO / PENDIENTE DE DECISIÓN / OBSERVACIÓN.
+
+- [x] U01 — PASA: Portada → crear sala → Torneo; plantilla Competitivo con 8 MC, eliminación directa, nombre y orden manual, campos editables y capacidad correcta.
+- [x] U02 — PASA: Reglas por entradas configuradas con controles visibles: R1 4×4, 6, Primer MC; R2 Temática “Ciudad del futuro”, 2, Alternar; R3 8×8, 1, Segundo MC. Total 9 entradas por MC y 18 por cruce; las rondas quedaron independientes.
+- [x] U03 — PASA: Réplica 4×4 de 3 entradas por MC con apertura por sorteo, voto secreto, anuncio manual, elección individual de método y réplica por voto libre; sin reloj de fin de turno de MC (control por entradas).
+- [x] U04 — PASA: Titulares A–H y jueces Alba, Bruno, Cata, Dante y Eva creados desde el botón web; la API de lectura confirmó cupo, orden manual, reglas, consigna, apertura, réplica, límite, voto secreto, anuncio manual y mesa.
+- [x] U05 — PASA: «Configurar mesa»: excepción de rondas de Semifinal creada en copia independiente, base R1/R3 intactas y «Restaurar base» recuperó la herencia; excepción Semifinal Alba/Cata/Eva con voto libre guardada y resumen coincide; Final conserva cinco jueces y elección individual.
+- [x] U06 — PASA: Recarga conserva reglas, mesa y enlace; inscripción pública muestra entradas por ronda, réplica, privacidad y anuncio; cinco invitaciones personales generadas. Titulares confirmados, sorteo y flechas de reordenamiento dejan A–H y los cuatro cruces A–B/C–D/E–F/G–H persistidos.
+- [x] U07 — PASA: Torneo iniciado desde el botón visible: cuatro cruces de cuartos con sala y ambos MC; semifinal/final sin salas hasta resolver; sin errores de consola relevantes.
+- [x] P01 — PASA: Desde el panel se abrió «Pantalla pública»: vista previa con /emision.html, enlace de salida limpia en ventana separada y sin menú, botones, credenciales ni panel administrativo en la salida.
+- [x] P02 — PASA: Se abrieron simultáneamente enlaces independientes de proyección y streaming, sin sesión administrativa; cada contexto conservó su modo (proyección opaca y streaming con overlay) aunque la consola alternara la vista.
+- [x] P03 — PASA: La proyección y el streaming mostraron identidad del torneo, fase y ambos MC; el patrocinador «Patrocinio Ñandú & Compañía» se mostró como texto (con acento, eñe, espacios y ampersand) y no como HTML interpretado.
+- [x] P04 — PASA: En simultaneidad, seleccionar C–D y luego «Seguir torneo» cambió ambas salidas de forma consistente: la sala seleccionada mostró C–D sin contaminarse de A–B y el modo automático volvió a la primera sala disponible.
+- [x] U08-C1 — PASA: Mesa incompleta y sin preparar bloquean el inicio; al completar y confirmar se inició C1 con 5 jueces y la mesa/método efectivos esperados.
+- [x] U10-C1 — PASA: C1 recorrió por controles visibles R1 AB×6, R2 BA×2, R3 BA×1 (18 entradas), con transiciones de ronda y contadores coherentes; quedó en votación.
+- [x] U11-C1 — PASA: C1: planillas completas antes de confirmar (FMS con 8/4/4 casillas por MC y Escena/Flow; rondas/acumulado con seis notas; libre sin planilla) y sugerencias independientes coherentes con el guion.
+- [x] U12-C1 — PASA: C1: confirmaciones individuales por jueces y anuncio manual del host, sin ganador público antes del anuncio; una única transición y clasificación de A.
+- [x] C1 — PASA: C1 A vs B: A avanza con 5 jueces; A ocupa una única plaza.
+- [x] P05 — PASA: En C1, ambas salidas mostraron en cada turno quién estaba al micro, ronda/formato, la consigna de R2, la entrada actual y el total por MC; los 18 turnos siguieron la apertura y el cambio de turno reales, con reinicio del contador en R2 y R3.
+- [x] P09 — PASA: Pausa técnica desde la consola cambió sólo la imagen en ambas salidas; el token y estado de la sala no cambiaron, el host avanzó una entrada y al volver a «En directo» las salidas coincidieron con el turno vigente.
+- [x] P10 — PASA: Se desconectó únicamente el contexto de proyección con consola y streaming activos: mostró «Reconectando», la sala avanzó y al restablecer la red recuperó el turno vigente sin recargar ni repetir anuncios.
+- [x] P12 — PASA: Proyección en 1280×720 y 1920×1080 y consola en 390×844 y 1366×768 sin recortes, controles fuera de ancho ni desbordamiento horizontal; doble clic en proyección activó pantalla completa=true; streaming con body y #screen transparentes (rgba(0, 0, 0, 0)), sin .center durante el turno y zona central libre comprobada con elementFromPoint; PNG con omitBackground guardado.
+- [x] U08-C2 — PASA: Mesa incompleta y sin preparar bloquean el inicio; al completar y confirmar se inició C2 con 5 jueces y la mesa/método efectivos esperados.
+- [x] U10-C2 — PASA: C2 recorrió por controles visibles R1 CD×6, R2 DC×2, R3 DC×1 (18 entradas), con transiciones de ronda y contadores coherentes; quedó en votación.
+- [x] U11-C2 — PASA: C2: planillas completas antes de confirmar (FMS con 8/4/4 casillas por MC y Escena/Flow; rondas/acumulado con seis notas; libre sin planilla) y sugerencias independientes coherentes con el guion.
+- [x] U12-C2 — PASA: C2: confirmaciones individuales por jueces y anuncio manual del host, sin ganador público antes del anuncio; una única transición y clasificación de D.
+- [x] C2 — PASA: C2 C vs D: D avanza con 5 jueces; D ocupa una única plaza.
+- [x] U08-C3 — PASA: Mesa incompleta y sin preparar bloquean el inicio; al completar y confirmar se inició C3 con 5 jueces y la mesa/método efectivos esperados.
+- [x] U10-C3 — PASA: C3 recorrió por controles visibles R1 EF×6, R2 FE×2, R3 FE×1 (18 entradas), con transiciones de ronda y contadores coherentes; quedó en votación.
+- [x] U11-C3 — PASA: C3: planillas completas antes de confirmar (FMS con 8/4/4 casillas por MC y Escena/Flow; rondas/acumulado con seis notas; libre sin planilla) y sugerencias independientes coherentes con el guion.
+- [x] P06-setup — PASA: C3 entró en réplica 1 nueva: una ronda, 3 entradas por MC, voto libre, revisión de jurado nueva, mesa de 5 y contadores de voto en cero.
+- [x] U10-C3-replica — PASA: C3 réplica: moneda lanzada y apertura alternada F/E×3; seis entradas completadas por controles visibles hasta votación.
+- [x] U12-C3 — PASA: C3: confirmaciones individuales por jueces y anuncio manual del host, sin ganador público antes del anuncio; una única transición y clasificación de E.
+- [x] C3 — PASA: C3 E vs F: E avanza con 5 jueces; C3 empató 2–2–1, réplica por sorteo con 6 entradas visibles y voto libre 3–2; E ocupa una única plaza.
+- [x] P06 — PASA: C3: antes de la réplica no hubo ganador público; al prepararla apareció «Réplica 1», una ronda, entradas 1/3..3/3 visibles, seis entradas completadas y progreso de votos reiniciado a 0/5 en ambas salidas antes de las nuevas confirmaciones.
+- [x] U08-C4 — PASA: Mesa incompleta y sin preparar bloquean el inicio; al completar y confirmar se inició C4 con 5 jueces y la mesa/método efectivos esperados.
+- [x] U10-C4 — PASA: C4 recorrió por controles visibles R1 GH×6, R2 HG×2, R3 HG×1 (18 entradas), con transiciones de ronda y contadores coherentes; quedó en votación.
+- [x] U11-C4 — PASA: C4: planillas completas antes de confirmar (FMS con 8/4/4 casillas por MC y Escena/Flow; rondas/acumulado con seis notas; libre sin planilla) y sugerencias independientes coherentes con el guion.
+- [x] U12-C4 — PASA: C4: confirmaciones individuales por jueces y anuncio manual del host, sin ganador público antes del anuncio; una única transición y clasificación de H.
+- [x] C4 — PASA: C4 G vs H: H avanza con 5 jueces; H ocupa una única plaza.
+- [x] U08-S1 — PASA: Mesa incompleta y sin preparar bloquean el inicio; al completar y confirmar se inició S1 con 3 jueces y la mesa/método efectivos esperados.
+- [x] U10-S1 — PASA: S1 recorrió por controles visibles R1 AD×6, R2 DA×2, R3 DA×1 (18 entradas), con transiciones de ronda y contadores coherentes; quedó en votación.
+- [x] U11-S1 — PASA: S1: planillas completas antes de confirmar (FMS con 8/4/4 casillas por MC y Escena/Flow; rondas/acumulado con seis notas; libre sin planilla) y sugerencias independientes coherentes con el guion.
+- [x] U12-S1 — PASA: S1: confirmaciones individuales por jueces y anuncio manual del host, sin ganador público antes del anuncio; una única transición y clasificación de A.
+- [x] S1 — PASA: S1 A vs D: A avanza con 3 jueces; A ocupa una única plaza.
+- [x] U08-S2 — PASA: Mesa incompleta y sin preparar bloquean el inicio; al completar y confirmar se inició S2 con 3 jueces y la mesa/método efectivos esperados.
+- [x] U10-S2 — PASA: S2 recorrió por controles visibles R1 EH×6, R2 HE×2, R3 HE×1 (18 entradas), con transiciones de ronda y contadores coherentes; quedó en votación.
+- [x] U11-S2 — PASA: S2: planillas completas antes de confirmar (FMS con 8/4/4 casillas por MC y Escena/Flow; rondas/acumulado con seis notas; libre sin planilla) y sugerencias independientes coherentes con el guion.
+- [x] U12-S2 — PASA: S2: confirmaciones individuales por jueces y anuncio manual del host, sin ganador público antes del anuncio; una única transición y clasificación de H.
+- [x] S2 — PASA: S2 E vs H: H avanza con 3 jueces; H ocupa una única plaza.
+- [x] U08-F — PASA: Mesa incompleta y sin preparar bloquean el inicio; al completar y confirmar se inició F con 5 jueces y la mesa/método efectivos esperados.
+- [x] U10-F — PASA: F recorrió por controles visibles R1 AH×6, R2 HA×2, R3 HA×1 (18 entradas), con transiciones de ronda y contadores coherentes; quedó en votación.
+- [x] U11-F — PASA: F: planillas completas antes de confirmar (FMS con 8/4/4 casillas por MC y Escena/Flow; rondas/acumulado con seis notas; libre sin planilla) y sugerencias independientes coherentes con el guion.
+- [x] U12-F — PASA: F: confirmaciones individuales por jueces y anuncio manual del host, sin ganador público antes del anuncio; una única transición y clasificación de A.
+- [x] F — PASA: F A vs H: A avanza con 5 jueces; A ocupa una única plaza.
+- [x] P07 — PASA: Ambas salidas mostraron el progreso 0/5→1/5→2/5→3/5→4/5→5/5 en C1 y 0/3→1/3→2/3→3/3 en S1; con el último voto se detuvieron en «Esperando anuncio», se observaron dos lecturas waiting correctas por turno y al recargar streaming permaneció sin ganador ni marcador anticipado.
+- [x] U13 — PASA: Cierre verificado desde organizador y público: A campeón único, H subcampeón, recorrido A–B/A–D/A–H, siete cruces, siete eliminados, A 3G y H 2G–1P; recarga persistente, impresión invocada y capturas guardadas.
+- [x] U14 — PASA: Plantillas Rápido/Plaza/Gran evento aplicadas y editables; 1 y 5 rondas; 1 y 24 entradas; Palabras sin consigna; Temática sin consigna y jueces repetidos rechazados sin crear torneo; Personajes con consigna válido. Evento de 16 MC con repesca: 8 octavos, repesca y cuadro paginado. Copa de 4 con base de 1 entrada y Final FMS obligatoria de 3 entradas: la sala real mostró 5 casillas por MC (10 en escritorio), incluyó Escena y Flow, bloqueó el método FMS sin selector y pidió sorteo de apertura con «Lanzar moneda».
+- [x] P08 — PASA: En voto secreto (torneo principal) y en vivo (copa adicional FMS): se observaron respuestas reales de lectura y el DOM de las salidas. Cada escena usó sólo campos permitidos (title, sponsor, names, phase, replica, scene y, según escena, round/rounds/format/prompt/active/entries/entry/votes/total/winner/scores/bracket). No aparecieron votos individuales, ids de jueces, planillas, notas, métodos, diseños, tokens ni sesiones; ningún ganador apareció antes del anuncio.
+- [x] P11 — PASA: Antes del anuncio, el cuadro público de cuartos no marcó ganador oficial; tras anunciar y continuar apareció A como ganador oficial en proyección y streaming. La consola volvió a «En directo» y a seguimiento automático antes de la final; ambas salidas independientes mostraron «Campeón A» tras la final. En un evento adicional de 16 MC con repesca el cuadro tuvo varias páginas (1/N→2/N automáticamente) con nombres largos, acentos y eñes.
+- [x] P13 — PASA: El enlace de lectura limpio no permitió administrar: 403 sin clave, con el mismo key contra otro evento y para abrir consola, dirigir/cambiar patrocinador o cerrar. Un administrador autenticado tampoco pudo seleccionar un cruce de otro evento (400). Cerrar emisión revocó ambas salidas; tras reabrir la consola, el enlace antiguo siguió respondiendo 403.
+- [x] P14 — PASA: Batalla 1vs1 independiente creada desde la portada, con administrador, host, tres jueces y MC presenciales Norte/Sur; turno con reloj de 60s, votación libre 2–1 para Norte, veredicto anunciado por el host, resultado y cierre; sólo una consola pública de batalla individual y ninguna consola de seguimiento de torneo dentro del cruce.
+- [x] LIMPIEZA — PASA: Eliminados solo los registros de la ejecución: 3 torneos y 18 salas (PostgreSQL descartable): 8uqaxehh(7), kls4tjbj(8), eqh5pfu2(3)
