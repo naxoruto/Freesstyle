@@ -1,5 +1,7 @@
 # Índice del proyecto — Freestyle Arena
 
+[Misiones 06–08 · Prompts de validación para lanzamiento](docs/agentes/misiones/LANZAMIENTO.md)
+
 [Misión 05 · Validación de correcciones de M04](docs/agentes/misiones/M05-CONTEXTO.md) · [Prompt para el agente](docs/agentes/misiones/M05-PROMPT.md)
 
 [Auditoría visual de UX, estilo, navegación y móvil](docs/producto/AUDITORIA-VISUAL-2026-12-22.md) · Revisión aislada del producto.
