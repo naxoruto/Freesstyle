@@ -1,5 +1,7 @@
 # Índice del proyecto — Freestyle Arena
 
+[Misión 05 · Validación de correcciones de M04](docs/agentes/misiones/M05-CONTEXTO.md) · [Prompt para el agente](docs/agentes/misiones/M05-PROMPT.md)
+
 [Auditoría visual de UX, estilo, navegación y móvil](docs/producto/AUDITORIA-VISUAL-2026-12-22.md) · Revisión aislada del producto.
 
 [Contexto para agentes](docs/agentes/CONTEXTO.md) · [Estado actual](docs/agentes/ESTADO-ACTUAL.md) · [Prompt M04](docs/agentes/misiones/M04-PROMPT.md) · [Plantilla reutilizable](docs/agentes/misiones/PLANTILLA.md)
