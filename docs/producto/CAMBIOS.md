@@ -1,5 +1,9 @@
 # Cambios y prioridades
 
+## Portada Arena Inmersiva V2
+
+La portada enlaza el selector real de 1vs1 y torneo desde Crear sala, la entrada con código y el organizador de torneos. Incluye guía, navegación móvil, imágenes WebP y movimiento reducido. En Chrome se comprobó el acceso a Torneos, la creación de un 1vs1 y el ingreso desde una segunda sesión. Rama independiente de las pruebas M05.
+
 ## Integración previa a M05 · b794c82
 
 D-M04-01 consulta los cruces asignados a cada juez mediante su invitación personal. D-M04-02 permite renovar el acceso del panel tras restaurar una sala con administradores desconectados. El organizador recupera su identidad mediante la sesión existente. D-M04-03 reserva la creación de salas de la fase siguiente hasta completar la actual en eliminación directa y con tercer puesto. Los emparejamientos siguen visibles. Se bloquea también el inicio prematuro de salas heredadas. No se reconstruyen resultados antiguos perdidos. Validación automática con 295 pruebas. Véase [M05](../agentes/misiones/M05-CONTEXTO.md) para la prueba de interfaz pendiente.

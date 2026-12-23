@@ -1,111 +1,72 @@
 "use client";
-import React from "react";
+
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import bgImg from "@/assets/background.png";
-import mcLeftImg from "@/assets/mc_left.png";
-import mcRightImg from "@/assets/mc_right.png";
+import Link from "next/link";
+import { useRef, useState } from "react";
+import left from "@/assets/mc_left.webp";
+import right from "@/assets/mc_right.webp";
 
-type Hover = "none" | "left" | "right";
+type Props = { onJoin: () => void; onCreate: () => void };
 
-export default function HeroSection({
-  onJoin,
-  onCreate,
-}: {
-  onJoin: () => void;
-  onCreate: () => void;
-}) {
-  const [ready, setReady] = useState(false);
-  const [hover, setHover] = useState<Hover>("none");
+export default function HeroSection({onJoin, onCreate}: Props) {
+  const [open, setOpen] = useState(false);
+  const help = useRef<HTMLDialogElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  function closeMenu() {
+    if (open) toggle.current?.focus();
+    setOpen(false);
+  }
+  function showHelp() {
+    closeMenu();
+    help.current?.showModal();
+  }
 
-  useEffect(() => {
-    const t = setTimeout(() => setReady(true), 120);
-    return () => clearTimeout(t);
-  }, []);
-
-  return (
-    <section className="hero-root">
-      {/* Background image + dark vignette */}
-      <div className="hero-bg">
-        <Image
-          src={bgImg}
-          alt=""
-          fill
-          priority
-          style={{ objectFit: "cover", objectPosition: "center 25%" }}
-        />
-        <div className="hero-bg-vignette" />
+  return <div className="arena-v2" onKeyDown={event => {
+    if (event.key === "Escape") closeMenu();
+  }}>
+    <header>
+      <Link href="/" aria-label="Freestyle Arena · Inicio"><Image src="/brand/fa-wordmark.svg" width={155} height={45} priority alt="Freestyle Arena"/></Link>
+      <button ref={toggle} id="menu" aria-expanded={open} aria-controls="arena-nav" onClick={()=>setOpen(!open)}>Menú ☰</button>
+      <nav id="arena-nav" aria-label="Principal" className={open?"open":""}>
+        <Link href="/">Inicio</Link>
+        <Link href="/juegos/freestyler">Jugar</Link>
+        <button onClick={showHelp}>Cómo jugar</button>
+        <Link href="/tournament">Torneos</Link>
+        <button className="nav-entry" onClick={onJoin}>Entrar con código</button>
+      </nav>
+    </header>
+    <section className="arena-stage" onClick={closeMenu} onPointerMove={event=>{
+      if(event.pointerType!=="mouse")return;
+      const shift=(event.clientX/window.innerWidth-.5)*18;
+      event.currentTarget.style.setProperty("--shift",shift+"px");
+    }} onPointerLeave={event=>event.currentTarget.style.removeProperty("--shift")}>
+      <div className="stage" aria-hidden="true">
+        <Image className="mc left" src={left} alt="" priority unoptimized/>
+        <Image className="mc right" src={right} alt="" priority unoptimized/>
       </div>
-
-      {/* Particles */}
-      <div className="hero-particles" aria-hidden="true">
-        {Array.from({ length: 40 }, (_, i) => (
-          <i key={i} style={{ "--i": i } as React.CSSProperties} />
-        ))}
+      <div className="hero">
+        <div className="label">Freestyle en vivo</div>
+        <h1>Tu turno. <span>Tu arena.</span></h1>
+        <p>Dos MC. Un escenario. Tú armas la batalla.</p>
+        <div className="buttons">
+          <button className="red" aria-label="Crear sala de batalla" onClick={onCreate}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Crear sala
+          </button>
+          <button className="blue" aria-label="Unirse a batalla" onClick={onJoin}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v16h-6M3 12h12m-5-5 5 5-5 5"/></svg>Unirme con código
+          </button>
+        </div>
+        <Link className="cup" href="/tournament">Organizar torneo <span>↗</span></Link>
       </div>
-
-      {/* Left MC — Unirse */}
-      <button
-        className={[
-          "mc-side mc-left",
-          ready ? "mc--in" : "",
-          hover === "left" ? "mc--hover" : "",
-          hover === "right" ? "mc--dim" : "",
-        ]
-          .filter(Boolean)
-          .join(" ")}
-        onMouseEnter={() => setHover("left")}
-        onMouseLeave={() => setHover("none")}
-        onClick={() => { setHover("none"); onJoin(); }}
-        aria-label="Unirse a batalla"
-      >
-        {/* Spotlight behind MC so mix-blend-mode:multiply has luminosity to blend with */}
-        <div className="mc-spotlight mc-spotlight--red" />
-        <div className="mc-img-wrap">
-          <Image
-            src={mcLeftImg}
-            alt=""
-            fill
-            style={{ objectFit: "cover", objectPosition: "65% bottom" }}
-          />
-        </div>
-        <div className="mc-cta">
-          <span className="mc-cta-label">UNIRSE</span>
-          <span className="mc-cta-sub">Entrar con código de sala</span>
-          <span className="mc-cta-btn">→ ENTRAR</span>
-        </div>
-      </button>
-
-      {/* Right MC — Crear Sala */}
-      <button
-        className={[
-          "mc-side mc-right",
-          ready ? "mc--in" : "",
-          hover === "right" ? "mc--hover" : "",
-          hover === "left" ? "mc--dim" : "",
-        ]
-          .filter(Boolean)
-          .join(" ")}
-        onMouseEnter={() => setHover("right")}
-        onMouseLeave={() => setHover("none")}
-        onClick={() => { setHover("none"); onCreate(); }}
-        aria-label="Crear sala de batalla"
-      >
-        <div className="mc-spotlight mc-spotlight--blue" />
-        <div className="mc-img-wrap">
-          <Image
-            src={mcRightImg}
-            alt=""
-            fill
-            style={{ objectFit: "cover", objectPosition: "0% bottom" }}
-          />
-        </div>
-        <div className="mc-cta">
-          <span className="mc-cta-label">CREAR SALA</span>
-          <span className="mc-cta-sub">Organiza una nueva batalla</span>
-          <span className="mc-cta-btn">→ CREAR</span>
-        </div>
-      </button>
+      <footer>Freestyle Arena <button onClick={showHelp}>Guía rápida ⓘ</button></footer>
     </section>
-  );
+    <dialog ref={help} aria-labelledby="arena-help">
+      <div className="row"><small>Freestyle Arena</small><button aria-label="Cerrar" onClick={()=>help.current?.close()}>✕</button></div>
+      <h2 id="arena-help">Cómo jugar</h2>
+      <p><strong>Organiza.</strong> Elige Crear sala para configurar un 1vs1 o un torneo. Comparte el código con tu grupo y las invitaciones privadas con cada juez.</p>
+      <p><strong>Participa.</strong> Si tienes un código, entra con tu alias. Si te invitaron como juez, abre tu enlace personal.</p>
+      <p>El host dirige los turnos y el jurado decide el resultado.</p>
+      <button className="go" onClick={onCreate}>Crear sala</button>
+    </dialog>
+  </div>;
 }
