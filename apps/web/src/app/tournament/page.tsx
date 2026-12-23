@@ -37,6 +37,7 @@ export default function TournamentPage() {
   const [error, setError] = useState("");
   const [tournament, setTournament] = useState<Tournament | null>(null);
   const [judge,setJudge]=useState<{alias:string;pass:string}>();
+  const [assigned,setAssigned]=useState<string[]>([]);
   const [adminToken, setAdminToken] = useState("");
   const [participantAlias, setParticipantAlias] = useState("");
   const [modeConfig, setModeConfig] = useState<BattleModeConfig>(() => createDefaultConfig("clasico"));
@@ -78,8 +79,23 @@ export default function TournamentPage() {
   useEffect(() => {
     if (!activeTournamentId) return;
     const id = activeTournamentId;
+    let stopped=false;
+    let request=0;
+    const refreshSeats=async()=>{
+      if(!judge || document.hidden)return;
+      const current=++request;
+      try{
+        const res=await fetch(API_URL+"/api/tournaments/"+id+"/jury/my-rooms",{
+          method:"POST",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify(judge)
+        });
+        const ids=res.ok?await res.json():[];
+        if(!stopped && current===request)setAssigned(ids);
+      }catch{if(!stopped && current===request)setAssigned([]);}
+    };
+    void refreshSeats();
     const refresh = async () => {
       if (document.visibilityState !== "visible") return;
+      void refreshSeats();
       try {
         const response = await fetch(`${API_URL}/api/tournaments/${id}`, { cache: "no-store" });
         if (response.ok) setTournament(await response.json() as Tournament);
@@ -87,8 +103,8 @@ export default function TournamentPage() {
     };
     const timer = window.setInterval(refresh, 5000);
     window.addEventListener("focus", refresh);
-    return () => { window.clearInterval(timer); window.removeEventListener("focus", refresh); };
-  }, [activeTournamentId]);
+    return () => { stopped=true; window.clearInterval(timer); window.removeEventListener("focus", refresh); };
+  }, [activeTournamentId,judge]);
 
   const changeRules = (partial: Partial<BattleModeConfig>) => {
     setModeConfig(normalizeConfig(partial, partial.mode ?? "clasico"));
@@ -251,9 +267,8 @@ export default function TournamentPage() {
   };
 
   const renderBattle = (match: { battleId?: string; mc1Id?: string; mc2Id?: string; winnerId?: string }) => {
-    const phase=tournament && ([...tournament.phases,...tournament.losersPhases??[]].find(p=>p.battles.includes(match))?.name ??
-      (match===tournament.thirdPlaceMatch?"Tercer puesto":match===tournament.grandFinal?"Gran final":"Final de reinicio"));
-    const seats=phase && tournament?.judgeTable && (tournament.judgeTable.exceptions[phase]?.seats??tournament.judgeTable.seats);
+    const locked=tournament && tournament.type!=="double_elimination" &&
+      tournament.phases.findIndex(p=>p.battles.includes(match))>tournament.currentPhaseIndex;
     const p1 = tournament?.participants.find(p => p.userId === match.mc1Id);
     const p2 = tournament?.participants.find(p => p.userId === match.mc2Id);
     return (
@@ -261,17 +276,18 @@ export default function TournamentPage() {
         <p>{p1?.alias ?? "Por definir"}</p>
         <p className="my-1 text-xs text-red-500">VS</p>
         <p>{p2?.alias ?? "Por definir"}</p>
-        {match.battleId && adminToken && (
+        {locked && p1 && p2 && <p className="mt-3 text-amber-200">Completa la fase anterior para abrir este cruce.</p>}
+        {!locked && match.battleId && adminToken && (
           <Button onClick={() => openBattle(match.battleId!)} variant="ghost" size="sm" className="mt-3">Abrir sala {match.battleId}</Button>
         )}
 
-        {judge && seats && seats.includes(judge.alias) && match.battleId && !match.winnerId && tournament &&
+        {!locked && judge && match.battleId && assigned.includes(match.battleId) && !match.winnerId && tournament &&
           <Button onClick={()=>{
             sessionStorage.setItem("battle_pending_"+match.battleId,JSON.stringify({alias:judge.alias,judgePass:judge.pass}));
             sessionStorage.setItem("battle_return_"+match.battleId,JSON.stringify({returnTo:"tournament",tournamentId:tournament.id}));
             router.push("/battle/"+match.battleId);
           }}>Juzgar como {judge.alias}</Button>}
-        {!tournament?.judgeTable && match.battleId && adminToken && !match.winnerId && p1 && p2 && (
+        {!locked && !tournament?.judgeTable && match.battleId && adminToken && !match.winnerId && p1 && p2 && (
           <div className="mt-3 flex gap-2">
             <Button onClick={() => registerWinner(match.battleId!, p1.userId)} variant="secondary" size="sm">Ganó {p1.alias}</Button>
             <Button onClick={() => registerWinner(match.battleId!, p2.userId)} variant="secondary" size="sm">Ganó {p2.alias}</Button>

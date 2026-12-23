@@ -398,6 +398,13 @@ app.post("/api/tournaments/:id/battles/:battleId/access", (req, res) => {
 
 registerScreen(app, tournamentManager, battleManager, blockedBattles);
 
+app.post("/api/tournaments/:id/jury/my-rooms",(req,res)=>{
+  res.set("Cache-Control","private, no-store");
+  const {alias,pass}=req.body??{};
+  if(typeof alias!=="string" || typeof pass!=="string"){res.sendStatus(400);return;}
+  res.json(tournamentManager.judgeRooms(req.params.id,alias,pass));
+});
+
 app.post("/api/tournaments/:id/jury/monitor", (req, res) => {
   res.set("Cache-Control", "private, no-store");
   const token = req.body?.adminToken;
@@ -669,6 +676,10 @@ io.on("connection", (socket) => {
 
       case "battle:start": {
         const room = battleManager.findBattleBySocket(socket.id);
+        if(room && tournamentManager.futureBattle(room.id)){
+          socket.emit("battle:error",{message:"Completa la fase anterior antes de iniciar esta batalla."});
+          return;
+        }
         let result: Awaited<ReturnType<typeof battleManager.startBattleDurably>>;
         try { result = await battleManager.startBattleDurably(socket.id); }
         catch (error) {

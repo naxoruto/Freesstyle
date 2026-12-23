@@ -371,7 +371,7 @@ export class TournamentRoomManager {
   invitedJudge(battleId:string,pass:string){
     const b=this.battleManager.listBattles().find(room=>room.id===battleId.toLowerCase());
     const table=b?.mode.table;
-    if(!table || b?.status!=="lobby")return;
+    if(!table || b?.status!=="lobby" || this.futureBattle(b.id))return;
     const t=this.getTournament(table.tournamentId);
     if(!t?.judgeTable || t.status!=="in_progress")return;
     const alias=table.seats.find(n=>this.pass(t,n)===pass || this.seatLink(t,n,b.id)===pass);
@@ -594,10 +594,14 @@ export class TournamentRoomManager {
     const nextMatch = nextPhase.battles[Math.floor(matchIndex / 2)];
     if (matchIndex % 2 === 0) nextMatch.mc1Id = winnerId;
     else nextMatch.mc2Id = winnerId;
-    if (nextMatch.mc1Id && nextMatch.mc2Id && !nextMatch.battleId) {
-      nextMatch.battleId = this.room(tournament,nextPhase.name,nextPhase.modeConfig,nextMatch.mc1Id,nextMatch.mc2Id,nextPhase.replicaConfig);
+    // Show the pairings as they form, but only provision playable rooms for the active phase.
+    if (phase.battles.every(current => current.winnerId)) {
+      tournament.currentPhaseIndex++;
+      for (const m of nextPhase.battles) {
+        if (m.mc1Id && m.mc2Id && !m.battleId)
+          m.battleId = this.room(tournament,nextPhase.name,nextPhase.modeConfig,m.mc1Id,m.mc2Id,nextPhase.replicaConfig);
+      }
     }
-    if (phase.battles.every(current => current.winnerId)) tournament.currentPhaseIndex++;
     return tournament;
   }
 
@@ -704,7 +708,21 @@ export class TournamentRoomManager {
     return this.tournaments.get(tournamentId.toLowerCase());
   }
 
+  // Also guard rooms created before the phase gate was introduced.
+  futureBattle(battleId:string) {
+    return [...this.tournaments.values()].some(t=>t.status==="in_progress" && t.type!=="double_elimination" &&
+      t.phases.some((phase,index)=>index>t.currentPhaseIndex && phase.battles.some(m=>m.battleId===battleId)));
+  }
+
+  judgeRooms(id:string,alias:string,pass:string) {
+    const t=this.getTournament(id);
+    if(!t?.judgeTable || t.status!=="in_progress" || this.pass(t,alias)!==pass)return [];
+    return this.battleManager.listBattles().filter(b=>b.mode.table?.tournamentId===id &&
+      b.status!=="finished" && b.mode.table.seats.includes(alias) && !this.futureBattle(b.id)).map(b=>b.id);
+  }
+
   getBattleAdminToken(tournamentId: string, adminToken: string, battleId: string): string | null {
+    if(this.futureBattle(battleId))return null;
     const tournament = this.authorize(tournamentId, adminToken);
     const belongsToTournament = tournament && (
       tournament.phases.some(phase => phase.battles.some(match => match.battleId === battleId))
