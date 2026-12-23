@@ -572,8 +572,11 @@ const CASES = {
       await assertAlbaHasNoC1Button(h, alba, c1, await matchInfo(h, "Cuartos de final", 1));
       await h.goto(alba, `${h.web}/battle/${c1.battleId}`);
       await h.waitHydrated(alba.page);
-      const rejectText = await h.waitBody(alba, /No se pudo entrar a la sala|Esta plaza no está disponible|Sesión no encontrada|invitación|sesión/i,
-        "Alba rechazada al intentar recuperar su sesión anterior en C1", 15000);
+      await alba.page.getByRole("heading", { name: "No se pudo entrar a la sala", exact: true })
+        .waitFor({ state: "visible", timeout: 15000 });
+      const rejectText = normalizeText(await alba.page.getByRole("alert").first().innerText());
+      expect(/Esta plaza no está disponible|Sesión no encontrada|invitación/i.test(rejectText),
+        `mensaje de rechazo inesperado al recuperar la sesión anterior: ${rejectText}`);
       expect(!alba.state?.judges?.some((j) => j.alias === "Alba") && !alba.state?.members?.some((m) => m.alias === "Alba" && m.connected),
         "Alba no recupera plaza ni sesión en C1");
       const hostAfterAttempt = await h.waitState(h.ctx.actors.host, (b) => b.id === c1.battleId && b.judges.length === 5 &&

@@ -170,7 +170,13 @@ module.exports.runUiPublic = async function runUiPublic(d) {
     });
     page.on("pageerror", (error) => outputErrors[kind].push(String(error.message).slice(0, 180)));
     page.on("console", (message) => {
-      if (message.type() === "error" && !/favicon|ERR_INTERNET_DISCONNECTED/.test(message.text())) outputErrors[kind].push(String(message.text()).slice(0, 180));
+      if (message.type() !== "error") return;
+      // Chrome solicita /favicon.ico en la página estática /emision.html (sin <link rel=icon>).
+      // El texto del mensaje no incluye la URL; se comprueba también la ubicación para ignorar
+      // solo ese 404 benigno, como ya pretendía el filtro original.
+      const sourceUrl = message.location()?.url || "";
+      if (/favicon|ERR_INTERNET_DISCONNECTED/.test(message.text()) || /favicon/i.test(sourceUrl)) return;
+      outputErrors[kind].push(String(message.text()).slice(0, 180));
     });
   }
   function assertScreenReads(stage) {

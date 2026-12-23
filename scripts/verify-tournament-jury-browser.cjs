@@ -1737,7 +1737,9 @@ function assertPostMatch(def) {
       expect(sf[0].mc1Id === pid("A") && !sf[0].mc2Id && !sf[0].battleId, "C1: A ocupa su plaza en S1; S1 aún sin rival ni sala");
       expect(sf[1].mc1Id === undefined && sf[1].mc2Id === undefined && !sf[1].battleId, "C1: S2 intacta");
     } else if (def.caseId === "C2") {
-      expect(sf[0].mc1Id === pid("A") && sf[0].mc2Id === pid("D") && !!sf[0].battleId, "C2: S1 queda A vs D con sala");
+      // M05: con solo dos cuartos cerrados la semifinal muestra el emparejamiento A–D,
+      // pero la sala se provisiona únicamente al completar la fase de cuartos.
+      expect(sf[0].mc1Id === pid("A") && sf[0].mc2Id === pid("D") && !sf[0].battleId, "C2: S1 queda A vs D emparejada y sin sala hasta cerrar los cuartos");
       expect(sf[1].mc1Id === undefined && !sf[1].battleId, "C2: S2 intacta");
     } else if (def.caseId === "C3") {
       expect(sf[1].mc1Id === pid("E") && !sf[1].mc2Id && !sf[1].battleId, "C3: E avanza una sola vez a S2");
