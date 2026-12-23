@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freestyle Arena · Tres portadas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090a0e;color:white;font:16px/1.45 "Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;font-weight:700;min-height:44px;padding:0 15px;border-radius:8px}
+button:hover{filter:brightness(1.2);text-decoration:underline}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #59baff;outline-offset:2px}
+.flex,header,nav,.actions{display:flex;align-items:center;gap:10px}header,nav{justify-content:space-between;padding:10px 5vw}
+nav{background:#191a22;border-bottom:1px solid #373840;font-size:14px}nav button{color:#c8c8d0}nav button[aria-pressed=true]{background:#f3f1e9;color:#131419}
+small,.tag{font:700 12px/1.4 Consolas,monospace;letter-spacing:.105em;text-transform:uppercase}
+header img{width:152px;display:block}header{height:84px}header button:first-child{padding:0}header .outline,.outline{border:1px solid #ffffff65}
+main{min-height:calc(100svh - 66px);position:relative;isolation:isolate;overflow:hidden}
+h1,h2,p{margin:0}h1,h2{font-family:Impact,"Arial Black",sans-serif;font-weight:900;line-height:.94;text-transform:uppercase;letter-spacing:-.035em}
+h1{font-size:clamp(60px,8vw,138px)}p{color:#d5d7df;margin:20px 0;font-size:18px}
+.primary{background:var(--accent);color:var(--ink)}.actions button{min-height:56px;padding:0 24px}.actions{flex-wrap:wrap}
+.a{--accent:#ff354d;--ink:white;background:linear-gradient(#070911cb,#080b1577 42%,#07080bf7 88%),url(../../../apps/web/src/assets/background.png) center/cover}
+.a section{min-height:calc(100svh - 160px);display:grid;align-content:center;justify-items:center;text-align:center;padding:55px 12px;position:relative}
+.a h1{font-style:italic;text-shadow:0 6px 36px #000;transform:rotate(-3deg);margin:22px 0 0}.a h1 span{color:#ff4056}.a .tag{background:#0a0b10e6;padding:8px 15px;border:1px solid #ffffff50}
+.a .actions{justify-content:center}.a .outline{background:#0c101aee}.link{text-decoration:underline;margin-top:12px}
+.mc{position:absolute;bottom:0;width:42%;height:92%;object-fit:cover;z-index:-1;filter:drop-shadow(0 0 50px #fc253780);mask-image:linear-gradient(black 65%,transparent 99%)}
+.left{left:-7%}.right{right:-7%;filter:drop-shadow(0 0 60px #408aff99)}
+.b{--accent:#baff4b;--ink:#101709;background:radial-gradient(ellipse at top right,#22362f,transparent 52%),#0d1117}
+.b section,.c section{max-width:1420px;padding:5vh 6vw;margin:auto}.b h1{font-size:clamp(44px,6vw,85px);margin:14px 0 30px}.b small,.b em{color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.cards button{position:relative;overflow:hidden;isolation:isolate;text-align:left;min-height:300px;border-radius:18px;background:#1c232e;border:1px solid #ffffff26;padding:25px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
+.cards b{font:normal clamp(31px,3.5vw,56px)/1 Impact,sans-serif;text-transform:uppercase}.cards span{font-weight:400;display:block;margin-top:9px}.cards button:first-child{background:var(--accent);color:var(--ink)}
+.cards svg{width:100px;height:95px;align-self:flex-end;transform:rotate(-9deg);color:currentColor}.cards button:nth-child(2){background:#34319d}.cards button:last-child{color:#c4ecff}
+.note{margin-top:24px;padding:16px 0;border-top:1px solid #ffffff32;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.c{--accent:#ff5129;--ink:#110e09;background:#eeeade;color:#151411}.c header{background:#131211;color:white}.c section{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:center}
+.c h1{margin-top:30px;font-size:clamp(58px,8vw,127px)}.c em{color:#cb3417}.c p{color:#453f37}.c .outline{border-color:#181613}.c button{border-radius:0}
+.poster{position:relative;background:#ff5427;height:clamp(410px,66vh,800px);overflow:hidden;isolation:isolate;transform:rotate(2deg);box-shadow:9px 9px #111}
+.poster:before{content:"FA";font:normal 38vw/.95 Impact;position:absolute;inset:0;color:#ffb38a;transform:rotate(-12deg);z-index:-1}
+.poster img{position:absolute;width:100%;height:110%;object-fit:cover;filter:grayscale(1) contrast(1.3)}
+.poster strong{position:absolute;bottom:8%;left:4%;background:#131211;color:#fff;padding:8px 18px;font:italic 32px Impact;transform:rotate(-6deg)}
+dialog{width:min(455px,93vw);background:#161923;color:white;border:1px solid #535666;border-radius:16px;padding:24px}dialog::backdrop{background:#05060ad9}dialog h2{font-size:36px;margin-top:16px}dialog p{font-size:16px}dialog small{color:#bec4d9}dialog button{background:#333849}dialog .go{background:#ed324a;width:100%;margin-top:20px}input,select{display:block;background:#090b12;border:1px solid #73768b;border-radius:6px;width:100%;padding:12px;margin:5px 0 14px}dialog .flex{justify-content:space-between}
+@media(max-width:760px){
+nav{display:block;padding:7px 9px}nav>small,nav>button{display:none}nav .flex{gap:3px}nav .flex button{flex:1;padding:0 3px;font-size:13px}
+header{height:68px;padding:8px 4vw}header img{width:115px}header button{padding:0 9px;font-size:14px}
+.a section{align-content:end;min-height:calc(100svh - 128px);padding:190px 16px 16px;background:linear-gradient(transparent 15%,#070910ec 58%,#070910)}
+.a h1{font-size:clamp(48px,13vw,80px);margin-top:15px}.mc{height:55%;width:70%;top:0}.left{left:-13%}.right{right:-13%}
+.a p{margin:14px 0}.actions{width:100%;gap:8px}.actions button{padding:0 10px;flex:1 1 145px;min-height:50px}
+.b section,.c section{padding:22px 5vw}.cards,.c section{grid-template-columns:1fr;gap:12px}.cards button{min-height:125px;padding:16px;gap:18px}.cards svg{position:absolute;right:14px;top:10px;width:55px;height:56px}.cards span{font-size:14px}.b h1{margin:10px 0 20px}.note{font-size:14px;margin-top:15px}
+.c h1{font-size:clamp(52px,14vw,85px);margin-top:16px}.poster{height:260px;margin:10px 4px}.poster:before{font-size:90vw}.poster img{object-position:center 20%}.c p{margin:14px 0}
+}
+.right{object-position:26% center}
+h1,h2{font-weight:400;letter-spacing:0}
+.a .primary{background:#d70c32}
+@media(max-width:760px){.right{right:-19%;object-position:27% center}.left{left:-16%}}
+</style>
+<nav aria-label="Comparar portadas"><small>Maqueta · Portadas</small><div class="flex"><button data-v="a">01 Arena</button><button data-v="b">02 Centro</button><button data-v="c">03 Urbana</button></div><button id="expand">Pantalla completa</button></nav>
+<main></main>
+<dialog aria-labelledby="title"><div class="flex"><small>Simulación local</small><button id="close" aria-label="Cerrar">✕</button></div><div id="body"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
+const button=(key,label,cls='')=>'<button data-act="'+key+'" class="'+cls+'">'+label+'</button>'
+const actions=()=>'<div class="actions">'+button('duel','Crear 1vs1 ↗','primary')+button('join','Unirme con código','outline')+'</div>'+button('cup','Organizar torneo →','link')
+const pic=n=>'../../../apps/web/src/assets/mc_'+n+'.png'
+const tiles=[['duel','Batalla 1vs1','Dos MC frente a frente','M10 12H40L20 88H0ZM60 12H90L70 88H50Z'],['cup','Torneo','Cuadro de 4, 8 o 16 MC','M4 5H42V42H58V5H96V14H67V52H55V94H45V52H33V14H4Z'],['join','Unirme','Entra con tu código de sala','M5 44H65L42 21L50 13L88 50L50 87L42 79L65 56H5Z']]
+function render(){
+ const v=['a','b','c'].includes(location.hash.slice(1))?location.hash.slice(1):'a'
+ main.className=v
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))
+ main.innerHTML='<header><img alt="Freestyle Arena" src="../../../apps/web/public/brand/fa-wordmark.svg"><div class="flex">'+button('help','Cómo jugar')+button('cup','Torneos','outline')+'</div></header><section>'+({
+ a:'<img alt="" class="mc left" src="'+pic('left')+'"><img alt="" class="mc right" src="'+pic('right')+'"><span class="tag">Freestyle en vivo</span><h1>Tu turno.<br><span>Tu arena.</span></h1><p>Crea una batalla o entra a la sala.</p>'+actions(),
+ b:'<small>Centro de competición</small><h1>¿Qué vamos a <em>jugar?</em></h1><div class="cards">'+tiles.map(([key,name,subtitle,path],i)=>button(key,'<strong>0'+(i+1)+' ↗</strong><svg aria-hidden="true" viewBox="0 0 100 100"><path fill="currentColor" d="'+path+'"/></svg><div><b>'+name+'</b><span>'+subtitle+'</span></div>')).join('')+'</div><div class="note"><div><small>Ejemplo · Última sala</small><br>Copa Distrito · Semifinales</div>'+button('resume','Retomar →','outline')+'</div>',
+ c:'<div><small>Vol. 01 &nbsp; / &nbsp; Freestyle Arena</small><h1>La calle<br>tiene <em>voz.</em></h1><p>Arma el cruce, reúne al jurado y lleva tu evento al escenario.</p>'+actions()+'</div><div class="poster"><img alt="" src="'+pic('left')+'"><strong>MICRÓFONO ABIERTO</strong></div>'
+ })[v]+'</section>'
+}
+const field=(label,html)=>'<label>'+label+html+'</label>'
+function openFlow(key){
+ const name=field('Tu alias','<input name="alias" required maxlength="24" pattern=".*[^ ].*" placeholder="Ej. Luna">')
+ const choice=(label,values)=>field(label,'<select name="mode">'+values.map(v=>'<option>'+v+'</option>').join('')+'</select>')
+ const [title,content,submit]={
+ duel:['Nueva batalla 1vs1',name+choice('Formato',['4×4 · 3 entradas por MC','Temática · 2 entradas por MC','Libre · 60 segundos']),'Crear sala de prueba'],
+ cup:['Nuevo torneo',field('Nombre del torneo','<input required name="alias" maxlength="40" pattern=".*[^ ].*" placeholder="Copa Distrito">')+choice('Plantilla',['Rápido · 4 MC','Plaza · 8 MC','Competitivo · 8 MC','Gran evento · 16 MC']),'Revisar torneo'],
+ join:['Unirme a una sala','<p>Usa el código de ejemplo <b>ARENA123</b>.</p>'+field('Código','<input name="code" required maxlength="8" autocomplete="off">')+name,'Entrar'],
+ resume:['Copa Distrito','<p>Semifinal 1 · Norte vs. Delta</p><p>Jurado listo · 3 de 3<br>Voto secreto · Anuncio manual</p>'+button('cup','Probar otro torneo')],
+ help:['Cómo jugar','<p>Organiza un 1vs1 o un torneo. Comparte el código de sala con tu grupo. El host dirige los turnos y el jurado vota.</p><p>En esta maqueta puedes probar los formularios con datos ficticios. No se crean salas reales.</p>'+button('duel','Probar un 1vs1')]
+ }[key]
+ $('#body').innerHTML='<h2 id="title">'+title+'</h2>'+(submit?'<form><p>Vista previa con datos de ejemplo</p>'+content+'<div role="alert"></div><button class="go">'+submit+'</button></form>':content)
+ if(!modal.open)modal.showModal()
+ if($('form'))$('form').onsubmit=e=>{
+ e.preventDefault()
+ const data=new FormData(e.target)
+ if(key==='join'&&data.get('code').toUpperCase()!=='ARENA123'){$('[role=alert]').textContent='Código de prueba incorrecto. Escribe ARENA123.';return}
+ $('#body').innerHTML='<h2 id="title">'+(key==='cup'?'Resumen del torneo':'Sala de prueba')+'</h2><p id="details"></p><p>'+(key==='cup'?'Siguiente paso · Inscribir a los MC.':'Código ARENA123 · Esperando participantes.')+'</p>'+button('done','Volver a la portada','go')
+ $('#details').textContent=[data.get('alias'),data.get('mode')].filter(Boolean).join(' · ')
+ $('[data-act=done]').focus()
+ }
+}
+document.onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.v)location.hash=b.dataset.v
+ if(b.dataset.act==='done'||b.id==='close')modal.close()
+ else if(b.dataset.act)openFlow(b.dataset.act)
+}
+$('#expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>$('#expand').textContent=document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa'
+window.onhashchange=render
+render()
+</script></html>

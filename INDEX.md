@@ -1,5 +1,7 @@
 # Índice del proyecto — Freestyle Arena
 
+[Comparador interactivo de tres portadas](docs/producto/propuestas/portadas-arena.html) · Propuesta visual con datos simulados.
+
 [Auditoría visual de UX, estilo, navegación y móvil](docs/producto/AUDITORIA-VISUAL-2026-12-22.md) · Revisión aislada del producto.
 
 [Contexto para agentes](docs/agentes/CONTEXTO.md) · [Estado actual](docs/agentes/ESTADO-ACTUAL.md) · [Prompt M04](docs/agentes/misiones/M04-PROMPT.md) · [Plantilla reutilizable](docs/agentes/misiones/PLANTILLA.md)
