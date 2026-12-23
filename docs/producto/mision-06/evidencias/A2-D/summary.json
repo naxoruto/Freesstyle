@@ -1,0 +1,54 @@
+{
+  "id": "A2-D",
+  "caseId": "A2",
+  "runId": "m06-a2-d-001",
+  "profile": "D",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "productSha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "productDocSha": "d8abd2d2d10cff2c19185486b41ce6797b10aa76",
+  "scriptSha": "b9ae05aca542d0828d0cbb23f03671e2fc517c25",
+  "rolesConcurrentes": "11 roles/contextos: organizador, host, Alba, Bruno, Cata, Dante, Eva, Diego en espera, espectador, proyección y streaming",
+  "maxContextosSimultaneos": 11,
+  "precondicion": "Torneo de 8 MC; C1 en preparación con los cinco jueces listos; Alba se sustituye por Diego en C1; el público y las dos salidas están abiertos.",
+  "pasos": "Diego entra desde la invitación del cruce, elige método y confirma preparación; se comprueba una sola plaza; Alba intenta recuperar su sesión anterior en C1 y debe fallar; se juega el torneo completo hasta la final con mesa de titulares y se revisa la privacidad del público.",
+  "esperado": "Diego ocupa una sola plaza y confirma su método; la sesión anterior de Alba no recupera C1; la final vuelve a Alba/Bruno/Cata/Dante/Eva; el público no recibe notas, votos ni enlaces privados; un único resultado por cruce y un único campeón.",
+  "observado": "Diego entró desde la invitación del cruce, eligió Puntaje acumulado y confirmó preparación: cinco asientos únicos en PostgreSQL y un solo Diego. Alba, desde su enlace personal, ya no tenía botón «Juzgar como Alba» en C1; al navegar a la sala con su sesión anterior el rechazo visible fue «El servidor no respondió a tiempo. Verifica tu conexión.» y la mesa siguió Diego/Bruno/Cata/Dante/Eva. El público no vio notas, votos, vista previa, controles ni enlaces privados (0 hallazgos de privacidad, 0 enlaces privados en su DOM, 0 planillas en su WebSocket). C1 se cerró con Diego y A ganó 5–0. Tras el resto de cuartos, las semifinales usaron Alba/Bruno/Cata (voto libre) y la final volvió a la mesa de titulares Alba,Bruno,Cata,Dante,Eva; A fue campeón único. Siete salas, un resultado oficial por cruce.",
+  "duracionMs": 225229,
+  "estado": "PASA",
+  "defecto": "—",
+  "subchecks": [
+    {
+      "name": "configuracion-creada",
+      "ok": true,
+      "detail": "torneo=dkqd07mf, tipo=single_elimination, 8 MC, 2 entradas por MC, voto secreto, anuncio manual, mesa base Alba,Bruno,Cata,Dante,Eva"
+    },
+    {
+      "name": "enlaces-personales",
+      "ok": true,
+      "detail": "5 enlaces privados en memoria"
+    },
+    {
+      "name": "alba-no-recupera-C1",
+      "ok": true,
+      "detail": "Alba sin botón en C1 y, al navegar a la sala con su sesión anterior, rechazo visible: «El servidor no respondió a tiempo. Verifica tu conexión.»"
+    },
+    {
+      "name": "publico-sin-privados",
+      "ok": true,
+      "detail": "público y salidas sin notas, votos, vista previa, enlaces privados ni controles; C1 con 5 votos y 1 resultado oficial"
+    },
+    {
+      "name": "final-titulares",
+      "ok": true,
+      "detail": "final con mesa Alba,Bruno,Cata,Dante,Eva; campeón A; 7 salas y un resultado oficial por cruce"
+    }
+  ],
+  "defectosDetalle": [],
+  "privacyViolations": [],
+  "screenPrivacyErrors": [],
+  "outputErrors": {
+    "projection": [],
+    "streaming": []
+  }
+}

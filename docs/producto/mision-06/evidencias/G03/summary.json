@@ -1,0 +1,35 @@
+{
+  "id": "G03",
+  "runId": "m06-g3-mobile-001",
+  "profile": "G",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "estado": "PASA",
+  "duracionMs": 443356,
+  "rolesConcurrentes": "Chromium Playwright con emulación móvil (organizador 390×844, Alba 360×800, Diego 412×915, isMobile y táctil) y contextos aislados",
+  "precondicion": "Producto 561e647 sobre web propia 4606 y API propia 4706 con PostgreSQL descartable 127.0.0.1:55466/freestyle_qa06; guion M04 reutilizado con run-id nuevos.",
+  "pasos": "node scripts/qa-m06/m04-contingencias.cjs --profile M --case C07 --run-id m06-g3-c07-m --web http://127.0.0.1:4606 --api http://127.0.0.1:4706 --evidence-dir .turbo/m06-evidence/m05/m06-g3-c07-m; luego C08 y C12 con run-ids m06-g3-c08-m y m06-g3-c12-m.",
+  "esperado": "C07: cancelar repetición conserva votos y planillas; confirmar devuelve a preparación 0/3 sin datos previos. C08: el voto confirmado sobrevive a la desconexión y bloquea la sustitución; anuncio con ausente único. C12: las tres solicitudes desactualizadas se rechazan sin pérdida de votos.",
+  "observado": "C07 móvil (repetición limpia): Cancelar la repetición dejó intactos revisión, estado 2/3, votos y planillas de Bruno y Cata. Confirmar «Fallo del dispositivo» generó el enlace privado de Diego y devolvió la sala a preparación: 0/3, ronda 0, sin resultados, notas, votos, marcador, réplica ni temporizador anterior. Bruno y Cata quedaron con planillas libres vacías y sin preparación; Diego entró sin notas, voto ni diseño heredados. Los tres confirmaron preparación y el nuevo intento se jugó completo con A ganador 3–0. C08 móvil (voto confirmado protegido): Parte A: Alba confirmó D y se desconectó con Cata aún sin votar; el panel conservó su voto (2/3 durante 2 sondeos), mostró «Voto confirmado y conservado» y no ofreció «Gestionar ausencia» ni botón de sustitución. Cata completó 3/3, el host anunció con Alba ausente y D ganó 2–1; quedaron 3 votos y 1 resultado oficial. Parte B (semifinal E–G): Alba fue la última votante, se desconectó inmediatamente tras 3/3 y antes del anuncio; el panel mostró 2 sondeos en estado «Anuncio pendiente» con los tres votos y Alba offline, sin ganador público ni en cuadro. El host mantuvo la vista previa de E, anunció una vez y E ganó 2–1; 3 votos y 1 resultado oficial. C12 móvil (sustitución tras reconexión): Se abrió el diálogo nativo de sustitución con repetición, se recuperó al titular en su misma sesión desde otra pestaña antes de aceptar y se afrontó la solicitud obsoleta. Los tres órdenes observados fueron: (1) reconexión → voto → solicitud obsoleta rechazada, con voto de Alba conservado; (2) reconexión → solicitud obsoleta rechazada → voto, rechazada la plaza recuperada y luego confirmado Bruno; (3) reconexión → solicitud y voto en paralelo (respuesta de solicitud en 201 ms; ambos exitosos solo para el voto y la solicitud rechazada 409). Las tres solicitudes obsoletas devolvieron «La plaza cambió o ya votó. Actualiza la mesa.»; no hubo incidente de organización/sustitución, la mesa siguió Alba/Bruno/Cata/Dante/Eva, los votos llegaron a 3 sin pérdida y recién entonces Dante y Eva completaron 5/5: A ganó 3–2 con un único resultado oficial.",
+  "defecto": "—",
+  "subruns": [
+    {
+      "runId": "m06-g3-c07-m",
+      "estado": "PASA",
+      "duracionMs": 182705,
+      "evidencia": ".turbo/m06-evidence/m05/m06-g3-c07-m/summary.json"
+    },
+    {
+      "runId": "m06-g3-c08-m",
+      "estado": "PASA",
+      "duracionMs": 201562,
+      "evidencia": ".turbo/m06-evidence/m05/m06-g3-c08-m/summary.json"
+    },
+    {
+      "runId": "m06-g3-c12-m",
+      "estado": "PASA",
+      "duracionMs": 59089,
+      "evidencia": ".turbo/m06-evidence/m05/m06-g3-c12-m/summary.json"
+    }
+  ]
+}

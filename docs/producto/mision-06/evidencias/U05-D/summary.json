@@ -1,0 +1,24 @@
+{
+  "id": "U05-D",
+  "caseId": "U05",
+  "runId": "m06-u05-d-003",
+  "profile": "D",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "productSha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "scriptSha": "9f0823d1b6f636452616870c04480a93d02b55ea",
+  "rolesConcurrentes": "Chromium Playwright con viewport de escritorio 1440×900 y contextos auxiliares aislados",
+  "esperado": "Tres jueces con métodos mixtos; empate sin mayoría, vista previa confidencial, anuncio manual, réplica y cierre.",
+  "observado": "Sala lmluhj6z: Alba (FMS), Bruno (Rondas ganadas) y Cata (Voto libre) votaron métodos mixtos; el primer cierre quedó 1–1–1 y la vista previa «Réplica» solo estuvo en el organizador, mientras jueces y público no recibieron planillas/vista previa. El anuncio manual produjo el empate, «Preparar réplica» abrió una réplica de voto libre con planillas limpias; los tres votaron por MC Sur, se anunció manualmente y la batalla terminó con 2 actas (empate y ganadora) y 0 hallazgos de privacidad.",
+  "duracionMs": 34104,
+  "estado": "PASA",
+  "defecto": "—",
+  "subchecks": [],
+  "defectosDetalle": [],
+  "privacyViolations": 0,
+  "screenPrivacyErrors": 0,
+  "outputErrors": {
+    "projection": [],
+    "streaming": []
+  }
+}

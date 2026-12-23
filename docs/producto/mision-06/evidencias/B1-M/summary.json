@@ -1,0 +1,49 @@
+{
+  "id": "B1-M",
+  "caseId": "B1",
+  "runId": "m06-b1-m-001",
+  "profile": "M",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "productSha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "productDocSha": "d8abd2d2d10cff2c19185486b41ce6797b10aa76",
+  "scriptSha": "b9ae05aca542d0828d0cbb23f03671e2fc517c25",
+  "rolesConcurrentes": "11 roles/contextos: organizador, host, Alba, Bruno, Cata, Dante, Eva, Diego en espera, espectador, proyección y streaming",
+  "maxContextosSimultaneos": 11,
+  "precondicion": "C1 en preparación con cinco jueces; Alba se sustituye por Diego y se reinicia la API propia conservando PostgreSQL; Diego aún no entró.",
+  "pasos": "Confirmar sustitución, registrar PID anterior, reiniciar la API, recargar el panel original, reconectar roles con sus sesiones, entrar Diego con su enlace y pulsar «Abrir sala» del monitor del panel; verificar respuesta 200, rol admin efectivo y estado inicial; iniciar y cerrar desde cero.",
+  "esperado": "PID nuevo; mesa sustituta e historial persisten; «Abrir sala» del panel responde 200 y deja al organizador como admin efectivo en lobby desde ronda 0; sin URL directa ni historial; el cruce se juega desde cero con cinco votos y un resultado oficial.",
+  "observado": "Sustitución Alba→Diego confirmada en preparación y API reiniciada de verdad (PID 167760 → 166396) conservando PostgreSQL. El panel recargado mostró a Diego sin entrar y el historial fechado de la sustitución; host, Bruno, Cata, Dante, Eva y espectador reconectaron con sus sesiones (métodos y preparación intactos, planillas limpias) y Diego entró con su enlace nuevo y FMS. Al pulsar «Abrir sala» del monitor del panel, la petición de acceso respondió HTTP 200, el organizador entró a la sala con rol admin efectivo y estado lobby en ronda 0, sin resultados, votos ni vista previa. Se inició desde cero, se jugaron las dos rondas, A ganó con cinco votos y quedaron 5 votos y 1 resultado oficial. No se usó URL directa, historial ni reingreso manual.",
+  "duracionMs": 59104,
+  "estado": "PASA",
+  "defecto": "—",
+  "subchecks": [
+    {
+      "name": "configuracion-creada",
+      "ok": true,
+      "detail": "torneo=jlpb89b5, tipo=single_elimination, 8 MC, 2 entradas por MC, voto secreto, anuncio manual, mesa base Alba,Bruno,Cata,Dante,Eva"
+    },
+    {
+      "name": "enlaces-personales",
+      "ok": true,
+      "detail": "5 enlaces privados en memoria"
+    },
+    {
+      "name": "emulacion-movil",
+      "ok": true,
+      "detail": "Chrome real con emulación: organizador 390×844, Alba 360×800, Diego 412×915; isMobile y hasTouch activos; auditoría y rotación sin desbordamiento"
+    },
+    {
+      "name": "abrir-sala-monitor-200-admin",
+      "ok": true,
+      "detail": "HTTP 200; Host con rol admin; lobby ronda 0, sin resultados ni votos; PID 167760 → 166396"
+    }
+  ],
+  "defectosDetalle": [],
+  "privacyViolations": [],
+  "screenPrivacyErrors": [],
+  "outputErrors": {
+    "projection": [],
+    "streaming": []
+  }
+}

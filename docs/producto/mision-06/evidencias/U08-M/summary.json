@@ -1,0 +1,24 @@
+{
+  "id": "U08-M",
+  "caseId": "U08",
+  "runId": "m06-u08-m-001",
+  "profile": "M",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "productSha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "scriptSha": "9f0823d1b6f636452616870c04480a93d02b55ea",
+  "rolesConcurrentes": "Chromium Playwright con viewport móvil 390×844, contexto principal táctil emulado; contextos auxiliares aislados",
+  "esperado": "Foco visible, nombres accesibles, zoom/reflujo, toque y ausencia de desbordes a 320 y 390 px.",
+  "observado": "Portada auditada en portada-inicial=390px(overflow 0), 390-menu-abierto=390px(overflow 0), 390-torneos=390px(overflow 0), 320-portada=320px(overflow 0), 320-menu-abierto=320px(overflow 0), 390-restaurado=390px(overflow 0). 10 paradas Tab con nombre e indicador visible, 0 controles sin nombre accesible, zoom táctil/visual 2× verificado, toque real en menú/Torneos/Volver, 0 desbordes y 0 controles fuera de pantalla. Recomendación de usabilidad táctil: 5 controles menores de 24px (no bloqueo funcional). Recomendación visual: 35 controles menores de 44px (registrados, no bloqueo).",
+  "duracionMs": 5193,
+  "estado": "PASA",
+  "defecto": "—",
+  "subchecks": [],
+  "defectosDetalle": [],
+  "privacyViolations": 0,
+  "screenPrivacyErrors": 0,
+  "outputErrors": {
+    "projection": [],
+    "streaming": []
+  }
+}

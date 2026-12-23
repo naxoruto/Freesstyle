@@ -1,0 +1,24 @@
+{
+  "id": "U06-D",
+  "caseId": "U06",
+  "runId": "m06-u06-d-001",
+  "profile": "D",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "productSha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "scriptSha": "9f0823d1b6f636452616870c04480a93d02b55ea",
+  "rolesConcurrentes": "Chromium Playwright con viewport de escritorio 1440×900 y contextos auxiliares aislados",
+  "esperado": "Crear torneo desde plantilla, añadir excepción de fase y comprobar el resumen persistente.",
+  "observado": "Torneo 63haf4y3 creado desde la plantilla «Plaza»: 8 participantes, 2 rondas base y mesa Alba/Bruno/Cata. La excepción «Final · Alba, Bruno, Diego · Voto libre» quedó guardada, visible y persistente tras recargar, con las reglas base intactas.",
+  "duracionMs": 6927,
+  "estado": "PASA",
+  "defecto": "—",
+  "subchecks": [],
+  "defectosDetalle": [],
+  "privacyViolations": 0,
+  "screenPrivacyErrors": 0,
+  "outputErrors": {
+    "projection": [],
+    "streaming": []
+  }
+}

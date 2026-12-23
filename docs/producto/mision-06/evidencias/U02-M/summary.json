@@ -1,0 +1,24 @@
+{
+  "id": "U02-M",
+  "caseId": "U02",
+  "runId": "m06-u02-m-001",
+  "profile": "M",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "productSha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "scriptSha": "9f0823d1b6f636452616870c04480a93d02b55ea",
+  "rolesConcurrentes": "Chromium Playwright con viewport móvil 390×844, contexto principal táctil emulado; contextos auxiliares aislados",
+  "esperado": "Crear sala 1vs1 desde la portada; lobby con código de acceso y participante creador.",
+  "observado": "Sala 1vs1 fla5khkm creada desde portada; lobby «Cartel de batalla» con código de acceso visible y coincidente; «MC Norte» figura como organizador en espera de completar el cartel 0/2.",
+  "duracionMs": 5279,
+  "estado": "PASA",
+  "defecto": "—",
+  "subchecks": [],
+  "defectosDetalle": [],
+  "privacyViolations": 0,
+  "screenPrivacyErrors": 0,
+  "outputErrors": {
+    "projection": [],
+    "streaming": []
+  }
+}

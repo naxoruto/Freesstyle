@@ -1,0 +1,24 @@
+{
+  "id": "U03-M",
+  "caseId": "U03",
+  "runId": "m06-u03-m-001",
+  "profile": "M",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "productSha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "scriptSha": "9f0823d1b6f636452616870c04480a93d02b55ea",
+  "rolesConcurrentes": "Chromium Playwright con viewport móvil 390×844, contexto principal táctil emulado; contextos auxiliares aislados",
+  "esperado": "Unirse desde otra sesión con código; error visible ante código inválido y recuperación con el código correcto.",
+  "observado": "Segunda sesión independiente abrió «Unirse a batalla», recibió «No se pudo entrar a la sala Batalla no encontrada Reintentar Inicio» con código inválido y, tras volver a la portada, entró con el código 8rxf9nud; quedó en el lobby como «En espera» y el organizador vio a MC Sur en personas y roles.",
+  "duracionMs": 7632,
+  "estado": "PASA",
+  "defecto": "—",
+  "subchecks": [],
+  "defectosDetalle": [],
+  "privacyViolations": 0,
+  "screenPrivacyErrors": 0,
+  "outputErrors": {
+    "projection": [],
+    "streaming": []
+  }
+}

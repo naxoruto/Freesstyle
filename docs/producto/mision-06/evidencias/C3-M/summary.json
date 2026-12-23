@@ -1,0 +1,54 @@
+{
+  "id": "C3-M",
+  "caseId": "C3",
+  "runId": "m06-c3-m-001",
+  "profile": "M",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "productSha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "productDocSha": "d8abd2d2d10cff2c19185486b41ce6797b10aa76",
+  "scriptSha": "b9ae05aca542d0828d0cbb23f03671e2fc517c25",
+  "rolesConcurrentes": "11 roles/contextos: organizador, host, Alba, Bruno, Cata, Dante, Eva, Diego en espera, espectador, proyección y streaming",
+  "maxContextosSimultaneos": 11,
+  "precondicion": "Torneo de 8 MC con tercer puesto configurado y mesa base de cinco; semifinal con Alba/Bruno/Cata en voto libre.",
+  "pasos": "Jugar cuartos y semifinales; cerrar la final y comprobar que el tercer puesto queda habilitado con los perdedores de semifinales; jugarlo, anunciarlo y recargar para verificar que ambos resultados persisten.",
+  "esperado": "El cierre de la final no impide jugar el tercer puesto; ambos resultados (campeón y tercero) sobreviven a la recarga y el torneo queda finalizado.",
+  "observado": "Con el tercer puesto configurado se jugaron cuartos, semifinales y final: A fue campeón y el torneo permaneció en curso porque el tercer puesto aún no tenía ganador. Al cerrar la final se habilitó el tercer puesto dl5ic6m3 con los perdedores de semifinales (D–G), sin aviso de fase bloqueada y con «Abrir sala» en tarjeta y monitor. D ganó el tercer puesto 5–0 con la mesa base; quedó un resultado oficial y cinco votos. Tras recargar, persistieron el campeón A y el tercero D, ambas tarjetas mostraron «Ganador registrado» y el torneo figuró finalizado.",
+  "duracionMs": 221216,
+  "estado": "PASA",
+  "defecto": "—",
+  "subchecks": [
+    {
+      "name": "configuracion-creada",
+      "ok": true,
+      "detail": "torneo=jpaa9nk6, tipo=with_third_place, 8 MC, 2 entradas por MC, voto secreto, anuncio manual, mesa base Alba,Bruno,Cata,Dante,Eva"
+    },
+    {
+      "name": "enlaces-personales",
+      "ok": true,
+      "detail": "5 enlaces privados en memoria"
+    },
+    {
+      "name": "emulacion-movil",
+      "ok": true,
+      "detail": "Chrome real con emulación: organizador 390×844, Alba 360×800, Diego 412×915; isMobile y hasTouch activos; auditoría y rotación sin desbordamiento"
+    },
+    {
+      "name": "tercer-puesto-habilitado-tras-final",
+      "ok": true,
+      "detail": "tras cerrar la final el torneo siguió en curso y el tercer puesto dl5ic6m3 quedó con D–G y Abrir sala disponible"
+    },
+    {
+      "name": "ambos-resultados-persisten",
+      "ok": true,
+      "detail": "tras recargar: campeón A, tercero D, ambas tarjetas con «Ganador registrado», torneo finalizado"
+    }
+  ],
+  "defectosDetalle": [],
+  "privacyViolations": [],
+  "screenPrivacyErrors": [],
+  "outputErrors": {
+    "projection": [],
+    "streaming": []
+  }
+}

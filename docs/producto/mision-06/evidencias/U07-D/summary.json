@@ -1,0 +1,35 @@
+{
+  "id": "U07-D",
+  "caseId": "U07",
+  "runId": "m06-u07-d-001",
+  "profile": "D",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "productSha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "scriptSha": "9f0823d1b6f636452616870c04480a93d02b55ea",
+  "rolesConcurrentes": "Chromium Playwright con viewport de escritorio 1440×900 y contextos auxiliares aislados",
+  "esperado": "Abrir panel del organizador y pantalla pública; mismo torneo/fase y cero datos privados en salidas.",
+  "observado": "Panel del organizador abierto con el torneo 6we3gq46 y Cuartos de final; proyección y streaming mostraron la misma fase en 2 lecturas públicas, sin controles interactivos ni claves/valores privados (0 errores de privacidad, 0 errores HTTP/consola). Proyección opaca y streaming transparente.",
+  "duracionMs": 10131,
+  "estado": "PASA",
+  "defecto": "—",
+  "subchecks": [
+    {
+      "name": "configuracion-creada",
+      "ok": true,
+      "detail": "torneo=6we3gq46, 8 MC, reglas por entradas y mesa base persistidas"
+    },
+    {
+      "name": "enlaces-personales",
+      "ok": true,
+      "detail": "5 enlaces privados en memoria"
+    }
+  ],
+  "defectosDetalle": [],
+  "privacyViolations": 0,
+  "screenPrivacyErrors": 0,
+  "outputErrors": {
+    "projection": [],
+    "streaming": []
+  }
+}

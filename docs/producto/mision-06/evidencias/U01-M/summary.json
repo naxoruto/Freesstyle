@@ -1,0 +1,24 @@
+{
+  "id": "U01-M",
+  "caseId": "U01",
+  "runId": "m06-u01-m-001",
+  "profile": "M",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "productSha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "scriptSha": "9f0823d1b6f636452616870c04480a93d02b55ea",
+  "rolesConcurrentes": "Chromium Playwright con viewport móvil 390×844, contexto principal táctil emulado; contextos auxiliares aislados",
+  "esperado": "Portada renderizada; navegación a Torneos y regreso visible a la portada.",
+  "observado": "Portada «TU TURNO. TU ARENA.» y CTAs visibles. Navegación visible a Torneos (y regreso), enlace «Volver al inicio» regresó a la portada con el titular intacto.",
+  "duracionMs": 4241,
+  "estado": "PASA",
+  "defecto": "—",
+  "subchecks": [],
+  "defectosDetalle": [],
+  "privacyViolations": 0,
+  "screenPrivacyErrors": 0,
+  "outputErrors": {
+    "projection": [],
+    "streaming": []
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "C2-M",
+  "caseId": "C2",
+  "runId": "m06-c2-m-001",
+  "profile": "M",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "productSha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "productDocSha": "d8abd2d2d10cff2c19185486b41ce6797b10aa76",
+  "scriptSha": "b9ae05aca542d0828d0cbb23f03671e2fc517c25",
+  "rolesConcurrentes": "11 roles/contextos: organizador, host, Alba, Bruno, Cata, Dante, Eva, Diego en espera, espectador, proyección y streaming",
+  "maxContextosSimultaneos": 11,
+  "precondicion": "Torneo de 8 MC con tres cuartos cerrados y el cuarto restante operativo.",
+  "pasos": "Cerrar el cuarto restante; comprobar que se habilitan ambas semifinales; jugar la primera, anunciar, recargar y verificar ganador persistente y avance único; terminar semifinal 2 y final hasta campeón sin duplicados.",
+  "esperado": "Al cerrar el cuarto cuarto se crean ambas semifinales; la primera se juega, se anuncia y persiste tras recargar con avance único a la final; el torneo termina con campeón único, siete salas y un resultado oficial por cruce.",
+  "observado": "Con tres cuartos cerrados la semifinal A–D aún no tenía sala; al cerrar el cuarto restante (G ganó) se habilitaron ambas semifinales (A–D y E–G). La primera semifinal se jugó con Alba/Bruno/Cata y voto libre: A ganó, se anunció y PostgreSQL dejó 3 votos y 1 resultado oficial. Tras recargar el panel, A seguía como ganador, ocupaba una sola plaza de la final y la final aún no tenía sala. Se jugó la segunda semifinal (E) y la final A–E con la mesa de titulares: A fue campeón único. Siete salas, un resultado oficial por cruce, sin duplicados.",
+  "duracionMs": 202010,
+  "estado": "PASA",
+  "defecto": "—",
+  "subchecks": [
+    {
+      "name": "configuracion-creada",
+      "ok": true,
+      "detail": "torneo=wsk5cowr, tipo=single_elimination, 8 MC, 2 entradas por MC, voto secreto, anuncio manual, mesa base Alba,Bruno,Cata,Dante,Eva"
+    },
+    {
+      "name": "enlaces-personales",
+      "ok": true,
+      "detail": "5 enlaces privados en memoria"
+    },
+    {
+      "name": "emulacion-movil",
+      "ok": true,
+      "detail": "Chrome real con emulación: organizador 390×844, Alba 360×800, Diego 412×915; isMobile y hasTouch activos; auditoría y rotación sin desbordamiento"
+    },
+    {
+      "name": "ambas-semis-habilitadas",
+      "ok": true,
+      "detail": "salas qhbtl1ms y pmn7jeut creadas al cerrar el cuarto cuarto"
+    },
+    {
+      "name": "ganador-persistente-avance-unico",
+      "ok": true,
+      "detail": "semifinal 0: A ganó 3 votos/1 resultado; tras recargar sigue el ganador y A ocupa una sola plaza de la final"
+    }
+  ],
+  "defectosDetalle": [],
+  "privacyViolations": [],
+  "screenPrivacyErrors": [],
+  "outputErrors": {
+    "projection": [],
+    "streaming": []
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "U04-M",
+  "caseId": "U04",
+  "runId": "m06-u04-m-001",
+  "profile": "M",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "productSha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "scriptSha": "9f0823d1b6f636452616870c04480a93d02b55ea",
+  "rolesConcurrentes": "Chromium Playwright con viewport móvil 390×844, contexto principal táctil emulado; contextos auxiliares aislados",
+  "esperado": "Configurar dos rondas con formatos/entradas distintos; persistencia del plan tras recargar la sala.",
+  "observado": "Sala 42oymljy con R1 «Libre · 4×4 · 3 por MC» y R2 «Concepto · 12×12 · 2 por MC · 30 s»; el lobby «Rondas personalizadas» y el estado coincidieron antes y después de recargar.",
+  "duracionMs": 5502,
+  "estado": "PASA",
+  "defecto": "—",
+  "subchecks": [],
+  "defectosDetalle": [],
+  "privacyViolations": 0,
+  "screenPrivacyErrors": 0,
+  "outputErrors": {
+    "projection": [],
+    "streaming": []
+  }
+}

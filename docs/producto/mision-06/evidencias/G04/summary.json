@@ -1,0 +1,29 @@
+{
+  "id": "G04",
+  "runId": "m06-g4-recovery-001",
+  "profile": "G",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "estado": "PASA",
+  "duracionMs": 373766,
+  "rolesConcurrentes": "Chromium Playwright con emulación móvil y contextos aislados; API propia reiniciada en 4706 conservando PostgreSQL descartable",
+  "precondicion": "Producto 561e647 sobre web propia 4606 y PostgreSQL descartable 127.0.0.1:55466/freestyle_qa06; el guion levanta y reinicia su propia API en 4706 con PIDs distintos.",
+  "pasos": "node scripts/qa-m06/m04-contingencias.cjs --profile M --case R01 --run-id m06-g4-r01-m --web http://127.0.0.1:4606 --api http://127.0.0.1:4706 --evidence-dir .turbo/m06-evidence/m05/m06-g4-r01-m; luego R03 con run-id m06-g4-r03-m.",
+  "esperado": "R01: PID nuevo; 2/3 y ausencia sobreviven; Alba vuelve con su sesión y vota; anuncio único 2–1. R03: PID nuevo; 3/3 y privacidad sobreviven; solo el host ve vista previa; salidas revocadas y regeneradas; anuncio único 3–0.",
+  "observado": "R01 con reinicio real (2/3 y ausente): API reiniciada de verdad en 4706: PID 167508 → 86920. Antes del reinicio había 2/3 con Bruno A, Cata D y Alba ausente; PostgreSQL conservaba 2 votos y 0 resultados. Tras el reinicio el panel mostró la sala en pausa, host/jueces/espectador reconectaron con sus sesiones y Alba volvió desde su misma sesión persistida. La reanudación mantuvo 2/3; Alba confirmó A, el host anunció una vez y A ganó 2–1. El estado final registró 3 votos y un resultado oficial, sin duplicados. R03 con reinicio real (3/3 antes del anuncio): Tras sustituir a Alba y jugar el nuevo intento con Diego/Bruno/Cata, los tres confirmaron A (3/3) antes del anuncio. La API se reinició realmente (PID 164804 → 147332): los enlaces de emisión anteriores respondieron 403 y mostraron «Emisión cerrada», y se generaron otros desde la interfaz. Los tres votos sobrevivieron en PostgreSQL; al reanudar, solo el host conectado vio «Veredicto confidencial · A» y la vista previa A, mientras Bruno, Cata, Diego, el espectador y ambas salidas nuevas (esperando anuncio, 3/3) no recibieron ganador ni vista previa. El host anunció una vez: A ganó 3–0, quedó un único resultado oficial y A clasificó a la final sin duplicados.",
+  "defecto": "—",
+  "subruns": [
+    {
+      "runId": "m06-g4-r01-m",
+      "estado": "PASA",
+      "duracionMs": 180246,
+      "evidencia": ".turbo/m06-evidence/m05/m06-g4-r01-m/summary.json"
+    },
+    {
+      "runId": "m06-g4-r03-m",
+      "estado": "PASA",
+      "duracionMs": 193520,
+      "evidencia": ".turbo/m06-evidence/m05/m06-g4-r03-m/summary.json"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "A1-M",
+  "caseId": "A1",
+  "runId": "m06-a1-m-001",
+  "profile": "M",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "productSha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "productDocSha": "d8abd2d2d10cff2c19185486b41ce6797b10aa76",
+  "scriptSha": "b9ae05aca542d0828d0cbb23f03671e2fc517c25",
+  "rolesConcurrentes": "11 roles/contextos: organizador, host, Alba, Bruno, Cata, Dante, Eva, Diego en espera, espectador, proyección y streaming",
+  "maxContextosSimultaneos": 11,
+  "precondicion": "Torneo de 8 MC con mesa base de cinco; C1 en preparación con los cinco jueces listos; Alba con su vista del torneo ya abierta.",
+  "pasos": "Sustituir a Alba por Diego en C1 desde el panel; en la vista ya abierta de Alba recuperar foco y esperar el refresco; reabrir su enlace personal y esperar dos ciclos de actualización de my-rooms; comprobar tarjetas de C1 y C2.",
+  "esperado": "Solo en C1 falta «Juzgar como Alba»; C2 (y los demás cruces propios) sigue disponible; la vista ya abierta se actualiza al recuperar foco sin recargar.",
+  "observado": "Sustitución de Alba por Diego confirmada en C1 con el enlace nuevo emitido; el host vio la mesa Diego/Bruno/Cata/Dante/Eva sin Alba. La vista del torneo que Alba ya tenía abierta se actualizó al recuperar foco (focus-event, 2658 ms): my-rooms excluyó C1 e incluyó C2 y el botón «Juzgar como Alba» desapareció solo de C1. Al reabrir su enlace personal y esperar dos ciclos de my-rooms (2 respuestas 200), C1 quedó con 0 botones y C2 con 1; C3 y C4 también conservaron acceso. 2 sondeos del panel registraron a Alba sin conexión y aún en la mesa antes de la sustitución.",
+  "duracionMs": 31478,
+  "estado": "PASA",
+  "defecto": "—",
+  "subchecks": [
+    {
+      "name": "configuracion-creada",
+      "ok": true,
+      "detail": "torneo=edlosiyr, tipo=single_elimination, 8 MC, 2 entradas por MC, voto secreto, anuncio manual, mesa base Alba,Bruno,Cata,Dante,Eva"
+    },
+    {
+      "name": "enlaces-personales",
+      "ok": true,
+      "detail": "5 enlaces privados en memoria"
+    },
+    {
+      "name": "emulacion-movil",
+      "ok": true,
+      "detail": "Chrome real con emulación: organizador 390×844, Alba 360×800, Diego 412×915; isMobile y hasTouch activos; auditoría y rotación sin desbordamiento"
+    },
+    {
+      "name": "vista-abierta-foco",
+      "ok": true,
+      "detail": "la vista abierta de Alba consultó my-rooms 2658 ms después de recuperar foco (focus-event); C1 quedó sin botón y C2 lo mantuvo"
+    }
+  ],
+  "defectosDetalle": [],
+  "privacyViolations": [],
+  "screenPrivacyErrors": [],
+  "outputErrors": {
+    "projection": [],
+    "streaming": []
+  }
+}

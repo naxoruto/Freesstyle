@@ -1,0 +1,24 @@
+{
+  "id": "U08-D",
+  "caseId": "U08",
+  "runId": "m06-u08-d-001",
+  "profile": "D",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "productSha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "scriptSha": "9f0823d1b6f636452616870c04480a93d02b55ea",
+  "rolesConcurrentes": "Chromium Playwright con viewport de escritorio 1440×900 y contextos auxiliares aislados",
+  "esperado": "Foco visible, nombres accesibles, zoom/reflujo, toque y ausencia de desbordes a 320 y 390 px.",
+  "observado": "Portada auditada en portada-inicial=1440px(overflow -4), zoom-200-720=720px(overflow -4), reflujo-390=390px(overflow -4), reflujo-320=320px(overflow -4). 10 paradas Tab con nombre e indicador visible, 0 controles sin nombre accesible, zoom táctil/visual 2× verificado, reflujo 200% a 720×450, 0 desbordes y 0 controles fuera de pantalla. Sin controles menores de 44px.",
+  "duracionMs": 7520,
+  "estado": "PASA",
+  "defecto": "—",
+  "subchecks": [],
+  "defectosDetalle": [],
+  "privacyViolations": 0,
+  "screenPrivacyErrors": 0,
+  "outputErrors": {
+    "projection": [],
+    "streaming": []
+  }
+}

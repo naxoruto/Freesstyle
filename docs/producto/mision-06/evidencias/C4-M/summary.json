@@ -1,0 +1,64 @@
+{
+  "id": "C4-M",
+  "caseId": "C4",
+  "runId": "m06-c4-m-001",
+  "profile": "M",
+  "sha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "branch": "codex/qa-m06",
+  "productSha": "561e6471d6241777c102c6f3d372e10355700be2",
+  "productDocSha": "d8abd2d2d10cff2c19185486b41ce6797b10aa76",
+  "scriptSha": "b9ae05aca542d0828d0cbb23f03671e2fc517c25",
+  "rolesConcurrentes": "11 roles/contextos: organizador, host, Alba, Bruno, Cata, Dante, Eva, Diego en espera, espectador, proyección y streaming",
+  "maxContextosSimultaneos": 11,
+  "precondicion": "Torneo de 8 MC con repesca (doble eliminación), mesa base de cinco, semifinal con Alba/Bruno/Cata en voto libre y anuncio manual.",
+  "pasos": "Jugar cuartos y comprobar que la repesca Ronda 1 queda habilitada; recorrer el cuadro completo: repesca R1–R4, final de ganadores, gran final con victoria del campeón de repesca y final de reinicio; verificar en cuadro y monitor que la restricción de fases no bloquea esos cruces habilitados.",
+  "esperado": "Los cruces habilitados de repesca, gran final y final de reinicio se pueden abrir y jugar con controles visibles; la repesca y la gran final no quedan bloqueadas por la restricción de fases; al final hay un único campeón y un resultado oficial por cruce.",
+  "observado": "Con repesca de 8 MC, tras los cuartos se crearon las dos salas de Repesca · Ronda 1 (B–C y F–H): tarjeta y monitor ofrecieron «Abrir sala» sin aviso de fase. Se recorrió el cuadro completo con controles visibles: repesca R1–R4, final de ganadores (A), gran final (A–E, ganada por E) y final de reinicio (A–E, ganada por A). En cada cruce habilitado de repesca, gran final y final de reinicio, la tarjeta y el monitor ofrecieron «Abrir sala» y no mostraron «Completa la fase anterior». Al final: 15 salas, un resultado oficial por cruce y campeón único A.",
+  "duracionMs": 443047,
+  "estado": "PASA",
+  "defecto": "—",
+  "subchecks": [
+    {
+      "name": "configuracion-creada",
+      "ok": true,
+      "detail": "torneo=8k94qsa1, tipo=double_elimination, 8 MC, 2 entradas por MC, voto secreto, anuncio manual, mesa base Alba,Bruno,Cata,Dante,Eva"
+    },
+    {
+      "name": "enlaces-personales",
+      "ok": true,
+      "detail": "5 enlaces privados en memoria"
+    },
+    {
+      "name": "emulacion-movil",
+      "ok": true,
+      "detail": "Chrome real con emulación: organizador 390×844, Alba 360×800, Diego 412×915; isMobile y hasTouch activos; auditoría y rotación sin desbordamiento"
+    },
+    {
+      "name": "repesca-habilitada",
+      "ok": true,
+      "detail": "repesca R1 con salas i4hawvji y nbyewxgj; tarjeta y monitor ofrecen Abrir sala sin aviso de fase"
+    },
+    {
+      "name": "gran-final-habilitada",
+      "ok": true,
+      "detail": "gran final nu3wlv7f con A–E; tarjeta y monitor ofrecen Abrir sala"
+    },
+    {
+      "name": "final-reinicio-habilitada",
+      "ok": true,
+      "detail": "final de reinicio 4vjvqlc5 con A–E; tarjeta y monitor ofrecen Abrir sala"
+    },
+    {
+      "name": "doble-eliminacion-completa",
+      "ok": true,
+      "detail": "15 salas, un resultado oficial por cruce; campeón único A; repesca R1–R4, gran final y final de reinicio jugadas sin bloqueo de fase"
+    }
+  ],
+  "defectosDetalle": [],
+  "privacyViolations": [],
+  "screenPrivacyErrors": [],
+  "outputErrors": {
+    "projection": [],
+    "streaming": []
+  }
+}
