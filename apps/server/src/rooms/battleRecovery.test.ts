@@ -10,6 +10,22 @@ afterAll(async () => {
 });
 
 describe("durable lobby sessions", () => {
+  it("M04-02 permite reabrir el lobby restaurado sin conceder otra identidad administrativa",async()=>{
+    const before=new BattleRoomManager();
+    const room=await before.createBattleDurably({individual:true,table:{phase:"Final",seats:["Diego"],tournamentId:"test"}});
+    roomIds.push(room.id);
+    before.joinBattle(room.id,"one",{id:"organizer",name:"Host",alias:"Host",role:"admin"},before.getAdminToken(room.id));
+    const session=before.getSessionId("one")!;
+    await before.persistSessionForSocket("one");
+    await before.persistMemberRoles(room.id);
+    const after=new BattleRoomManager();
+    await after.loadLobbyBattlesFromDb();
+    const access=after.restoreTournamentAdminToken(room.id);
+    expect(access).toBeTruthy();
+    expect(after.getJoinError(room.id,{id:"other",alias:"Otro",role:"admin"},access)).toBeTruthy();
+    expect(await after.reconnectPersisted(room.id,session,"two")).toHaveProperty("battle.id",room.id);
+    expect(after.getSocketMember("two")?.roles).toContain("admin");
+  });
   it("recupera al juez y persiste su reemplazo sin reactivar la sesión anterior",async()=>{
     const manager=new BattleRoomManager();
     const room=await manager.createBattleDurably({individual:true,table:{phase:"Final",seats:["Alba"],tournamentId:"test"}});

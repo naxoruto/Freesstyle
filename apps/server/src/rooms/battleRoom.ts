@@ -142,7 +142,9 @@ export class BattleRoomManager {
   restoreTournamentAdminToken(battleId: string): string | undefined {
     const id = battleId.toLowerCase();
     if (!this.battles.get(id)?.mode.table) return undefined;
-    if ((this.battleAdmins.get(id)?.size ?? 0) > 0) return undefined;
+    // Keep the existing admin roster. The client reconnects with its persisted
+    // session and getJoinError still rejects a new identity for an occupied seat.
+    if (this.battles.get(id)?.members.some(m=>m.connected && m.roles.includes("admin"))) return undefined;
     const token = this.adminTokens.get(id) ?? uuid();
     this.adminTokens.set(id, token);
     return token;

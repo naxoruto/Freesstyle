@@ -1,5 +1,9 @@
 # Cambios y prioridades
 
+## Integración previa a M05 · b794c82
+
+D-M04-01 consulta los cruces asignados a cada juez mediante su invitación personal. D-M04-02 permite renovar el acceso del panel tras restaurar una sala con administradores desconectados. El organizador recupera su identidad mediante la sesión existente. D-M04-03 reserva la creación de salas de la fase siguiente hasta completar la actual en eliminación directa y con tercer puesto. Los emparejamientos siguen visibles. Se bloquea también el inicio prematuro de salas heredadas. No se reconstruyen resultados antiguos perdidos. Validación automática con 295 pruebas. Véase [M05](../agentes/misiones/M05-CONTEXTO.md) para la prueba de interfaz pendiente.
+
 ## E10 · Contingencias del jurado
 
 El organizador puede sustituir a un juez ausente en el cruce seleccionado. Antes del inicio se conserva la preparación de los demás. Una vez iniciado el cruce, la sustitución requiere confirmar la repetición completa. Se revoca la sesión anterior, se anulan las evaluaciones y se vuelve a preparación. El suplente entra por invitación privada y debe confirmar su método. La desconexión por sí sola conserva las planillas y permite volver con la sesión original. Un voto confirmado impide sustituir esa plaza y cuenta para el anuncio. El registro privado incluye desconexiones, recuperaciones y sustituciones con motivo.

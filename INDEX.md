@@ -4,11 +4,13 @@
 
 [Comparador interactivo de tres portadas](docs/producto/propuestas/portadas-arena.html) · Propuesta visual con datos simulados.
 
+[Misión 05 · Validación de correcciones de M04](docs/agentes/misiones/M05-CONTEXTO.md) · [Prompt para el agente](docs/agentes/misiones/M05-PROMPT.md)
+
 [Auditoría visual de UX, estilo, navegación y móvil](docs/producto/AUDITORIA-VISUAL-2026-12-22.md) · Revisión aislada del producto.
 
 [Contexto para agentes](docs/agentes/CONTEXTO.md) · [Estado actual](docs/agentes/ESTADO-ACTUAL.md) · [Prompt M04](docs/agentes/misiones/M04-PROMPT.md) · [Plantilla reutilizable](docs/agentes/misiones/PLANTILLA.md)
 
-[Misión 04 · Validación multisesión de contingencias del jurado](docs/producto/MISION-04-CONTINGENCIAS-JURADO.md) · Encargo pendiente de ejecución en escritorio y móvil.
+[Misión 04 · Validación multisesión de contingencias del jurado](docs/producto/MISION-04-CONTINGENCIAS-JURADO.md). Ejecutada en `codex/mision-04-contingencias` sobre producto `48a4d67`: [informe](docs/producto/mision-04/INFORME.md), [matriz](docs/producto/mision-04/MATRIZ.md), [defectos](docs/producto/mision-04/DEFECTOS.md), [progreso](docs/producto/mision-04/PROGRESO.md) y [evidencia depurada](docs/producto/evidencia/jurado-torneos/fase-4/README.md). Dictamen: **APTO EN EL ALCANCE VALIDADO**; 40/40 filas PASA y tres defectos P2 documentados, sin P0/P1.
 
 [Maqueta interactiva · Contingencias del jurado](docs/producto/propuestas/contingencia-jurado.html) · E10 implementado en la [mesa del organizador](apps/web/src/components/JuryMonitor.tsx).
 
@@ -30,6 +32,8 @@ Este es el punto de entrada para personas y asistentes de IA. Leerlo antes de el
 ## Estado y prioridad actual
 
 La Misión 03 (22/12/2026) integró `codex/pantalla-publica` en `codex/mision-03-integracion` y validó el recorrido completo desde la interfaz (`ui-public`), la pantalla pública, la regresión M01–M12, E01–E15, los reinicios R1–R6 y los controles globales. Se corrigió D-02 (P1, arranque de rondas por entradas con apertura fija) con regresión. E10 continúa pendiente de decisión de producto.
+
+La Misión 04 (22–23/12/2026) validó sobre `48a4d67` las 40 filas obligatorias en `codex/mision-04-contingencias`: 32 casos C en perfiles escritorio/móvil emulado, R01–R04 con reinicio real o espera de 5 min, y G01–G04. La política aprobada de sustitución con repetición y auditoría privada quedó verificada; se documentaron tres defectos P2 sin corregir producto. El historial de G02 conserva la etiqueta heredada de E10 y el informe distingue ambas aserciones. Evidencia nueva en `docs/producto/evidencia/jurado-torneos/fase-4/`.
 
 Las batallas activas se reconstruyen pausadas al arrancar y requieren reanudación explícita del organizador. El núcleo de torneos también se recupera al arrancar; T10/T10b cubren inscripción guiada y por enlace. T11 (sorteo revisable con auditoría), T12 (cuadro con actualización periódica) y T13 (sustitución web por suplente) están implementados y verificados en el recorrido principal. La Fase 2 (22/12/2026) consolidó el panel del organizador y validó M01–M12, E01–E15 y R1–R4 con API/PostgreSQL reales: dictamen APTO PARA LANZAMIENTO, con E10 (política de ausencia de juez) pendiente de decisión de producto.
 

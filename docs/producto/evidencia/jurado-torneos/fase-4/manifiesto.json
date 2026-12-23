@@ -1,0 +1,59 @@
+{
+  "mision": "M04",
+  "producto_sha": "48a4d672dd61f1588fe21147cfb4466a76884e5c",
+  "rama": "codex/mision-04-contingencias",
+  "node": "v22.22.2",
+  "pnpm": "9.12.0",
+  "fecha_cierre_local": "2026-12-22/23 America/Santiago",
+  "filas": {
+    "total": 40,
+    "unicas": 40,
+    "states": { "PASA": 40 },
+    "casos_C_D": 16,
+    "casos_C_M": 16,
+    "recuperaciones_R": 4,
+    "regresiones_G": 4
+  },
+  "sesiones": {
+    "minimo_observado": 11,
+    "maximo_observado": 13,
+    "distribucion": { "11": 32, "12": 2, "13": 2 },
+    "nota": "C11 y C13 agregan la segunda vista del organizador o contextos extra de permisos; las demas corridas usan 11 contextos."
+  },
+  "dispositivos": {
+    "reales": 0,
+    "emulados": "Chromium Playwright; perfiles D de escritorio y M moviles con emulacion isMobile/hasTouch, mas escritorio 1366/1440/1920/1280 en salidas.",
+    "auditorias_moviles": 123,
+    "ciclos_rotacion_ida_y_vuelta": 43,
+    "desbordes_horizontales": 0,
+    "controles_pequenos_bajo_umbral": 0,
+    "foco_fallido": 0
+  },
+  "duracion_casos_C_y_R_ms": {
+    "total": 3824994,
+    "min": 26679,
+    "max": 359864
+  },
+  "regresiones": {
+    "G01": { "scenario": "ui-public", "exit": 0, "results": 61, "pass": 61, "duration_ms": 927945, "retry_por_timeout_transitorio": true },
+    "G02": { "scenario": "edges", "exit": 0, "results": 16, "pass": 15, "pendiente_legacy": 1, "duration_ms": 57136 },
+    "G03": { "scenario": "recovery", "exit": 0, "results": 7, "pass": 7, "duration_ms": 73367 },
+    "G04": { "scenario": "pnpm check", "exit": 0, "duration_ms": 45903, "vitest_files": 30, "vitest_tests": 292, "lint_tasks": 3, "typecheck_tasks": 3, "build_tasks": 2 }
+  },
+  "defectos": [
+    { "id": "D-M04-01", "severidad": "P2" },
+    { "id": "D-M04-02", "severidad": "P2" },
+    { "id": "D-M04-03", "severidad": "P2", "condicional": "orden fuera de fase" }
+  ],
+  "hashes_sha256_guion_final": {
+    "scripts/mission04-harness.cjs": "1874e2058e22289667e9baa34cc3afd8c3b5ff6d4f2b0a4cafbc0f6a450a3011",
+    "scripts/mission04-contingencias.cjs": "e01f245830a5d6c539e2b93a5b2e832b80bb4bd13fdea5ec403597e04073400d",
+    "scripts/mission04-report.cjs": "2c40e9cac94d70e5c63a5323be12d052b75facb0084469e3cb68e6ca47c6ec17"
+  },
+  "evidencia": {
+    "directorios_de_ejecucion": 40,
+    "capturas_png": 287,
+    "bytes_depurados_aproximados": 43144439,
+    "validacion": "node scripts/mission04-report.cjs --check: 40 PASA, 0 problemas"
+  }
+}

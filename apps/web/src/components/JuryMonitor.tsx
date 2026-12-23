@@ -163,8 +163,9 @@ export function JuryMonitor({ tournament: t, token, openBattle }: Props) {
   const alias = (id?: string) => t.participants.find(p => p.userId === id)?.alias ?? "Por definir";
   const matches = groups.flatMap(g => g.battles.map((m, index) => ({
     ...m, phase: g.name, index, room: rooms.find(r => r.id === m.battleId),
+    locked:t.type!=="double_elimination" && t.phases.findIndex(p=>p.name===g.name)>t.currentPhaseIndex,
   })));
-  const active = matches.filter(m => !m.winnerId && m.battleId);
+  const active = matches.filter(m => !m.locked && !m.winnerId && m.battleId);
   const direct = active.find(m => m.room?.stage === "announcement")
     ?? active.find(m => m.room && m.room.stage !== "lobby")
     ?? active.find(m => m.room?.seats.some(s => s.connection === "online")) ?? active[0];
@@ -172,7 +173,7 @@ export function JuryMonitor({ tournament: t, token, openBattle }: Props) {
     ?? direct ?? matches.slice().reverse().find(m => m.winnerId && m.winnerId === t.winnerId) ?? matches.at(-1);
   if (!selected || !t.judgeTable) return null;
   const { phase, battleId, winnerId } = selected;
-  const room = winnerId ? undefined : selected.room;
+  const room = winnerId || selected.locked ? undefined : selected.room;
   const rule = t.judgeTable.exceptions[phase];
   const seats = room?.seats ?? (rule?.seats ?? t.judgeTable.seats).map(alias => ({ alias }));
   const votes = room ? voteCount(room) : 0;
@@ -181,7 +182,7 @@ export function JuryMonitor({ tournament: t, token, openBattle }: Props) {
   const online = room?.seats.filter(s => s.connection === "online").length ?? 0;
   const pending = room?.stage === "announcement";
   const activity = events.filter(e => e.id === battleId).slice(0, 5);
-  const stage = (m: typeof selected) => m.winnerId ? "Finalizada" : !m.battleId ? "Por definir"
+  const stage = (m: typeof selected) => m.winnerId ? "Finalizada" : m.locked ? "Próxima fase" : !m.battleId ? "Por definir"
     : m.room ? labels[m.room.stage] : time ? "Sin datos" : "Consultando…";
   const info = pending ? (room.host?.connected ? "El host debe anunciar." : "Puedes anunciar desde la sala.")
     : prep ? online < seats.length ? "Faltan jueces por conectar." : count < seats.length ? "Falta confirmar preparación." : "Mesa lista."
@@ -255,7 +256,8 @@ export function JuryMonitor({ tournament: t, token, openBattle }: Props) {
           <p className="text-sm">{error ? "Datos sin actualizar" : info}</p>
           <p className="mt-2 break-words text-sm text-gray-300">Host · {room.host ? room.host.alias + (room.host.connected ? " · En línea" : " · Sin conexión") : "Sin asignar"}</p>
         </div>}
-        {battleId && !winnerId && <Button fullWidth disabled={opening || !!error} onClick={async () => {
+        {selected.locked && <p>Completa la fase anterior para abrir este cruce.</p>}
+        {!selected.locked && battleId && !winnerId && <Button fullWidth disabled={opening || !!error} onClick={async () => {
           setOpening(true);
           setMessage("");
           try { await openBattle(battleId); }

@@ -1,0 +1,20 @@
+{
+  "id": "G01",
+  "runId": "m04-ui-001",
+  "profile": "G",
+  "scenario": "ui-public",
+  "sha": "48a4d672dd61f1588fe21147cfb4466a76884e5c",
+  "branch": "codex/mision-04-contingencias",
+  "estado": "PASA",
+  "duracionMs": 927945,
+  "rolesConcurrentes": "Chromium Playwright con contextos de organizador, host, cinco jueces, espectador, proyección y streaming; más contextos de salida y público",
+  "precondicion": "Web propia en 3910 y API real persistente en 3911 sobre PostgreSQL descartable, rama de trabajo y producto 48a4d67.",
+  "pasos": "node scripts/verify-tournament-jury-browser.cjs --scenario ui-public --run-id m04-ui-001",
+  "esperado": "Regresión existente ui-public completa sin fallos: torneos por interfaz, reglas, pantalla pública, votos, réplica, anuncio, cierre y controles accesibles.",
+  "observado": "Segundo intento completo: exit 0, 61/61 verificaciones PASA, 7 cruces y torneo A campeón; P07/P06, P10, P13, P14 y limpieza incluidos. softFailures, privacyViolations y overflowViolations vacíos. El primer intento agotó 16 s esperando la salida streaming durante la votación de la réplica C3; se conservó el log del intento y el segundo intento superó el mismo punto sin cambios de producto. No se estableció defecto reproducible.",
+  "defecto": "—",
+  "files": [
+    ".turbo/m04-g-evidence/m04-ui-001-verificacion.json",
+    ".turbo/m04-g-evidence/m04-ui-001-resultados.jsonl"
+  ]
+}

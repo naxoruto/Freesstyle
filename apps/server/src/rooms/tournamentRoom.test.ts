@@ -11,6 +11,45 @@ vi.mock("./battlePersistence", () => ({
 }));
 
 describe("TournamentRoomManager", () => {
+  it("M04-03 solo abre semifinales tras cerrar los cuatro cuartos y registra al ganador una vez",()=>{
+    const manager=new TournamentRoomManager(new BattleRoomManager());
+    const {tournament:t,adminToken:key}=manager.createTournamentWithParticipants("Copa","manual","single_elimination",Array.from("ABCDEFGH"),{capacity:8})!;
+    manager.confirmParticipants(t.id,key);
+    manager.sortParticipants(t.id,key);
+    manager.startTournament(t.id,key,getDefaultModeConfig("clasico"));
+    const quarters=t.phases[0].battles;
+    const semi=t.phases[1].battles[0];
+    for(const m of quarters.slice(0,2))manager.recordBattleResult(m.battleId!,m.mc1Id!);
+    expect(semi.mc2Id).toBeTruthy();
+    expect(semi.battleId).toBeFalsy();
+    semi.battleId="legacy";
+    expect(manager.futureBattle("legacy")).toBe(true);
+    expect(manager.getBattleAdminToken(t.id,key,"legacy")).toBeNull();
+    delete semi.battleId;
+    for(const m of quarters.slice(2))manager.recordBattleResult(m.battleId!,m.mc1Id!);
+    expect(t.phases[1].battles.every(m=>!!m.battleId)).toBe(true);
+    expect(manager.getBattleAdminToken(t.id,key,semi.battleId!)).toBeTruthy();
+    expect(manager.recordBattleResult(semi.battleId!,semi.mc1Id!)).toBe(t);
+    expect(manager.recordBattleResult(semi.battleId!,semi.mc2Id!)).toBeNull();
+    expect(semi.winnerId).toBe(semi.mc1Id);
+  });
+
+  it("M04-01 devuelve al titular solo los cruces donde conserva plaza",async()=>{
+    const rooms=new BattleRoomManager();
+    const manager=new TournamentRoomManager(rooms);
+    const {tournament:t,adminToken:key}=manager.createTournamentWithParticipants("Copa","manual","single_elimination",Array.from("ABCD"),{capacity:4})!;
+    await manager.configureTable(t.id,key,{seats:["Alba"],exceptions:{}});
+    manager.confirmParticipants(t.id,key);
+    manager.sortParticipants(t.id,key);
+    manager.startTournament(t.id,key,getDefaultModeConfig("clasico"));
+    const pass=manager.invitations(t.id,key)![0].pass;
+    const [first,second]=rooms.listBattles();
+    expect(manager.judgeRooms(t.id,"Alba",pass)).toHaveLength(2);
+    first.mode.table={...first.mode.table!,seats:["Diego"]};
+    expect(manager.judgeRooms(t.id,"Alba",pass)).toEqual([second.id]);
+    expect(manager.judgeRooms(t.id,"Diego",pass)).toEqual([]);
+    expect(manager.invitedJudge(first.id,pass)).toBeUndefined();
+  });
   it("allows public enrollment until confirmation and reports the provisional place", async () => {
     const manager = new TournamentRoomManager(new BattleRoomManager());
     const created = manager.createTournament("Copa", "manual", "single_elimination", { capacity: 4 })!;
