@@ -1,5 +1,7 @@
 # Índice del proyecto — Freestyle Arena
 
+[Auditoría visual de UX, estilo, navegación y móvil](docs/producto/AUDITORIA-VISUAL-2026-12-22.md) · Revisión aislada del producto.
+
 [Contexto para agentes](docs/agentes/CONTEXTO.md) · [Estado actual](docs/agentes/ESTADO-ACTUAL.md) · [Prompt M04](docs/agentes/misiones/M04-PROMPT.md) · [Plantilla reutilizable](docs/agentes/misiones/PLANTILLA.md)
 
 [Misión 04 · Validación multisesión de contingencias del jurado](docs/producto/MISION-04-CONTINGENCIAS-JURADO.md). Ejecutada en `codex/mision-04-contingencias` sobre producto `48a4d67`: [informe](docs/producto/mision-04/INFORME.md), [matriz](docs/producto/mision-04/MATRIZ.md), [defectos](docs/producto/mision-04/DEFECTOS.md), [progreso](docs/producto/mision-04/PROGRESO.md) y [evidencia depurada](docs/producto/evidencia/jurado-torneos/fase-4/README.md). Dictamen: **APTO EN EL ALCANCE VALIDADO**; 40/40 filas PASA y tres defectos P2 documentados, sin P0/P1.
