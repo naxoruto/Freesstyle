@@ -1,5 +1,7 @@
 # Estado de trabajo
 
+En codex/arena-v2-app la portada integrada se encuentra en apps/web/src/components/HeroSection.tsx y apps/web/src/app/globals.css. La validación M05 continúa en su rama con la referencia original.
+
 Referencia de producto `b794c82` en codex/integracion-m05. Incluye la auditoría visual y los resultados de M04.
 
 - Implementado. Torneos, mesa por fase, seguimiento privado, pantalla pública y contingencias E10.

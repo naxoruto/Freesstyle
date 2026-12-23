@@ -1,5 +1,9 @@
 # Índice del proyecto — Freestyle Arena
 
+[Arena inmersiva V2](docs/producto/propuestas/arena-v2.html) · Portada interactiva autónoma para escritorio y móvil con formularios simulados.
+
+[Comparador interactivo de tres portadas](docs/producto/propuestas/portadas-arena.html) · Propuesta visual con datos simulados.
+
 [Misión 05 · Validación de correcciones de M04](docs/agentes/misiones/M05-CONTEXTO.md) · [Prompt para el agente](docs/agentes/misiones/M05-PROMPT.md)
 
 [Auditoría visual de UX, estilo, navegación y móvil](docs/producto/AUDITORIA-VISUAL-2026-12-22.md) · Revisión aislada del producto.
