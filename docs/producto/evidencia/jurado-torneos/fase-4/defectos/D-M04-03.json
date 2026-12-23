@@ -1,0 +1,25 @@
+{
+  "id": "D-M04-03",
+  "severidad": "P2",
+  "frecuencia": "determinista si se juega una semifinal antes de completar la fase de cuartos",
+  "titulo": "Una semifinal jugada antes de cerrar todos los cuartos pierde su ganador en el cuadro",
+  "reproduccion": [
+    "Crear torneo de 8 MC y resolver sólo los dos primeros cuartos (A y D ganadores).",
+    "La semifinal A–D ya tiene enlace «Abrir sala»; abrirla, preparar la mesa especial de tres, jugar, anunciar y continuar hasta finished.",
+    "Consultar el torneo: la sala queda finished y released=true, pero el ganador de la semifinal no se registra y currentPhaseIndex sigue en 0."
+  ],
+  "consulta_sql_solo_lectura": "SELECT t.id AS torneo, t.data->>'status' AS estado_torneo, t.data->>'currentPhaseIndex' AS fase_actual, b.id AS batalla, b.status AS estado_batalla, b.mode_config->'savedJury'->>'released' AS anunciada, coalesce(t.data->'phases'->1->'battles'->0->>'winnerId','NULL') AS ganador_registrado FROM tournaments t JOIN live_battles b ON b.mode_config->'table'->>'tournamentId'=t.id WHERE t.id='qohp6v7y' AND b.id='1fq42utf';",
+  "resultado": {
+    "torneo": "qohp6v7y",
+    "estado_torneo": "in_progress",
+    "fase_actual": 0,
+    "batalla": "1fq42utf",
+    "estado_batalla": "finished",
+    "anunciada": true,
+    "fase_sala": "Semifinal",
+    "ganador_registrado": null
+  },
+  "impacto": "Resultado descartado para el cuadro al operar fuera del orden de fase; el flujo ordenado de las filas finales no lo reproduce.",
+  "hipotesis": "advanceWinner en apps/server/src/rooms/tournamentRoom.ts:545 sólo busca el battleId en la fase currentPhaseIndex.",
+  "propuesta": "Bloquear apertura/inicio de fases futuras o localizar el cruce en todas las fases sin romper el avance de fase; cubrir con una regresión."
+}

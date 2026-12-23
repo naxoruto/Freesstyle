@@ -1,0 +1,20 @@
+{
+  "id": "G02",
+  "runId": "m04-edges-001",
+  "profile": "G",
+  "scenario": "edges",
+  "sha": "48a4d672dd61f1588fe21147cfb4466a76884e5c",
+  "branch": "codex/mision-04-contingencias",
+  "estado": "PASA",
+  "duracionMs": 57136,
+  "rolesConcurrentes": "Chromium Playwright con contextos independientes de organizador, host, jueces, público y salidas; PostgreSQL descartable",
+  "precondicion": "Web en 3910 y API real en 3911, producto 48a4d67, base descartable.",
+  "pasos": "node scripts/verify-tournament-jury-browser.cjs --scenario edges --run-id m04-edges-001",
+  "esperado": "Regresión edges E01–E15: el resto pasa, E10 histórico conserva su etiqueta y las dos aserciones E10 se contrastan por separado con C02/C06–C08.",
+  "observado": "Exit 0; 16 resultados: 15 PASA y 1 PENDIENTE DE DECISIÓN. E01–E09 y E11–E15 PASA. E10 heredado conserva la etiqueta y documenta bloqueo antes de iniciar y 2/3 activo sin reducir mesa, sin sustituir ni transferir; no se convirtió en PASA. La política vigente se validó aparte: C02-D/M bloquean inicio con mesa incompleta; C06-D/M sostienen 2/3 y reconectan titular; C07-D/M cancelan o confirman sustitución con repetición; C08-D/M conservan voto confirmado y bloquean sustitución de votante. E15 Vitest aislado 2/2. softFailures, privacyViolations y overflowViolations vacíos; limpieza de 27 torneos y 69 salas propias.",
+  "defecto": "—",
+  "files": [
+    ".turbo/m04-g-evidence/m04-edges-001-verificacion.json",
+    ".turbo/m04-g-evidence/m04-edges-001-resultados.jsonl"
+  ]
+}

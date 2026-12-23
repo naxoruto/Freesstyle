@@ -1,0 +1,20 @@
+{
+  "id": "G03",
+  "runId": "m04-recovery-001",
+  "profile": "G",
+  "scenario": "recovery",
+  "sha": "48a4d672dd61f1588fe21147cfb4466a76884e5c",
+  "branch": "codex/mision-04-contingencias",
+  "estado": "PASA",
+  "duracionMs": 73367,
+  "rolesConcurrentes": "Chromium Playwright con organizador, host, jueces, público y salidas; API real reiniciada en cada tramo sobre PostgreSQL descartable",
+  "precondicion": "Web activa en 3910, puerto 3911 libre para que el runner levante su API propia, producto 48a4d67.",
+  "pasos": "node scripts/verify-tournament-jury-browser.cjs --scenario recovery --run-id m04-recovery-001",
+  "esperado": "Regresión recovery R1–R6: reinicios reales de API con PID nuevo conservan cuadro, sala, votos, preferencias, pausa y anuncio pendiente; enlaces de emisión revocados y regenerados desde interfaz.",
+  "observado": "Exit 0; 7 resultados PASA: R1 a R6 y LIMPIEZA. PIDs reales sucesivos 139692→122816→145332→135488→105236→141604→97112. R1 cuadro creado; R2 notas parciales en batalla; R3 votos completos con anuncio pendiente en voto secreto; R4 preferencias antes de final; R5 R2 por entradas con salida antigua 403 y nueva desde consola; R6 todos los votos y salida en pausa sin vencedor hasta anunciar. softFailures, privacyViolations y overflowViolations vacíos; limpieza de 6 torneos y 10 salas propias.",
+  "defecto": "—",
+  "files": [
+    ".turbo/m04-g-evidence/m04-recovery-001-verificacion.json",
+    ".turbo/m04-g-evidence/m04-recovery-001-resultados.jsonl"
+  ]
+}

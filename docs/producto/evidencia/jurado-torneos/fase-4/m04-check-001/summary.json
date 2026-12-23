@@ -1,0 +1,19 @@
+{
+  "id": "G04",
+  "runId": "m04-check-001",
+  "profile": "G",
+  "scenario": "pnpm check",
+  "sha": "48a4d672dd61f1588fe21147cfb4466a76884e5c",
+  "branch": "codex/mision-04-contingencias",
+  "estado": "PASA",
+  "duracionMs": 45903,
+  "rolesConcurrentes": "Monorepo pnpm/turbo: lint, typecheck, Vitest de servidor y builds de servidor/web; sin navegador",
+  "precondicion": "Producto 48a4d67, base PostgreSQL descartable, servicios propios detenidos; TEMP/TMP/TMPDIR redirigidos a .turbo/m04-vtmp para evitar EPERM de Vitest al crear su directorio temporal bajo AppData.",
+  "pasos": "pnpm check (con DATABASE_URL descartable y TEMP=TMP=TMPDIR=.turbo/m04-vtmp)",
+  "esperado": "pnpm check completo en verde: lint, typecheck, suite y builds; contar pruebas reales y contrastar con referencia de 292.",
+  "observado": "Exit 0. lint/typecheck OK; Vitest 30/30 archivos y 292/292 pruebas PASA; turbo test 1 tarea exitosa; build servidor y web 2/2 tareas exitosas (Next 14.2.35 compilado y 9/9 páginas estáticas generadas). Dos intentos previos con TEMP por defecto fallaron antes de ejecutar pruebas por EPERM de Vitest al crear ssr en AppData Temp; la prueba directa del mismo paquete pasó 30/30 y 292/292, y con TEMP/TMP/TMPDIR en workspace el pnpm check completo pasó. El primer log de intento se conserva en crudo local; no es defecto de producto.",
+  "defecto": "—",
+  "files": [
+    ".turbo/m04-g-evidence/m04-g04-check-verificacion.log"
+  ]
+}
