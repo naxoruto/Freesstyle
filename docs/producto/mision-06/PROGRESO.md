@@ -6,4 +6,4 @@
 - **Procesos propios:** web 4606 detenida, API 4706 detenida, contenedor PostgreSQL `freestyle-qa-m06-postgres` detenido (volumen `freestyle-qa-m06-pgdata` conservado en Docker local). No se detuvieron procesos ajenos.
 - **Bloqueos:** F01 (Android Chrome físico) y F02 (iPhone Safari físico), con pasos manuales en `PRUEBAS-FISICAS.md`.
 - **Entregables:** `MATRIZ.md`, `INFORME.md`, `PRUEBAS-FISICAS.md`, `evidencias/`, y guiones reproducibles en `scripts/qa-m06/`.
-- **Siguiente comando:** `git status -sb`, revisar diff nuevo, `git add docs/producto/mision-06 scripts/qa-m06`, commit descriptivo y `git push -u origin codex/qa-m06`.
+- **Publicación:** entregables en el commit `0fbdd91`; rama publicada en `origin/codex/qa-m06` con push correcto. **M06 cerrada; no iniciar M07.**

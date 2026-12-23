@@ -69,4 +69,4 @@
 
 - Matriz completa y links de evidencia: [MATRIZ.md](MATRIZ.md). Progreso: [PROGRESO.md](PROGRESO.md). Guion manual físico: [PRUEBAS-FISICAS.md](PRUEBAS-FISICAS.md).
 - Evidencia cruda: `.turbo/m06-evidence/` (ignorada por Git); evidencia depurada: `docs/producto/mision-06/evidencias/`; guiones nuevos: `scripts/qa-m06/`.
-- Publicación: rama `codex/qa-m06`, commit descriptivo y `git push -u origin codex/qa-m06` al cierre; sin force ni fusión a ramas compartidas.
+- Publicación completada: rama `codex/qa-m06`, commit inicial `0fbdd91` y `git push -u origin codex/qa-m06`; sin force ni fusión a ramas compartidas.
