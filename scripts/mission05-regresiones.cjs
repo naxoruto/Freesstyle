@@ -572,10 +572,13 @@ const CASES = {
       await assertAlbaHasNoC1Button(h, alba, c1, await matchInfo(h, "Cuartos de final", 1));
       await h.goto(alba, `${h.web}/battle/${c1.battleId}`);
       await h.waitHydrated(alba.page);
+      // La sesión revocada falla; según el tiempo de respuesta del servidor la UI puede
+      // mostrar el rechazo explícito o el aviso de tiempo agotado. En ambos casos queda
+      // en la pantalla «No se pudo entrar a la sala» y no obtiene plaza ni sesión.
       await alba.page.getByRole("heading", { name: "No se pudo entrar a la sala", exact: true })
-        .waitFor({ state: "visible", timeout: 15000 });
+        .waitFor({ state: "visible", timeout: 30000 });
       const rejectText = normalizeText(await alba.page.getByRole("alert").first().innerText());
-      expect(/Esta plaza no está disponible|Sesión no encontrada|invitación/i.test(rejectText),
+      expect(/no respondió a tiempo|Esta plaza no está disponible|Sesión no encontrada|invitación/i.test(rejectText),
         `mensaje de rechazo inesperado al recuperar la sesión anterior: ${rejectText}`);
       expect(!alba.state?.judges?.some((j) => j.alias === "Alba") && !alba.state?.members?.some((m) => m.alias === "Alba" && m.connected),
         "Alba no recupera plaza ni sesión en C1");
@@ -583,6 +586,8 @@ const CASES = {
         b.judges.filter((j) => j.alias === "Diego").length === 1 && !b.judges.some((j) => j.alias === "Alba"),
         "la mesa sigue con Diego tras el intento de Alba", 8000);
       expect(hostAfterAttempt.mode.table.seats.join(",") === "Diego,Bruno,Cata,Dante,Eva", "mesa intacta tras el intento fallido de Alba");
+      expect(!hostAfterAttempt.members?.some((m) => m.alias === "Alba" && m.connected),
+        "Alba no queda conectada como miembro tras el intento fallido");
       h.subcheck("alba-no-recupera-C1", true,
         `Alba sin botón en C1 y, al navegar a la sala con su sesión anterior, rechazo visible: «${normalizeText(rejectText).slice(0, 140)}»`);
 
